@@ -24,6 +24,7 @@ overview is [`README.md`](README.md) (German).
 | `Input/Extra/776;r_die_Praxis_2026.pdf` | Value table and effective monthly wage tax table 2026 |
 | `Input/Extra/Abrechnungsformular.pdf` | Form template for a payroll statement |
 | `docs/STYLE_GUIDE.md` | Binding documentation, terminology, and commit conventions |
+| `CLAUDE.md`, `GEMINI.md` | Entry files for Claude Code and Gemini CLI; they import `AGENTS.md`, so edit `AGENTS.md` only |
 
 The filename `776;r_die_Praxis_2026.pdf` contains a semicolon. Quote it in
 shell commands and keep it unchanged.
