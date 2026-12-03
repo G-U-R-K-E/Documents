@@ -1,0 +1,29 @@
+{
+  "folders": [
+    {
+      "name": "Gurke-Deploy (Application)",
+      "path": "../Gurke-Deploy"
+    },
+    {
+      "name": "Documents (Docs & Changelogs)",
+      "path": "."
+    },
+    {
+      "name": ".github (Org Defaults)",
+      "path": "../.github"
+    }
+  ],
+  "settings": {
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "editor.formatOnSave": true,
+    "[python]": {
+      "editor.defaultFormatter": "charliermarsh.ruff",
+      "editor.codeActionsOnSave": {
+        "source.fixAll.ruff": "explicit",
+        "source.organizeImports.ruff": "explicit"
+      }
+    }
+  }
+}
