@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13 – Test-, Referenzdaten- & Abnahmekonzept | Projektplan G.U.R.K.E</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Projektplan-Navigation">
+    <div>
+      <a class="brand" href="index.html">G.U.R.K.E Projektplan 2026/27</a>
+      <span class="crumb"> &nbsp;/&nbsp; 13 · Test-, Referenzdaten- & Abnahmekonzept</span>
+    </div>
+    <div>
+      <a href="index.html">Inhaltsverzeichnis</a>
+      &nbsp;·&nbsp;
+      <a href="../Projektplan_GURKE_2026_2027.pdf">Gesamt-PDF</a>
+    </div>
+  </nav>
+
+  <main class="page-sheet">
+    <h1 class="sec-title"><span class="num">15</span> Test-, Referenzdaten- &amp; Abnahmekonzept</h1>
+
+  <h2>15.1 Drei verbindliche Testebenen</h2>
+  <table class="data compact">
+    <thead>
+      <tr>
+        <th style="width:16%;">Testebene</th>
+        <th style="width:20%;">Werkzeuge</th>
+        <th style="width:64%;">Prüfumfang &amp; Qualitätsanspruch</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Unit-Tests</strong><br><small>(automatisiert)</small></td>
+        <td><code>pytest</code>, <code>Vitest</code></td>
+        <td>Isolierte Prüfung des OOP-Rechenkerns (alle 7 Referenzfälle, Rundung auf Cent, Grenz- &amp; Fehlerfälle, DG-Abgaben), der Gültigkeitsauswahl, der Validierungsketten (CoR) sowie aller 8 GoF-Muster mit konkreten Sollwerten.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Integrationstests</strong><br><small>(automatisiert)</small></td>
+        <td><code>pytest</code> + FastAPI <code>TestClient</code> (<code>httpx</code>) + Test-SQLite</td>
+        <td>Zusammenspiel von API-Routern, Services, Repositories und SQLite-DB: CRUD, Fremdschlüsselschutz, Überschneidungskonflikte (409), Validierungsfehler (422), unveränderliche Snapshots, PDF-Output sowie <strong>serverseitige Rollen-/403-Sperren</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Systemtests</strong><br><small>(protokolliert / E2E)</small></td>
+        <td>Testprotokoll (+ optional Playwright)</td>
+        <td>Durchgängige End-to-End-Abläufe in der lokal gestarteten Webanwendung anhand der User Stories mit fiktiven Seed-Daten; protokolliert mit Testfall-ID, Story-Bezug, Schritten, Soll-/Ist-Ergebnis und geprüftem Git-Commit.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>15.2 Verbindliche Referenzdaten: Die 7 Wien-2026-Beispiele (<code>referenzfaelle_2026.json</code>)</h2>
+  <table class="data compact">
+    <thead>
+      <tr>
+        <th style="width:5%;">ID</th>
+        <th style="width:16%;">Quelle (Folien)</th>
+        <th style="width:39%;">Wesentliche Eingaben (fiktive Daten)</th>
+        <th style="width:40%;">Verbindliche Sollwerte (EUR, <code>ROUND_HALF_UP</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1</strong></td><td>Folien 20–21</td><td>Brutto 2.500,00; PP 58,00; PE 12,00</td><td>SV <code>434,25</code> · LSt-BMG <code>2.007,75</code> · LSt <code>136,78</code> · Ausz. <strong><code>1.928,97</code></strong></td></tr>
+      <tr><td><strong>2</strong></td><td>Folien 22–23</td><td>Brutto 3.750,00; 1 Kind AVAB; FaBo U18 ganz; Freib. 119,00</td><td>SV <code>687,00</code> · LSt-BMG <code>2.944,00</code> · LSt <code>211,97</code> · Ausz. <strong><code>2.851,03</code></strong></td></tr>
+      <tr><td><strong>3</strong></td><td>Folien 28–30</td><td>Brutto 3.750,00; Sachbezug 974,53; 1 Kind AVAB; FaBo Ü18; FB 119</td><td>SV-BMG <code>4.724,53</code> · SV <code>809,06</code> · DG-Üb. <code>56,48</code> · LSt <code>650,79</code> · Ausz. <strong><code>2.290,15</code></strong></td></tr>
+      <tr><td><strong>4</strong></td><td>Folien 37–38</td><td>Brutto 2.900,00; 15 ÜSt 50 % (KV-Teiler 143)</td><td>Geldbr. <code>3.356,30</code> · SV <code>614,87</code> · stfr. Z. <code>152,10</code> · LSt <code>323,25</code> · Ausz. <strong><code>2.418,18</code></strong></td></tr>
+      <tr><td><strong>5</strong></td><td>Folien 39–40</td><td>Brutto 2.350,00; 8 ÜSt 50 %; 1 ÜSt 100 % (Sonntag best.)</td><td>Geldbr. <code>2.580,02</code> · SV <code>448,15</code> · stfr. Z. <code>82,15</code> · LSt <code>161,37</code> · Ausz. <strong><code>1.970,50</code></strong></td></tr>
+      <tr><td><strong>6</strong></td><td>Folien 49–50</td><td>Brutto 3.750,00; SZ 3.750,00; J/6 7.500,00; AVAB/FaBo/FB wie Fall 2</td><td>SV <code>687,00</code> · SV-SZ <code>640,13</code> · LSt <code>211,97</code> · LSt-SZ <code>149,39</code> · Ausz. <strong><code>5.811,51</code></strong></td></tr>
+      <tr><td><strong>7</strong></td><td>Folien 51–53</td><td>Monat 11; Brutto 4.750; SZ 4.750; J/6 9.500; Vor-SZ 8.750 / 7.256,37; E-Card</td><td>SV <code>870,20</code> · SV-SZ <code>810,83</code> · LSt <code>2.213,23</code> · LSt-SZ <code>37,32</code> · E-Card <code>26,85</code> · Ausz. <strong><code>5.541,57</code></strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>15.3 Verbindliche Abnahmeszenarien (Checkliste für A4)</h2>
+  <div class="card">
+    <ol style="margin-bottom:0;font-size:7.9pt;">
+      <li><strong>Reproduzierbarer Start:</strong> Anwendung aus frischer Projektkopie ausschließlich anhand <code>README.md</code> installieren, starten und fiktive Demo-Daten (<code>seed.py</code>) einspielen.</li>
+      <li><strong>Stammdaten &amp; Historie:</strong> Neue Person anlegen, Adresse/Ansprüche ändern und alte sowie neue Gültigkeit nachvollziehbar anzeigen.</li>
+      <li><strong>Vertragsänderung:</strong> Dienstvertrag ändern und für zwei unterschiedliche Abrechnungsmonate jeweils den gültigen Vertragsstand verwenden.</li>
+      <li><strong>Alle 7 Wien-2026-Referenzfälle:</strong> Alle sieben Beispiele fachlich korrekt prüfen; Abrechnungen mit DN- und DG-Abgaben integriert durchführen, speichern und im React-Frontend anzeigen.</li>
+      <li><strong>Unveränderliche Historie:</strong> Nach Änderung von Stammdaten oder Tarifparametern eine frühere gespeicherte Abrechnung exakt mit ihrem ursprünglichen Stand wieder anzeigen.</li>
+      <li><strong>Fehler- &amp; Konfliktbehandlung:</strong> Ungültige Eingaben, fehlende Zeiträume und unzulässige Gültigkeitsüberschneidungen mit klaren Fehlermeldungen (ohne Programmabbruch) abfangen.</li>
+      <li><strong>4er-Pflichtumfang (Rollen, Portal &amp; Auswertung):</strong> Login für <code>Admin</code>, <code>PV</code> und <code>MA</code> prüfen, fremde Mitarbeiterdaten auch bei direktem API-Aufruf sperren (HTTP 403) sowie PDF-Monatsabrechnung, Jahresübersicht und betriebliche Auswertung fehlerfrei ausgeben.</li>
+    </ol>
+  </div>
+
+  <div class="callout info" style="margin-bottom:0;">
+    <strong>Dokumentations- &amp; Nachweispflicht:</strong> Sämtliche Änderungen im Repository werden in <code>CHANGELOG.md</code>
+    (namentlich mit GitHub-Account, Story-, Datei- und Commit-Verweis) sowie bei KI-Nutzung im <code>docs/AGENT_CHANGELOG.md</code>
+    festgehalten. Die Produktdokumentation wird einmalig in Markdown gepflegt und zu den Abgaben synchron als PDF exportiert.
+  </div>
+
+    <nav class="chapter-nav" aria-label="Kapitelwechsel">
+      <a href="12-user-stories.html">&larr; 12 · User Stories & Akzeptanzkriterien (20)</a>
+      <span class="spacer"></span>
+      <a href="index.html">Übersicht</a>
+      <span class="spacer"></span>
+      <a href="index.html">Zurück zur Übersicht &uarr;</a>
+    </nav>
+  </main>
+</body>
+</html>

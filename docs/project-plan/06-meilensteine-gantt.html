@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 – Meilensteinplan & Gantt-Diagramm | Projektplan G.U.R.K.E</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Projektplan-Navigation">
+    <div>
+      <a class="brand" href="index.html">G.U.R.K.E Projektplan 2026/27</a>
+      <span class="crumb"> &nbsp;/&nbsp; 06 · Meilensteinplan & Gantt-Diagramm</span>
+    </div>
+    <div>
+      <a href="index.html">Inhaltsverzeichnis</a>
+      &nbsp;·&nbsp;
+      <a href="../Projektplan_GURKE_2026_2027.pdf">Gesamt-PDF</a>
+    </div>
+  </nav>
+
+  <main class="page-sheet">
+    <h1 class="sec-title"><span class="num">7</span> Meilensteinplan (Abgabepakete A1–A4)</h1>
+  <p>
+    Die Meilensteine orientieren sich exakt an den verbindlichen Vorgaben in <code>LV_Projektbeschreibung_2026_2027.pdf</code>
+    (S. 6–7). Jedes Abgabepaket wird als <strong>Projekt-ZIP</strong> abgegeben, dessen Stand exakt mit dem zugehörigen
+    <strong>Git-Tag</strong> im Repository übereinstimmt, ergänzt um einen kurzen gemeinsamen Statusbericht.
+  </p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th style="width:7%;">ID</th>
+        <th style="width:13%;">Termin</th>
+        <th style="width:18%;">Meilenstein</th>
+        <th style="width:11%;">Git-Tag</th>
+        <th style="width:51%;">Erwarteter Stand &amp; verbindliche Abnahmekriterien</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>M0</strong></td>
+        <td>03.12.2026<br><small>(KW 49)</small></td>
+        <td><strong>Projektstart &amp; Kick-off</strong></td>
+        <td><code>v0.0-base</code></td>
+        <td>Repos (<code>Gurke-Deploy</code>, <code>Documents</code>, <code>.github</code>) gesichtet, Organigramm und Fachbereiche fixiert, bestehende Referenztests lokal ausgeführt (<code>15 passed</code>).</td>
+      </tr>
+      <tr style="background:#F0FDF4;">
+        <td><strong>A1</strong></td>
+        <td><strong>18.12.2026</strong><br><small>(KW 51, Fr)</small></td>
+        <td><strong>Projektplanung &amp; Entwurf</strong></td>
+        <td><code>v0.1-a1</code></td>
+        <td>Vollständiger Projektplan (Auftrag, SMART-Ziele, PSP, Gantt, Risiken, 20 User Stories), Architektur, Relationenschema &amp; Historisierungskonzept, REST-Schnittstellenvertrag mit konkreten JSON-Beispielen, UML-Diagramme, GoF-Musterplanung (8 Muster) und erste Referenztests + Code-Smell-Analyse am Ausgangscode.</td>
+      </tr>
+      <tr style="background:#EFF6FF;">
+        <td><strong>A2</strong></td>
+        <td><strong>14.01.2027</strong><br><small>(KW 02, Do)</small></td>
+        <td><strong>Prototyp &amp; Pitch</strong></td>
+        <td><code>v0.2-a2</code></td>
+        <td>Lokal vorführbare, bedienbare React-Oberfläche mit Navigation, allen 4 Fachansichten und konkreten fiktiven Beispieldaten (Stubs erlaubt). Vorstellung im 4-stündigen Pitch-Block: Git-Stand, Soll-Ist-Vergleich, GoF-Entwurf, Bedienablauf, offene Schnittstellen &amp; Risiken (jede Person erläutert SWP/PM, OOP &amp; WEB).</td>
+      </tr>
+      <tr style="background:#FFFBEB;">
+        <td><strong>A3</strong></td>
+        <td><strong>28.01.2027</strong><br><small>(KW 04, Do)</small></td>
+        <td><strong>Semesterstand &amp; integrierter Kern</strong></td>
+        <td><code>v0.3-a3</code></td>
+        <td>Mindestens ein vollständiger Referenzfall (Wien 2026) durchgängig über <strong>React &harr; FastAPI &harr; Domain &harr; SQLite</strong> nachgewiesen inkl. Speicherung; nachweisbarer Arbeitsstand je Bereich, phasengerechte Unit-/Integrationstests und fachbezogene Umsetzungsgespräche (Semesterbeurteilung).</td>
+      </tr>
+      <tr style="background:#FFF7ED;">
+        <td><strong>A4</strong></td>
+        <td><strong>26.02.2027</strong><br><small>(KW 08, Fr)</small></td>
+        <td><strong>Technische Endabnahme</strong></td>
+        <td><code>v1.0-a4</code></td>
+        <td>Vollständiger Pflichtkern (alle 7 Wien-2026-Fälle, DG-Abgaben, Grenz-/Fehlerfälle, Historisierung, Login/Rollen mit serverseitiger API-Sperre, Mitarbeiterportal, PDF-Monatsabrechnung, Jahres-/Betriebsauswertung), Start aus frischer Projektkopie anhand <code>README.md</code>, Testprotokoll, Changelog, Doku als Markdown + PDF, Projekt-ZIP.</td>
+      </tr>
+      <tr>
+        <td><strong>M5</strong></td>
+        <td>Anfang März 2027<br><small>(KW 09)</small></td>
+        <td><strong>Abschlusspräsentation</strong></td>
+        <td><code>v1.0-a4</code></td>
+        <td>Individuelle Präsentation im Kompetenzbereich SWP/PM (Richtwert: ca. 5 Minuten pro Person) zu eigenem Produktbeitrag, Architekturentscheidungen, Projektverlauf, relevantem Problem &amp; Qualitätssicherung + abschließende Umsetzungsgespräche.</td>
+      </tr>
+      <tr>
+        <td><strong>M6</strong></td>
+        <td><strong>19.03.2027</strong><br><small>(KW 11, Fr)</small></td>
+        <td><strong>Projektabschluss</strong></td>
+        <td><code>v1.0-final</code></td>
+        <td>Einarbeitung allfälliger Abnahmehinweise, finale Archivierung von Repository-Stand und Dokumentation, offizieller Projektabschluss.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>7.1 Einheitliches Abgabeschema &amp; Qualitätscheck je Meilenstein</h2>
+  <div class="callout">
+    <strong>Pflichtbestandteile jeder Abgabe (A1–A4):</strong>
+    (1) Projekt-ZIP mit aktuellem Code, Konfigurationsdateien, Tests, Dokumentation und Changelogs;
+    (2) Link zum GitHub-Repository <code>G-U-R-K-E/Gurke-Deploy</code> bzw. <code>G-U-R-K-E/Documents</code> samt eindeutigem Git-Tag/Commit-ID (100 % deckungsgleich mit ZIP);
+    (3) Gemeinsamer Statusbericht (erreichte vs. offene Stories, Planabweichungen, bekannte Fehler, Testergebnisse, nächste Schritte);
+    (4) Bei A4 zusätzlich die wesentlichen Dokumentationskapitel als formatierte PDFs synchron zum Markdown-Stand.
+  </div>
+<div class='page-break' style='margin-top:18px;'></div>
+<h1 class="sec-title"><span class="num">8</span> Terminplanung &amp; Gantt-Diagramm</h1>
+  <p>
+    Die Terminplanung umfasst alle <strong>16 Kalenderwochen</strong> vom Projektstart am <strong>03.12.2026 (KW 49)</strong>
+    bis zum Projektende am <strong>19.03.2027 (KW 11)</strong>. Gesetzliche Feiertage und schulfreie Zeiten in Wien
+    (<strong>08.12.</strong> Mariä Empfängnis, <strong>24.12.–06.01.</strong> Weihnachtsferien inkl. KW 53,
+    <strong>01.02.–07.02.</strong> Wiener Semesterferien in KW 05) sind explizit als unterrichtsfrei markiert und bei der
+    Aufwandskalkulation berücksichtigt.
+  </p>
+
+  <svg viewBox="0 0 844 364" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+<defs><pattern id="holi" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="#CBD5E1" stroke-width="1.6"/></pattern></defs>
+<rect x="0" y="0" width="844" height="364" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="0" y="0" width="844" height="42" rx="8" fill="#1E293B"/>
+<rect x="0" y="34" width="844" height="8" fill="#1E293B"/>
+<text x="12" y="25" font-size="9.5" font-weight="700" fill="#FFFFFF">ARBEITSPAKET / PHASE</text>
+<text x="224" y="25" text-anchor="end" font-size="8.2" font-weight="600" fill="#CBD5E1">OWNER</text>
+<line x1="232.0" y1="42" x2="232.0" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="250.8" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW49</text>
+<text x="250.8" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">03.12</text>
+<rect x="269.5" y="42" width="37.5" height="286" fill="#FEFCE8" opacity="0.6"/>
+<line x1="269.5" y1="42" x2="269.5" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="288.2" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW50</text>
+<text x="288.2" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">07.12</text>
+<line x1="307.0" y1="42" x2="307.0" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="325.8" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW51</text>
+<text x="325.8" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">14.12</text>
+<rect x="344.5" y="42" width="37.5" height="286" fill="#F1F5F9"/>
+<rect x="344.5" y="42" width="37.5" height="286" fill="url(#holi)" opacity="0.65"/>
+<line x1="344.5" y1="42" x2="344.5" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="363.2" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FDE68A">KW52</text>
+<text x="363.2" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">21.12</text>
+<rect x="382.0" y="42" width="37.5" height="286" fill="#F1F5F9"/>
+<rect x="382.0" y="42" width="37.5" height="286" fill="url(#holi)" opacity="0.65"/>
+<line x1="382.0" y1="42" x2="382.0" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="400.8" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FDE68A">KW53</text>
+<text x="400.8" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">28.12</text>
+<rect x="419.5" y="42" width="37.5" height="286" fill="#F1F5F9"/>
+<rect x="419.5" y="42" width="37.5" height="286" fill="url(#holi)" opacity="0.65"/>
+<line x1="419.5" y1="42" x2="419.5" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="438.2" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FDE68A">KW01</text>
+<text x="438.2" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">04.01</text>
+<line x1="457.0" y1="42" x2="457.0" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="475.8" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW02</text>
+<text x="475.8" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">11.01</text>
+<line x1="494.5" y1="42" x2="494.5" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="513.2" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW03</text>
+<text x="513.2" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">18.01</text>
+<line x1="532.0" y1="42" x2="532.0" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="550.8" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW04</text>
+<text x="550.8" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">25.01</text>
+<rect x="569.5" y="42" width="37.5" height="286" fill="#F1F5F9"/>
+<rect x="569.5" y="42" width="37.5" height="286" fill="url(#holi)" opacity="0.65"/>
+<line x1="569.5" y1="42" x2="569.5" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="588.2" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FDE68A">KW05</text>
+<text x="588.2" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">01.02</text>
+<line x1="607.0" y1="42" x2="607.0" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="625.8" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW06</text>
+<text x="625.8" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">08.02</text>
+<line x1="644.5" y1="42" x2="644.5" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="663.2" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW07</text>
+<text x="663.2" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">15.02</text>
+<line x1="682.0" y1="42" x2="682.0" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="700.8" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW08</text>
+<text x="700.8" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">22.02</text>
+<line x1="719.5" y1="42" x2="719.5" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="738.2" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW09</text>
+<text x="738.2" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">01.03</text>
+<line x1="757.0" y1="42" x2="757.0" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="775.8" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW10</text>
+<text x="775.8" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">08.03</text>
+<line x1="794.5" y1="42" x2="794.5" y2="328" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="813.2" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">KW11</text>
+<text x="813.2" y="31" text-anchor="middle" font-size="7" fill="#CBD5E1">15.03</text>
+<rect x="353.9" y="45" width="92" height="13" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.7"/>
+<text x="399.9" y="54" text-anchor="middle" font-size="6.8" font-weight="700" fill="#475569">Weihnachtsferien</text>
+<rect x="559.5" y="45" width="58" height="13" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.7"/>
+<text x="588.5" y="54" text-anchor="middle" font-size="6.6" font-weight="700" fill="#475569">Sem.-Ferien</text>
+<line x1="0" y1="64" x2="844" y2="64" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="56.5" font-size="8" font-weight="600" fill="#1E293B">1.1–1.3 Projektplan, Codeanalyse & Stories</text>
+<text x="224" y="56.5" text-anchor="end" font-size="7.2" fill="#64748B">Alle</text>
+<rect x="232.0" y="47" width="108.8" height="12" rx="3.5" fill="#334155" opacity="0.92"/>
+<polygon points="340.8,46.5 347.2,53 340.8,59.5 334.2,53" fill="#DC2626" stroke="#FFFFFF" stroke-width="1"/>
+<text x="349.8" y="56" text-anchor="start" font-size="7.3" font-weight="700" fill="#B91C1C">A1</text>
+<rect x="1" y="64" width="231" height="22" fill="#F8FAFC"/>
+<line x1="0" y1="86" x2="844" y2="86" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="78.5" font-size="8" font-weight="600" fill="#1E293B">2.1–2.2 Architektur, DB-Schema & API-Vertrag</text>
+<text x="224" y="78.5" text-anchor="end" font-size="7.2" fill="#64748B">Alle</text>
+<rect x="258.2" y="69" width="82.5" height="12" rx="3.5" fill="#475569" opacity="0.92"/>
+<line x1="0" y1="108" x2="844" y2="108" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="100.5" font-size="8" font-weight="600" fill="#1E293B">2.4 React-Prototyp & Stubs (Opt. Rohling)</text>
+<text x="224" y="100.5" text-anchor="end" font-size="7.2" fill="#64748B">Alle</text>
+<rect x="340.8" y="91" width="142.5" height="12" rx="3.5" fill="#5B82C1" opacity="0.92"/>
+<polygon points="483.2,90.5 489.8,97 483.2,103.5 476.8,97" fill="#DC2626" stroke="#FFFFFF" stroke-width="1"/>
+<text x="492.2" y="100" text-anchor="start" font-size="7.3" font-weight="700" fill="#B91C1C">A2</text>
+<rect x="1" y="108" width="231" height="22" fill="#F8FAFC"/>
+<line x1="0" y1="130" x2="844" y2="130" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="122.5" font-size="8" font-weight="600" fill="#1E293B">2.3 Auth-Basis, Konten & Rollenmodell</text>
+<text x="224" y="122.5" text-anchor="end" font-size="7.2" fill="#64748B">Paul / Alle</text>
+<rect x="442.0" y="113" width="120.0" height="12" rx="3.5" fill="#475569" opacity="0.92"/>
+<line x1="0" y1="152" x2="844" y2="152" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="144.5" font-size="8" font-weight="600" fill="#1E293B">3.1–3.3 Personalstammdaten, Merkmale & UI</text>
+<text x="224" y="144.5" text-anchor="end" font-size="7.2" fill="#64748B">Dragoljub</text>
+<rect x="438.2" y="135" width="213.7" height="12" rx="3.5" fill="#62B850" opacity="0.92"/>
+<rect x="1" y="152" width="231" height="22" fill="#F8FAFC"/>
+<line x1="0" y1="174" x2="844" y2="174" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="166.5" font-size="8" font-weight="600" fill="#1E293B">4.1–4.3 Verträge, Historisierung & Tarife</text>
+<text x="224" y="166.5" text-anchor="end" font-size="7.2" fill="#64748B">Emir</text>
+<rect x="438.2" y="157" width="198.8" height="12" rx="3.5" fill="#5B82C1" opacity="0.92"/>
+<line x1="0" y1="196" x2="844" y2="196" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="188.5" font-size="8" font-weight="600" fill="#1E293B">5.1–5.3 OOP-Rechenkern, Snapshots & UI</text>
+<text x="224" y="188.5" text-anchor="end" font-size="7.2" fill="#64748B">Mateja</text>
+<rect x="438.2" y="179" width="221.2" height="12" rx="3.5" fill="#B89364" opacity="0.92"/>
+<rect x="1" y="196" width="231" height="22" fill="#F8FAFC"/>
+<line x1="0" y1="218" x2="844" y2="218" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="210.5" font-size="8" font-weight="600" fill="#1E293B">Integrierter E2E-Durchstich (1. Ref.-Fall)</text>
+<text x="224" y="210.5" text-anchor="end" font-size="7.2" fill="#64748B">Alle</text>
+<rect x="487.0" y="201" width="71.2" height="12" rx="3.5" fill="#0F172A" opacity="0.92"/>
+<polygon points="558.2,200.5 564.8,207 558.2,213.5 551.8,207" fill="#DC2626" stroke="#FFFFFF" stroke-width="1"/>
+<text x="567.2" y="210" text-anchor="start" font-size="7.3" font-weight="700" fill="#B91C1C">A3</text>
+<line x1="0" y1="240" x2="844" y2="240" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="232.5" font-size="8" font-weight="600" fill="#1E293B">6.1–6.3 MA-Portal, PDF & Jahres-/DG-Ausw.</text>
+<text x="224" y="232.5" text-anchor="end" font-size="7.2" fill="#64748B">Paul</text>
+<rect x="550.8" y="223" width="138.7" height="12" rx="3.5" fill="#E8744A" opacity="0.92"/>
+<rect x="1" y="240" width="231" height="22" fill="#F8FAFC"/>
+<line x1="0" y1="262" x2="844" y2="262" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="254.5" font-size="8" font-weight="600" fill="#1E293B">5.4 & 3.4/4.4 Alle 7 Ref.-Fälle & Grenztests</text>
+<text x="224" y="254.5" text-anchor="end" font-size="7.2" fill="#64748B">Alle</text>
+<rect x="607.0" y="245" width="93.8" height="12" rx="3.5" fill="#B89364" opacity="0.92"/>
+<line x1="0" y1="284" x2="844" y2="284" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="276.5" font-size="8" font-weight="600" fill="#1E293B">6.4 Systemtests, Doku (MD+PDF), ZIP & Tag</text>
+<text x="224" y="276.5" text-anchor="end" font-size="7.2" fill="#64748B">Alle</text>
+<rect x="652.0" y="267" width="63.8" height="12" rx="3.5" fill="#E8744A" opacity="0.92"/>
+<polygon points="715.8,266.5 722.2,273 715.8,279.5 709.2,273" fill="#DC2626" stroke="#FFFFFF" stroke-width="1"/>
+<text x="724.8" y="276" text-anchor="start" font-size="7.3" font-weight="700" fill="#B91C1C">A4</text>
+<rect x="1" y="284" width="231" height="22" fill="#F8FAFC"/>
+<line x1="0" y1="306" x2="844" y2="306" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="298.5" font-size="8" font-weight="600" fill="#1E293B">Abschlusspräsentation & Fachgespräche</text>
+<text x="224" y="298.5" text-anchor="end" font-size="7.2" fill="#64748B">Alle</text>
+<rect x="719.5" y="289" width="48.8" height="12" rx="3.5" fill="#334155" opacity="0.92"/>
+<polygon points="768.2,288.5 774.8,295 768.2,301.5 761.8,295" fill="#DC2626" stroke="#FFFFFF" stroke-width="1"/>
+<text x="777.2" y="298" text-anchor="start" font-size="7.3" font-weight="700" fill="#B91C1C">Präs.</text>
+<line x1="0" y1="328" x2="844" y2="328" stroke="#E2E8F0" stroke-width="0.7"/>
+<text x="10" y="320.5" font-size="8" font-weight="600" fill="#1E293B">Puffer / Nachbesserung & Projektabschluss</text>
+<text x="224" y="320.5" text-anchor="end" font-size="7.2" fill="#64748B">Alle</text>
+<rect x="768.2" y="311" width="60.0" height="12" rx="3.5" fill="#94A3B8" opacity="0.92"/>
+<polygon points="828.2,310.5 834.8,317 828.2,323.5 821.8,317" fill="#DC2626" stroke="#FFFFFF" stroke-width="1"/>
+<text x="818.2" y="320" text-anchor="end" font-size="7.3" font-weight="700" fill="#B91C1C">Ende</text>
+<rect x="12" y="341" width="12" height="9" rx="2" fill="#62B850"/><text x="28" y="348.5" font-size="7.5" fill="#334155">Dragoljub (Personal)</text>
+<rect x="128" y="341" width="12" height="9" rx="2" fill="#5B82C1"/><text x="144" y="348.5" font-size="7.5" fill="#334155">Emir (Verträge/Historie)</text>
+<rect x="258" y="341" width="12" height="9" rx="2" fill="#B89364"/><text x="274" y="348.5" font-size="7.5" fill="#334155">Mateja (Lohnverr.)</text>
+<rect x="372" y="341" width="12" height="9" rx="2" fill="#E8744A"/><text x="388" y="348.5" font-size="7.5" fill="#334155">Paul (Ausw./PDF)</text>
+<rect x="480" y="341" width="12" height="9" rx="2" fill="#334155"/><text x="496" y="348.5" font-size="7.5" fill="#334155">Team / Querschnitt</text>
+<rect x="598" y="341" width="12" height="9" fill="url(#holi)" stroke="#94A3B8"/><text x="614" y="348.5" font-size="7.5" fill="#334155">Ferien (Wien)</text>
+<polygon points="695,340 701,345.5 695,351 689,345.5" fill="#DC2626"/><text x="706" y="348.5" font-size="7.5" font-weight="700" fill="#B91C1C">Meilenstein (A1–A4)</text>
+</svg>
+
+  <h2>8.1 Kritischer Pfad, Abhängigkeiten &amp; Zeitpuffer</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header" style="background:#1E293B;">Kritischer Pfad &amp; Schlüsselabhängigkeiten</div>
+      <ul>
+        <li><strong>Datenmodell &amp; API-Vertrag (AP 2.2) &rarr; Alle Fachmodule:</strong> Muss bis A1 (18.12.) eingefroren sein, damit ab KW 02 parallel entwickelt werden kann.</li>
+        <li><strong>Historisierungs-Core (AP 4.1) &rarr; Personal (3.2) &amp; Payroll (5.2):</strong> Emirs Gültigkeitsregeln werden in KW 02/03 als gemeinsames Fundament bereitgestellt.</li>
+        <li><strong>Rechenkern &amp; Snapshots (AP 5.1/5.2) &rarr; Reporting &amp; PDF (AP 6.1–6.3):</strong> Pauls Portal und Auswertungen konsumieren gespeicherte <code>payroll_runs</code>-Snapshots ab KW 04/06.</li>
+        <li><strong>Auth &amp; Rollen (AP 2.3) &rarr; Alle Router:</strong> Rollen-Dependencies stehen vor A3 bereit; jede Person sichert die eigenen Endpunkte bis KW 07 ab.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-header" style="background:#1E293B;">Kapazitäts- &amp; Pufferrechnung</div>
+      <ul>
+        <li><strong>Kalenderdauer:</strong> 16 Wochen gesamt, davon ca. <strong>3 Wochen Ferien/Feiertage</strong> (Weihnachten KW 52–01, Semesterferien KW 05, 08.12.).</li>
+        <li><strong>Effektive Unterrichtszeit bis A4 (26.02.):</strong> ~9,5 Unterrichtswochen &times; 6 UE &times; 4 Personen = <strong>~228 UE</strong> Unterrichtszeit + Eigenleistung (~60 UE) = <strong>288 UE</strong>.</li>
+        <li><strong>Explizite Zeitreserven:</strong> KW 07/08 enthält <strong>~15 % Integrations- und Bugfix-Puffer</strong> vor A4; KW 10–11 dient als Nachbesserungs- und Abschlussreserve nach der Präsentation.</li>
+      </ul>
+    </div>
+  </div>
+
+    <nav class="chapter-nav" aria-label="Kapitelwechsel">
+      <a href="05-projektstrukturplan.html">&larr; 05 · Projektstrukturplan (PSP / WBS)</a>
+      <span class="spacer"></span>
+      <a href="index.html">Übersicht</a>
+      <span class="spacer"></span>
+      <a href="07-ressourcenplan.html">07 · Ressourcenplan (Personal & Tech-Stack) &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>

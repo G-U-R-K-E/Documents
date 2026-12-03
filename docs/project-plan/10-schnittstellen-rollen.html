@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 – Schnittstellenkonzept & Rollenmodell | Projektplan G.U.R.K.E</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Projektplan-Navigation">
+    <div>
+      <a class="brand" href="index.html">G.U.R.K.E Projektplan 2026/27</a>
+      <span class="crumb"> &nbsp;/&nbsp; 10 · Schnittstellenkonzept & Rollenmodell</span>
+    </div>
+    <div>
+      <a href="index.html">Inhaltsverzeichnis</a>
+      &nbsp;·&nbsp;
+      <a href="../Projektplan_GURKE_2026_2027.pdf">Gesamt-PDF</a>
+    </div>
+  </nav>
+
+  <main class="page-sheet">
+    <h1 class="sec-title"><span class="num">12</span> Schnittstellenkonzept &amp; Rollenmodell (4er-Gruppe)</h1>
+
+  <h2>12.1 Externe REST/JSON-Schnittstelle &amp; Rollenmatrix</h2>
+  <p>
+    Die Kommunikation zwischen React-Frontend und Python-Backend erfolgt ausschließlich über eine versionierte REST-API
+    (<code>/api/v1/...</code>) im Format <strong>JSON</strong>. Datumsangaben nutzen <strong>ISO 8601</strong>
+    (<code>YYYY-MM-DD</code>); alle Geldbeträge werden exakt als <strong>Decimal-Strings</strong> mit zwei
+    Nachkommastellen (z. B. <code>"1928.97"</code>) übertragen, um JavaScript-Gleitkommafehler auszuschließen.
+    Authentifizierung (JWT) und Autorisierung (<code>Admin</code>, <code>PV</code>, <code>MA</code>) werden strikt
+    <strong>serverseitig</strong> geprüft.
+  </p>
+
+  <table class="data compact">
+    <thead>
+      <tr>
+        <th style="width:28%;">Endpunkt-Gruppe (HTTP / Pfad)</th>
+        <th style="width:11%;">Owner</th>
+        <th style="width:27%;">Fachlicher Zweck</th>
+        <th style="width:10%;">Admin</th>
+        <th style="width:10%;">PV</th>
+        <th style="width:14%;">Mitarbeiter:in</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>POST /api/v1/auth/login</code><br><code>CRUD /api/v1/users</code></td>
+        <td><span class="badge b-paul">Paul</span></td>
+        <td>Anmeldung (JWT-Ausgabe) &amp; Benutzer-/Rollenverwaltung</td>
+        <td>Vollzugriff</td>
+        <td>Nur Login</td>
+        <td>Nur Login</td>
+      </tr>
+      <tr>
+        <td><code>CRUD /api/v1/persons</code><br><code>POST /api/v1/persons/{id}/versions</code></td>
+        <td><span class="badge b-drago">Dragoljub</span></td>
+        <td>Stammdaten, Suche/Filter, Deaktivierung &amp; historisierte Merkmale</td>
+        <td>–</td>
+        <td>CRUD</td>
+        <td>Nur Eigene (R)</td>
+      </tr>
+      <tr>
+        <td><code>CRUD /api/v1/contracts</code><br><code>CRUD /api/v1/tariffs</code></td>
+        <td><span class="badge b-emir">Emir</span></td>
+        <td>Dienstverträge mit Gültigkeit &amp; versionierte Wien-2026-Tarifparameter</td>
+        <td>–</td>
+        <td>CRUD</td>
+        <td>Nur Eigene (R)</td>
+      </tr>
+      <tr>
+        <td><code>POST /api/v1/payrolls/calculate</code><br><code>POST/GET /api/v1/payrolls</code></td>
+        <td><span class="badge b-mateja">Mateja</span></td>
+        <td>Vorschau, Durchführung, Speicherung (Snapshot) &amp; Abruf von Abrechnungen</td>
+        <td>–</td>
+        <td>CRUD</td>
+        <td>Nur Eigene (R)</td>
+      </tr>
+      <tr>
+        <td><code>GET /api/v1/reports/payslip/{id}/pdf</code></td>
+        <td><span class="badge b-paul">Paul</span></td>
+        <td>PDF-Ausgabe einer gespeicherten Monatsabrechnung (Snapshot-basiert)</td>
+        <td>–</td>
+        <td>Alle</td>
+        <td>Nur Eigene</td>
+      </tr>
+      <tr>
+        <td><code>GET /api/v1/reports/annual</code><br><code>GET /api/v1/reports/company</code></td>
+        <td><span class="badge b-paul">Paul</span></td>
+        <td>Jahresübersicht (MA/PV) &amp; betriebliche Brutto-/DG-Kostenauswertung</td>
+        <td>–</td>
+        <td>Alle</td>
+        <td>Nur Eig. Jahr (<code>403</code> f. Betrieb)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>12.2 Konkrete Vertragsbeispiele (Erfolgs- &amp; Fehlerfall – Fall 1 Wien 2026)</h2>
+  <div class="grid-2">
+    <div>
+      <pre class="code-box">// POST /api/v1/payrolls  ->  HTTP 201 Created
+{
+  "person_id": 1, "year": 2026, "month": 6,
+  "inputs": {
+    "brutto": "2500.00", "wochenstunden": "38.5",
+    "pendlerpauschale": "58.00", "pendlereuro": "12.00"
+  },
+  "result": {
+    "geldbrutto": "2500.00", "sv": "434.25",
+    "lst_bmg": "2007.75", "lst": "136.78",
+    "auszahlung": "1928.97", "dg_gesamt": "3252.50"
+  }
+}</pre>
+    </div>
+    <div>
+      <pre class="code-box">// Fehlerfall 1: HTTP 409 Conflict (Zeit-Überschneidung)
+{
+  "code": "VALIDITY_OVERLAP",
+  "message": "Vertragszeitraum überschneidet Vertrag #4 (ab 2026-01-01).",
+  "details": { "conflicting_contract_id": 4 }
+}
+
+// Fehlerfall 2: HTTP 403 Forbidden (Fremdzugriff MA)
+{
+  "code": "FORBIDDEN_RESOURCE",
+  "message": "Zugriff auf fremde Mitarbeiterdaten ist nicht zulässig."
+}</pre>
+    </div>
+  </div>
+
+  <h2>12.3 Interne Modul- und Schichtengrenzen (für parallele Teamarbeit)</h2>
+  <table class="data compact" style="margin-bottom:0;">
+    <thead>
+      <tr>
+        <th style="width:22%;">Schichtengrenze</th>
+        <th style="width:24%;">Interne Operation / Signatur</th>
+        <th style="width:20%;">Anbieter &rarr; Nutzer</th>
+        <th style="width:34%;">Vertrag, Rückgabe &amp; Fehlerverhalten</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>History &rarr; Payroll</strong></td>
+        <td><code>resolve_context(person_id, year, month)</code></td>
+        <td><span class="badge b-emir">Emir</span> &rarr; <span class="badge b-mateja">Mateja</span></td>
+        <td>Liefert <code>EffectivePayrollContext</code> (gültige PersonVersion, Contract, TariffParameters); wirft <code>MissingValidityError</code> bei Lücken.</td>
+      </tr>
+      <tr>
+        <td><strong>Personal &rarr; History</strong></td>
+        <td><code>get_person_version_at(person_id, ref_date)</code></td>
+        <td><span class="badge b-drago">Drago</span> &rarr; <span class="badge b-emir">Emir</span></td>
+        <td>Liefert gültige <code>PersonVersion</code> zum Stichtag inkl. AVAB/FaBo/Pendler; wirft <code>PersonNotFoundError</code> / <code>InactivePersonError</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Payroll &rarr; Reporting</strong></td>
+        <td><code>get_saved_snapshots(filter_criteria)</code></td>
+        <td><span class="badge b-mateja">Mateja</span> &rarr; <span class="badge b-paul">Paul</span></td>
+        <td>Liefert unveränderliche <code>PayrollSnapshot</code>-Objekte inkl. Revisionsstatus für PDF-Ausgabe, Jahres- und Betriebsauswertung.</td>
+      </tr>
+      <tr>
+        <td><strong>Core Auth &rarr; Alle Router</strong></td>
+        <td><code>require_role(*roles)</code> / <code>require_self_or_pv</code></td>
+        <td><span class="badge b-paul">Paul</span> &rarr; <span class="badge b-all">Alle</span></td>
+        <td>FastAPI-Dependencies zur JWT-Prüfung; liefern <code>AuthUser</code> oder brechen zentral mit HTTP <code>401</code>/<code>403</code> ab.</td>
+      </tr>
+    </tbody>
+  </table>
+
+    <nav class="chapter-nav" aria-label="Kapitelwechsel">
+      <a href="09-architektur-datenmodell.html">&larr; 09 · Architektur, Refactoring & Historisierung</a>
+      <span class="spacer"></span>
+      <a href="index.html">Übersicht</a>
+      <span class="spacer"></span>
+      <a href="11-gof-solid-uml.html">11 · GoF-Entwurfsmuster, SOLID & UML &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>

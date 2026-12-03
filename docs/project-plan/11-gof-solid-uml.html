@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 – GoF-Entwurfsmuster, SOLID & UML | Projektplan G.U.R.K.E</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Projektplan-Navigation">
+    <div>
+      <a class="brand" href="index.html">G.U.R.K.E Projektplan 2026/27</a>
+      <span class="crumb"> &nbsp;/&nbsp; 11 · GoF-Entwurfsmuster, SOLID & UML</span>
+    </div>
+    <div>
+      <a href="index.html">Inhaltsverzeichnis</a>
+      &nbsp;·&nbsp;
+      <a href="../Projektplan_GURKE_2026_2027.pdf">Gesamt-PDF</a>
+    </div>
+  </nav>
+
+  <main class="page-sheet">
+    <h1 class="sec-title"><span class="num">13</span> Individuelle GoF-Entwurfsmuster- &amp; SOLID-Planung</h1>
+  <p>
+    Gemäß Projektvorgabe (<code>LV_Projektbeschreibung_2026_2027.pdf</code>, S. 5) wählt jede Person
+    <strong>mindestens zwei Muster aus dem offiziellen Gang-of-Four-Katalog (GoF)</strong> zur Lösung konkreter
+    Entwurfsprobleme im eigenen Fachbereich. Die Eignung der geplanten Muster wird vor der Implementierung mit den
+    OOP-Lehrenden besprochen; jedes Muster wird durch eigene Klassen, Codebeiträge und Unit-Tests nachgewiesen.
+  </p>
+
+  <table class="data compact">
+    <thead>
+      <tr>
+        <th style="width:14%;">Person</th>
+        <th style="width:17%;">GoF-Muster (Kategorie)</th>
+        <th style="width:27%;">Konkretes Entwurfsproblem</th>
+        <th style="width:26%;">Umsetzung &amp; Nutzen (SOLID)</th>
+        <th style="width:16%;">Alternative / Trade-off</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="2"><span class="badge b-paul">Paul</span><br><small>Auswertung &amp; PDF</small></td>
+        <td><strong>Adapter</strong><br><small>(Strukturmuster)</small></td>
+        <td>PDF-Bibliothek (WeasyPrint/ReportLab) soll austauschbar bleiben und Domänen-Snapshots nicht an eine externe Library koppeln.</td>
+        <td><code>PdfReportAdapter</code> implementiert schmales <code>DocumentExporter</code>-Interface (DIP/SRP); leichtes Mocking in Tests.</td>
+        <td>Direktaufruf im Service (geringerer Aufwand, aber harte Library-Kopplung).</td>
+      </tr>
+      <tr>
+        <td><strong>Strategy</strong><br><small>(Verhaltensmuster)</small></td>
+        <td>Unterschiedliche Auswertungslogiken (Monat, Jahr, Betrieb inkl. Behandlung fehlender Monate und Korrekturstände).</td>
+        <td><code>ReportAggregationStrategy</code> mit konkreten Strategien (OCP); leicht um optionale L16-Ausgabe erweiterbar.</td>
+        <td><code>if/elif</code>-Verzweigung im Service (wird bei neuen Reports unwartbar).</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><span class="badge b-mateja">Mateja</span><br><small>Lohnverrechnung</small></td>
+        <td><strong>Strategy</strong><br><small>(Verhaltensmuster)</small></td>
+        <td>Hartcodierte 2026-Berechnungsregeln (SV-Stufen, LSt-Tarif, Sonderzahlungen) sollen erweiterbar und isoliert testbar sein.</td>
+        <td><code>TaxTariffStrategy</code> / <code>SvTariffStrategy</code> (OCP/SRP); ermöglicht z. B. Jahr 2025 ohne Änderung des Ablaufs.</td>
+        <td>Tabellengetriebene Funktionen ohne Polymorphie (weniger flexibel bei Regeländerungen).</td>
+      </tr>
+      <tr>
+        <td><strong>Memento</strong><br><small>(Verhaltensmuster)</small></td>
+        <td>Abgeschlossene Abrechnungen müssen ihren exakten Zustand trotz späterer Stammdaten- oder Tarifänderungen bewahren.</td>
+        <td><code>PayrollSnapshot</code> kapselt Eingaben, Parameterstand und Ergebnis unveränderlich für 100 % historische Reproduzierbarkeit.</td>
+        <td>Reine Neuberechnung über Historie (fehleranfällig bei späteren Regeländerungen).</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><span class="badge b-emir">Emir</span><br><small>Verträge &amp; Historie</small></td>
+        <td><strong>Template Method</strong><br><small>(Verhaltensmuster)</small></td>
+        <td>Verträge und Tarifparameter teilen denselben Ablauf bei Gültigkeitsprüfung, Überschneidungs-Check und Versionierung.</td>
+        <td>Basisklasse <code>TemporalVersionHandler</code> definiert Ablauf-Skelett; Subklassen liefern entitätsspezifische Checks (DRY/OCP).</td>
+        <td>Duplizierte Validierungslogik je Service (hohes Fehlerpotenzial).</td>
+      </tr>
+      <tr>
+        <td><strong>Builder</strong><br><small>(Erzeugungsmuster)</small></td>
+        <td>Erstellung eines vollständigen, zeitpunktbezogenen Abrechnungskontexts aus Person, Vertrag &amp; Tarifen erfordert viele Prüfungen.</td>
+        <td><code>PayrollContextBuilder</code> prüft Vollständigkeit (Lückenprüfung) und liefert ein konsistentes Wert-Objekt (SRP).</td>
+        <td>Konstruktor mit 20+ Parametern (genau der Code Smell aus <code>Abrechnung.py</code>).</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><span class="badge b-drago">Dragoljub</span><br><small>Personaldaten</small></td>
+        <td><strong>Chain of Responsibility</strong><br><small>(Verhaltensmuster)</small></td>
+        <td>Stammdaten und Absetzbeträge (AVAB/AEAB, FaBo-Alter/Anteil, Pendler, Geburtsdatum) besitzen mehrstufige Fachregeln.</td>
+        <td>Verkettete <code>PersonValidator</code>-Handler (SRP/OCP); jede Fachregel ist einzeln test- und erweiterbar.</td>
+        <td>Monolithische <code>validate()</code>-Methode (schwer test- und lesbar).</td>
+      </tr>
+      <tr>
+        <td><strong>Factory Method</strong><br><small>(Erzeugungsmuster)</small></td>
+        <td>Erzeugung gültiger <code>PersonVersion</code>-Objekte aus API-DTOs und DB-Zeilen ohne fehlerhafte Active-Record-Konstruktorlogik.</td>
+        <td><code>PersonVersionFactory</code> kapselt Normalisierung, Defaultwerte und Instanziierung (SRP/DIP).</td>
+        <td>Direktes Konstruieren in Routern und Repositories (verteilte Logik).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>13.1 SOLID-Prinzipien &amp; geplante UML-Entwurfsdokumente</h2>
+  <div class="grid-2" style="margin-bottom:0;">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header" style="background:#1E293B;">Konkrete Umsetzung von SOLID im Projekt</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>SRP:</strong> Strikte Trennung von HTTP-Routing, Use-Case-Orchestrierung, reiner Fachberechnung und SQL-Persistenz.</li>
+        <li><strong>OCP:</strong> Neue Tarifjahre, Auswertungsarten oder Validierungsregeln werden über Strategien/Handler ergänzt statt Altcode zu ändern.</li>
+        <li><strong>LSP:</strong> Auflösung der falschen Vererbung <code>mitarbeiter(person)</code> zugunsten sauberer Komposition (<code>Contract &rarr; Person</code>).</li>
+        <li><strong>ISP &amp; DIP:</strong> Schmale Repository-/Exporter-Protokolle; Services hängen von Abstraktionen ab und sind mit In-Memory-Fakes isoliert testbar.</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header" style="background:#1E293B;">UML-Diagramme als Teil der Entwurfsdoku (A1/A2)</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>Klassendiagramm:</strong> Wesentliche Domänenklassen, Beziehungen, Repository-Interfaces und die 8 GoF-Muster (in Mermaid/draw.io).</li>
+        <li><strong>Aktivitätsdiagramme:</strong> Ersetzen den alten PAP für zentrale Abläufe (Monatsabrechnung inkl. SV/LSt/SZ/DG; Gültigkeitsprüfung bei Vertragsänderung).</li>
+        <li><strong>Sequenzdiagramme:</strong> Zusammenspiel <em>React &rarr; FastAPI &rarr; Service &rarr; Domain &rarr; SQLite</em> für je einen zentralen Ablauf pro Teammitglied.</li>
+      </ul>
+    </div>
+  </div>
+
+    <nav class="chapter-nav" aria-label="Kapitelwechsel">
+      <a href="10-schnittstellen-rollen.html">&larr; 10 · Schnittstellenkonzept & Rollenmodell</a>
+      <span class="spacer"></span>
+      <a href="index.html">Übersicht</a>
+      <span class="spacer"></span>
+      <a href="12-user-stories.html">12 · User Stories & Akzeptanzkriterien (20) &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>

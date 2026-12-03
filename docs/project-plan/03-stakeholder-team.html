@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 – Stakeholder-Analyse & Teamorganisation | Projektplan G.U.R.K.E</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Projektplan-Navigation">
+    <div>
+      <a class="brand" href="index.html">G.U.R.K.E Projektplan 2026/27</a>
+      <span class="crumb"> &nbsp;/&nbsp; 03 · Stakeholder-Analyse & Teamorganisation</span>
+    </div>
+    <div>
+      <a href="index.html">Inhaltsverzeichnis</a>
+      &nbsp;·&nbsp;
+      <a href="../Projektplan_GURKE_2026_2027.pdf">Gesamt-PDF</a>
+    </div>
+  </nav>
+
+  <main class="page-sheet">
+    <h1 class="sec-title"><span class="num">3</span> Stakeholder-Analyse</h1>
+  <table class="data ultra">
+    <thead>
+      <tr>
+        <th style="width:19%;">Stakeholder</th>
+        <th style="width:25%;">Rolle &amp; Interessen</th>
+        <th style="width:8%;">Einfluss</th>
+        <th style="width:8%;">Interesse</th>
+        <th style="width:40%;">Einbindungs- &amp; Kommunikationsstrategie</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lehrende SWP / PM</strong></td>
+        <td>Bewertung von Projektplan, Refactoring-Nachweis, QS, Tests, Git &amp; Präsentation</td>
+        <td><span class="badge b-high">Hoch</span></td>
+        <td><span class="badge b-high">Hoch</span></td>
+        <td>Pünktliche Abgaben (A1–A4), transparente Statusberichte, Vorher-Nachher-Refactoring-Doku, Umsetzungsgespräche.</td>
+      </tr>
+      <tr>
+        <td><strong>Lehrende OOP</strong></td>
+        <td>Prüfung von Klassenentwurf, UML, SOLID und mind. 2 GoF-Mustern pro Person</td>
+        <td><span class="badge b-high">Hoch</span></td>
+        <td><span class="badge b-high">Hoch</span></td>
+        <td>Vorab-Abstimmung der 8 GoF-Muster vor Umsetzung (A1/A2), nachvollziehbare Klassendiagramme &amp; Unit-Tests.</td>
+      </tr>
+      <tr>
+        <td><strong>Lehrende WEB</strong></td>
+        <td>Bewertung von React-UI, REST/JSON-Verträgen, Rollen/Auth &amp; Datenfluss</td>
+        <td><span class="badge b-high">Hoch</span></td>
+        <td><span class="badge b-high">Hoch</span></td>
+        <td>Vollständige Schnittstellendokumentation mit konkreten Beispielen (A1), früher React-Pitch (A2), E2E-Nachweis (A3).</td>
+      </tr>
+      <tr>
+        <td><strong>Projektteam G.U.R.K.E</strong><br>(Paul, Mateja, Emir, Drago)</td>
+        <td>Umsetzung, klar abgegrenzte Individualnachweise, saubere Integration, gute Note</td>
+        <td><span class="badge b-high">Hoch</span></td>
+        <td><span class="badge b-high">Hoch</span></td>
+        <td>Wöchentliches Sync in den UE, GitHub Projects Kanban-Board, Feature-Branches mit PR-Reviews, Vertical-Slice-Ownership.</td>
+      </tr>
+      <tr>
+        <td><strong>Personalverrechner:in (PV)</strong></td>
+        <td>Fehlerfreie Abrechnung, Historien-Nachvollziehbarkeit, Betriebsauswertung</td>
+        <td><span class="badge b-med">Mittel</span></td>
+        <td><span class="badge b-high">Hoch</span></td>
+        <td>Realitätsnahe User Stories, klare deutsche Fehlermeldungen, centgenaue Wien-2026-Referenzfälle.</td>
+      </tr>
+      <tr>
+        <td><strong>Mitarbeiter:in (MA)</strong></td>
+        <td>Einfacher lesender Zugriff auf eigene Monatsabrechnungen, Jahresübersicht &amp; PDF</td>
+        <td><span class="badge b-low">Gering</span></td>
+        <td><span class="badge b-med">Mittel</span></td>
+        <td>Übersichtliche Self-Service-Ansicht (Paul), strikte Trennung per serverseitigem API-Rollenschutz (HTTP 403).</td>
+      </tr>
+      <tr>
+        <td><strong>Administrator:in (Admin)</strong></td>
+        <td>Sichere Benutzer-/Rollenverwaltung, reproduzierbare Installation &amp; Seed-Daten</td>
+        <td><span class="badge b-med">Mittel</span></td>
+        <td><span class="badge b-med">Mittel</span></td>
+        <td>Admin-Kontenverwaltung, geschützte Passwort-Hashes (Argon2/bcrypt), Start aus frischer Kopie per <code>README.md</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h1 class="sec-title" style="margin-top:8px;"><span class="num">4</span> Teamorganisation &amp; Organigramm</h1>
+
+  <div class="org-wrap">
+    <img src="assets/organigramm.jpg" alt="Organigramm Lohnverrechnung G.U.R.K.E">
+    <div class="org-caption">Abb. 1: Projektorganigramm der 4er-Gruppe G.U.R.K.E – Gruppenleitung und fachliche Bereichszuordnung.</div>
+  </div>
+
+  <h2 style="margin-top:6px;">4.1 Zuständigkeits-, Vertretungs- &amp; Kompetenzmatrix</h2>
+  <table class="data ultra" style="margin-bottom:4px;">
+    <thead>
+      <tr>
+        <th style="width:16%;">Teammitglied</th>
+        <th style="width:23%;">Fachlicher Hauptbereich</th>
+        <th style="width:19%;">Querschnittsaufgabe</th>
+        <th style="width:12%;">Vertretung</th>
+        <th style="width:30%;">Individuelle Nachweise (SWP · OOP · WEB)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge b-paul">Paul Hinterbauer</span><br><small><strong>Gruppenleitung</strong></small></td>
+        <td><strong>Auswertung, PDF-Ausgabe &amp; Mitarbeiteransicht</strong></td>
+        <td>PM-Koordination, Abgaben (ZIP/Tags), <strong>Koord. Rollenmodell &amp; Auth</strong></td>
+        <td>Mateja Gvozdenac</td>
+        <td><strong>SWP:</strong> Gesamtplan, Systemtests, Release · <strong>OOP:</strong> Adapter &amp; Strategy · <strong>WEB:</strong> MA-Portal, Auth-Guards, Auswertungs-UI</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-mateja">Mateja Gvozdenac</span></td>
+        <td><strong>Lohnverrechnung</strong> (Rechenkern, SV, LSt, SZ, DG, Snapshots)</td>
+        <td>QS der 7 Referenzfälle &amp; <code>seed.py</code></td>
+        <td>Paul Hinterbauer</td>
+        <td><strong>SWP:</strong> Codeanalyse <code>Abrechnung.py</code>, Ref.-Tests · <strong>OOP:</strong> Strategy &amp; Memento · <strong>WEB:</strong> Abrechnungs-API &amp; Berechnungs-UI</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-emir">Emir Keser</span></td>
+        <td><strong>Vertragsdaten &amp; Historisierung</strong> (Verträge, Tarife, Gültigkeiten)</td>
+        <td><strong>Koord. Historisierungskonzept</strong> &amp; Alembic-Migrationen</td>
+        <td>Dragoljub Mitrovic</td>
+        <td><strong>SWP:</strong> Refactoring <code>employee.py</code>, Zeittests · <strong>OOP:</strong> Template Method &amp; Builder · <strong>WEB:</strong> Vertrags-/Tarif-API &amp; Zeitraum-UI</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-drago">Dragoljub Mitrovic</span></td>
+        <td><strong>Personalstammdaten &amp; pers. Abrechnungsmerkmale</strong></td>
+        <td>Schnittstellen-Redaktion (<code>api-spec.md</code>) &amp; Konten-Verknüpfung</td>
+        <td>Emir Keser</td>
+        <td><strong>SWP:</strong> Refactoring <code>person.py</code>, Stammdatentests · <strong>OOP:</strong> Chain of Resp. &amp; Factory Method · <strong>WEB:</strong> Mitarbeiter-CRUD, Suche/Filter</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:7.3pt;color:#475569;margin-bottom:0;">
+    <strong>Vertretungsregel:</strong> Paarweise Code-Reviews (Paul &harr; Mateja, Emir &harr; Dragoljub) sichern Wissenstransfer.
+    Bei Ausfall (&gt; 3 Tage) übernimmt die benannte Vertretung zeitkritische Schnittstellen-Tasks ohne Projektstillstand.
+  </p>
+
+    <nav class="chapter-nav" aria-label="Kapitelwechsel">
+      <a href="02-ziele-abgrenzung.html">&larr; 02 · SMART-Ziele, Nicht-Ziele & Erweiterungen</a>
+      <span class="spacer"></span>
+      <a href="index.html">Übersicht</a>
+      <span class="spacer"></span>
+      <a href="04-vorgehensmodell.html">04 · Vorgehensmodell & Zusammenarbeitsregeln &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>

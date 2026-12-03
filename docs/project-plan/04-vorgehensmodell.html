@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04 – Vorgehensmodell & Zusammenarbeitsregeln | Projektplan G.U.R.K.E</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Projektplan-Navigation">
+    <div>
+      <a class="brand" href="index.html">G.U.R.K.E Projektplan 2026/27</a>
+      <span class="crumb"> &nbsp;/&nbsp; 04 · Vorgehensmodell & Zusammenarbeitsregeln</span>
+    </div>
+    <div>
+      <a href="index.html">Inhaltsverzeichnis</a>
+      &nbsp;·&nbsp;
+      <a href="../Projektplan_GURKE_2026_2027.pdf">Gesamt-PDF</a>
+    </div>
+  </nav>
+
+  <main class="page-sheet">
+    <h1 class="sec-title"><span class="num">5</span> Vorgehensmodell &amp; Zusammenarbeitsregeln</h1>
+
+  <h2>5.1 Begründetes Vorgehensmodell: Hybrid („Water-Scrum-Fall“)</h2>
+  <p>
+    Für das Projekt G.U.R.K.E wird ein <strong>hybrides Vorgehensmodell</strong> gewählt, das einen
+    <strong>phasenorientierten Makro-Rahmen</strong> mit <strong>iterativ-inkrementellen Sprints (Scrum-nah)</strong>
+    auf der Mikro-Ebene verbindet:
+  </p>
+  <ul>
+    <li><strong>Warum kein reines Wasserfallmodell?</strong> Schon am 14.01.2027 (A2) muss ein vorführbarer React-Prototyp vorliegen; Detailfragen zu UI-Bedienabläufen, Validierungsmeldungen und Randfällen der Historisierung werden durch frühes Prototyping und schrittweise Integration deutlich zuverlässiger gelöst.</li>
+    <li><strong>Warum kein reines Scrum?</strong> Der schulische Rahmen gibt feste Abgabemeilensteine (A1–A4), eine verpflichtende vorgelagerte Entwurfsphase (A1: vollständige Architektur-, Datenmodell- und Schnittstellenplanung vor Implementierung) sowie eine feste Teilzeit-Kapazität (6 UE/Woche mit Ferienunterbrechungen) vor.</li>
+    <li><strong>Vorteil des hybriden Modells:</strong> Maximale Termin- und Planungssicherheit für die vier Bewertungsmeilensteine bei gleichzeitiger Flexibilität, frühem Feedback und kontinuierlicher testgetriebener Integration.</li>
+  </ul>
+
+  
+<svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg" class="diagram-svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <rect x="6" y="6" width="808" height="193" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="20" y="25" font-size="10.5" font-weight="700" fill="#334155" letter-spacing="0.5">MAKRO-EBENE: PHASENORIENTIERTER MEILENSTEIN-RAHMEN (A1 – A4)</text>
+
+  <!-- Phase 1 -->
+  <rect x="20" y="38" width="175" height="84" rx="8" fill="#FFFFFF" stroke="#62B850" stroke-width="2"/>
+  <rect x="20" y="38" width="175" height="22" rx="7" fill="#62B850"/>
+  <rect x="20" y="52" width="175" height="8" fill="#62B850"/>
+  <text x="107" y="53" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">PHASE 1 · ANALYSE &amp; DESIGN</text>
+  <text x="30" y="76" font-size="8.8" fill="#1E293B">• Codeanalyse &amp; Referenztests</text>
+  <text x="30" y="90" font-size="8.8" fill="#1E293B">• Architektur, DB &amp; API-Vertrag</text>
+  <text x="30" y="104" font-size="8.8" fill="#1E293B">• UML, GoF-Planung, Stories</text>
+  <text x="107" y="117" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803D">03.12. – 18.12.2026</text>
+
+  <line x1="195" y1="80" x2="223" y2="80" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <polygon points="209,68 218,80 209,92 200,80" fill="#1E293B"/>
+  <text x="209" y="83" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">A1</text>
+
+  <!-- Phase 2 -->
+  <rect x="226" y="38" width="175" height="84" rx="8" fill="#FFFFFF" stroke="#5B82C1" stroke-width="2"/>
+  <rect x="226" y="38" width="175" height="22" rx="7" fill="#5B82C1"/>
+  <rect x="226" y="52" width="175" height="8" fill="#5B82C1"/>
+  <text x="313" y="53" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">PHASE 2 · PROTOTYPING</text>
+  <text x="236" y="76" font-size="8.8" fill="#1E293B">• React-Rohling &amp; Navigation</text>
+  <text x="236" y="90" font-size="8.8" fill="#1E293B">• Fiktive Beispieldaten / Stubs</text>
+  <text x="236" y="104" font-size="8.8" fill="#1E293B">• Pitch-Block (SWP/OOP/WEB)</text>
+  <text x="313" y="117" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1D4ED8">19.12. – 14.01.2027 (inkl. Ferien)</text>
+
+  <line x1="401" y1="80" x2="429" y2="80" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <polygon points="415,68 424,80 415,92 406,80" fill="#1E293B"/>
+  <text x="415" y="83" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">A2</text>
+
+  <!-- Phase 3 -->
+  <rect x="432" y="38" width="175" height="84" rx="8" fill="#FFFFFF" stroke="#B89364" stroke-width="2"/>
+  <rect x="432" y="38" width="175" height="22" rx="7" fill="#B89364"/>
+  <rect x="432" y="52" width="175" height="8" fill="#B89364"/>
+  <text x="519" y="53" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">PHASE 3 · KERN-INTEGRATION</text>
+  <text x="442" y="76" font-size="8.8" fill="#1E293B">• Refactoring Rechenkern + DB</text>
+  <text x="442" y="90" font-size="8.8" fill="#1E293B">• Mind. 1 Referenzfall E2E</text>
+  <text x="442" y="104" font-size="8.8" fill="#1E293B">• Unit-/Integrationstests</text>
+  <text x="519" y="117" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400E">15.01. – 28.01.2027</text>
+
+  <line x1="607" y1="80" x2="635" y2="80" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <polygon points="621,68 630,80 621,92 612,80" fill="#1E293B"/>
+  <text x="621" y="83" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">A3</text>
+
+  <!-- Phase 4 -->
+  <rect x="638" y="38" width="162" height="84" rx="8" fill="#FFFFFF" stroke="#E8744A" stroke-width="2"/>
+  <rect x="638" y="38" width="162" height="22" rx="7" fill="#E8744A"/>
+  <rect x="638" y="52" width="162" height="8" fill="#E8744A"/>
+  <text x="719" y="53" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">PHASE 4 · ABNAHME</text>
+  <text x="648" y="76" font-size="8.8" fill="#1E293B">• Alle 7 Fälle + Auth/PDF</text>
+  <text x="648" y="90" font-size="8.8" fill="#1E293B">• Systemtests &amp; Doku-PDF</text>
+  <text x="648" y="104" font-size="8.8" fill="#1E293B">• ZIP, Tag A4 &amp; Präsentation</text>
+  <text x="719" y="117" text-anchor="middle" font-size="8.2" font-weight="700" fill="#C2410C">29.01. – 19.03.2027</text>
+
+  <!-- Micro layer bar -->
+  <rect x="20" y="136" width="780" height="52" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="34" y="154" font-size="9.5" font-weight="700" fill="#1E3A8A">MIKRO-EBENE (ITERATIV / SCRUM-NAH): 1- BIS 2-WOCHEN-SPRINTS INNERHALB DER PHASEN</text>
+
+  <rect x="34" y="162" width="132" height="20" rx="4" fill="#FFFFFF" stroke="#60A5FA"/>
+  <text x="100" y="175" text-anchor="middle" font-size="8.3" font-weight="600" fill="#1E40AF">1. Story-Planung (Kanban)</text>
+  <line x1="166" y1="172" x2="188" y2="172" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrBlue)"/>
+
+  <rect x="191" y="162" width="142" height="20" rx="4" fill="#FFFFFF" stroke="#60A5FA"/>
+  <text x="262" y="175" text-anchor="middle" font-size="8.3" font-weight="600" fill="#1E40AF">2. Feature-Branch &amp; Code</text>
+  <line x1="333" y1="172" x2="355" y2="172" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrBlue)"/>
+
+  <rect x="358" y="162" width="132" height="20" rx="4" fill="#FFFFFF" stroke="#60A5FA"/>
+  <text x="424" y="175" text-anchor="middle" font-size="8.3" font-weight="600" fill="#1E40AF">3. Autom. Tests &amp; Lint</text>
+  <line x1="490" y1="172" x2="512" y2="172" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrBlue)"/>
+
+  <rect x="515" y="162" width="132" height="20" rx="4" fill="#FFFFFF" stroke="#60A5FA"/>
+  <text x="581" y="175" text-anchor="middle" font-size="8.3" font-weight="600" fill="#1E40AF">4. PR-Review &amp; Merge</text>
+  <line x1="647" y1="172" x2="669" y2="172" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrBlue)"/>
+
+  <rect x="672" y="162" width="116" height="20" rx="4" fill="#1E3A8A"/>
+  <text x="730" y="175" text-anchor="middle" font-size="8.3" font-weight="700" fill="#FFFFFF">5. Weekly Sync / DoD</text>
+</svg>
+
+
+  <h2>5.2 Regeln für Abstimmung, Git-Workflow, Integration &amp; Änderungen</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header" style="background:#1E293B;">Abstimmung &amp; Steuerung</div>
+      <ul>
+        <li><strong>Weekly Sync (15 Min.):</strong> Zu Beginn jedes wöchentlichen Unterrichtsblocks – Abgleich von Fortschritt, Blockern, offenen PRs und Schnittstellen.</li>
+        <li><strong>Task-Board:</strong> GitHub Projects Kanban-Board mit Spalten <em>Backlog &rarr; Ready &rarr; In Progress &rarr; PR Review &rarr; Done</em>; jede User Story ist mit Tasks und AP-IDs verknüpft.</li>
+        <li><strong>Soll-Ist-Abgleich:</strong> Wöchentliche Prüfung gegen Gantt-Plan; bei Abweichung &gt; 1 Woche wird priorisiert (Pflichtkern vor Erweiterungen).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-header" style="background:#1E293B;">Git-Workflow &amp; Integration</div>
+      <ul>
+        <li><strong>Branch-Modell:</strong> Geschützter <code>main</code>-Branch; Arbeit ausschließlich in Feature-/Refactor-Branches (z. B. <code>refactor/payroll-core</code>, <code>feat/personal-history</code>).</li>
+        <li><strong>Conventional Commits 1.0.0:</strong> Einheitliche Commit-Syntax lt. <code>STYLE_GUIDE.md</code> (z. B. <code>refactor(payroll): extract tax strategy</code>).</li>
+        <li><strong>4-Augen-Prinzip:</strong> Jeder Merge in <code>main</code> erfordert einen Pull Request (Template aus <code>.github</code>) und mind. 1 fachliches Review + grüne Tests.</li>
+        <li><strong>Abgabe-Tags:</strong> Verbindliche Git-Tags <code>v0.1-a1</code>, <code>v0.2-a2</code>, <code>v0.3-a3</code>, <code>v1.0-a4</code> müssen exakt dem abgegebenen Projekt-ZIP entsprechen.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header" style="background:#334155;">Änderungsmanagement (Change Control)</div>
+      <ul>
+        <li><strong>Schnittstellen- &amp; DB-Änderungen:</strong> Änderungen an <code>api-spec.md</code> oder am Relationenschema dürfen nie einseitig erfolgen – Abstimmung zwischen Anbieter und Verbraucher, Versionierung in der Änderungshistorie und Anpassung der Tests.</li>
+        <li><strong>Scope-Änderungen:</strong> Optionale Erweiterungen werden erst nach Erfüllung des Pflichtkerns und vorheriger Abstimmung mit den zuständigen Lehrenden gestartet.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-header" style="background:#334155;">Definition of Done (DoD) &amp; KI-Regeln</div>
+      <ul>
+        <li>Code entspricht <code>STYLE_GUIDE.md</code> (<code>ruff</code>/Linting sauber) und hält <code>Decimal</code>-Regeln ein.</li>
+        <li>Relevante Unit- und Integrationstests sind implementiert und laufen vollständig grün.</li>
+        <li><code>CHANGELOG.md</code> (menschlicher Commit-Account, z. B. <code>PHinterbauer</code>) und <code>docs/AGENT_CHANGELOG.md</code> (bei KI-Unterstützung) wurden gepflegt.</li>
+        <li><strong>KI-Nachweis:</strong> Jede übernommene KI-Hilfe wird fachlich geprüft, knapp dokumentiert (Tool, Zweck, Überprüfung) und kann im Gespräch erklärt werden.</li>
+      </ul>
+    </div>
+  </div>
+
+    <nav class="chapter-nav" aria-label="Kapitelwechsel">
+      <a href="03-stakeholder-team.html">&larr; 03 · Stakeholder-Analyse & Teamorganisation</a>
+      <span class="spacer"></span>
+      <a href="index.html">Übersicht</a>
+      <span class="spacer"></span>
+      <a href="05-projektstrukturplan.html">05 · Projektstrukturplan (PSP / WBS) &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>

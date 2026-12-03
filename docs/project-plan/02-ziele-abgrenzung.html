@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 – SMART-Ziele, Nicht-Ziele & Erweiterungen | Projektplan G.U.R.K.E</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Projektplan-Navigation">
+    <div>
+      <a class="brand" href="index.html">G.U.R.K.E Projektplan 2026/27</a>
+      <span class="crumb"> &nbsp;/&nbsp; 02 · SMART-Ziele, Nicht-Ziele & Erweiterungen</span>
+    </div>
+    <div>
+      <a href="index.html">Inhaltsverzeichnis</a>
+      &nbsp;·&nbsp;
+      <a href="../Projektplan_GURKE_2026_2027.pdf">Gesamt-PDF</a>
+    </div>
+  </nav>
+
+  <main class="page-sheet">
+    <h1 class="sec-title"><span class="num">2</span> Projektziele (SMART), Nicht-Ziele &amp; Erfolgskriterien</h1>
+
+  <h2>2.1 SMART-Projektziele (Pflichtkern 4er-Gruppe)</h2>
+  <p>
+    Alle Hauptziele sind nach dem <strong>SMART-Prinzip</strong> (Spezifisch, Messbar, Attraktiv/Akzeptiert, Realistisch,
+    Terminiert) definiert und direkt an überprüfbare Abnahmekriterien gekoppelt:
+  </p>
+
+  <table class="data compact">
+    <thead>
+      <tr>
+        <th style="width:5%;">ID</th>
+        <th style="width:24%;">Ziel (Spezifisch)</th>
+        <th style="width:31%;">Messbarkeit &amp; Erfolgskriterium (M)</th>
+        <th style="width:25%;">Akzeptanz &amp; Realismus (A/R)</th>
+        <th style="width:15%;">Termin (T)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Z1</strong></td>
+        <td><strong>Vollständige Planung &amp; Architektur</strong><br>Projektplan, DB-Schema, API-Vertrag, UML &amp; GoF-Design liegen abgestimmt vor.</td>
+        <td>100 % der Pflichtkapitel lt. Skriptum S. 6, 20 User Stories (5/Person), 8 GoF-Begründungen und 15 bestehende Rechen-/DB-Tests grün.</td>
+        <td>Gemeinsam vom Team verabschiedet; in 3 Wochen (KW 49–51) mit 4 Personen realistisch.</td>
+        <td><strong>18.12.2026</strong><br>(Meilenstein A1)</td>
+      </tr>
+      <tr>
+        <td><strong>Z2</strong></td>
+        <td><strong>Bedienbarer React-Prototyp</strong><br>Optischer Rohling mit Navigation, Rollenansichten und fiktiven Beispieldaten.</td>
+        <td>Lokal startbare React-App mit allen 4 Fachansichten (Personal, Verträge, Abrechnung, Portal/Auswertung) im 4h-Pitch vorgeführt.</td>
+        <td>Stubs/Testdaten erlaubt; sichert frühzeitiges WEB- und UX-Feedback der Lehrenden.</td>
+        <td><strong>14.01.2027</strong><br>(Meilenstein A2)</td>
+      </tr>
+      <tr>
+        <td><strong>Z3</strong></td>
+        <td><strong>Integrierter End-to-End-Kern</strong><br>Mindestens 1 Wien-2026-Referenzfall durchgängig über React, FastAPI und SQLite.</td>
+        <td>Fall 1 (Auszahlung <code>1.928,97 EUR</code>) wird über API berechnet, als Snapshot gespeichert und im Frontend angezeigt; Unit-/Integrationstests grün.</td>
+        <td>Baut direkt auf A1-Vertrag &amp; A2-UI auf; beweist Funktionsfähigkeit der Gesamtarchitektur.</td>
+        <td><strong>28.01.2027</strong><br>(Meilenstein A3)</td>
+      </tr>
+      <tr>
+        <td><strong>Z4</strong></td>
+        <td><strong>OOP-Refactoring &amp; 7 Referenzfälle</strong><br>Vollständiger Rechenkern (DN/DG, SV, LSt, SZ, Sachbezug) nach SOLID &amp; GoF.</td>
+        <td>Alle 7 Fälle aus <code>referenzfaelle_2026.json</code> centgenau bestanden, mind. 2 GoF-Muster je Person im Code + Tests, alle Code Smells dokumentiert behoben.</td>
+        <td>Bestandslogik aus <code>Abrechnung.py</code> dient als verifiziertes Sicherheitsnetz.</td>
+        <td><strong>26.02.2027</strong><br>(Meilenstein A4)</td>
+      </tr>
+      <tr>
+        <td><strong>Z5</strong></td>
+        <td><strong>Historisierung &amp; Reproduzierbarkeit</strong><br>Zeitabhängige Stammdaten, Verträge &amp; Tarife mit unveränderlichen Abrechnungen.</td>
+        <td>Umzug, Vertragsänderung und Parameterwechsel liefern je Abrechnungsmonat den gültigen Stand; alte Abrechnungen bleiben 100 % unverändert; Überschneidungen liefern HTTP 409/422.</td>
+        <td>Klares Intervallmodell <code>[valid_from, valid_to)</code> + Snapshot-Tabelle in SQLite.</td>
+        <td><strong>26.02.2027</strong><br>(Meilenstein A4)</td>
+      </tr>
+      <tr>
+        <td><strong>Z6</strong></td>
+        <td><strong>Rollen, Mitarbeiterportal, Auswertung &amp; PDF</strong><br>4er-Zusatzumfang sicher und reproduzierbar lokal lauffähig.</td>
+        <td>Serverseitige Rollenprüfung (<code>Admin</code>, <code>PV</code>, <code>MA</code>) sperrt fremde API-Aufrufe (HTTP 403); PDF-Monatszettel, Jahresübersicht &amp; betriebliche DG-Auswertung getestet; Start aus frischer Kopie per <code>README.md</code>.</td>
+        <td>Aufgeteilt über klares Rollen-Core-Modul und eigenes Reporting-Slice (Paul).</td>
+        <td><strong>26.02.2027</strong><br>(Präs. Anfang März)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.2 Nicht-Ziele &amp; explizite Abgrenzung</h2>
+  <div class="grid-2" style="margin-bottom:4px;">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header" style="background:#991B1B;">Fachliche Nicht-Ziele</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>Keine produktive Lohnverrechnung</strong> und keine Rechts- oder Steuerberatung.</li>
+        <li><strong>Keine amtliche Übermittlung</strong> an Behörden (kein ELDA, kein elektronischer L16-Versand, kein XML-Pflichtexport).</li>
+        <li><strong>Nicht abgebildete Sonderfälle:</strong> Teilmonate/Aliquotierung, Lehrlinge, geringfügig (&le; 551,10 EUR), Mehrfachbeschäftigung, andere Bundesländer, Kontrollsechstel &amp; Aufrollungen.</li>
+        <li><strong>Keine Zeitwirtschaft / Urlaubsverwaltung</strong> und keine Auslandsentsendungen im Pflichtkern.</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header" style="background:#991B1B;">Technische &amp; organisatorische Nicht-Ziele</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>Keine realen Personaldaten:</strong> Ausschließlich fiktive Musterdatensätze; keine produktiven Credentials im Repository.</li>
+        <li><strong>Keine kostenpflichtigen Cloud-Dienste</strong> oder externe Produktivsysteme für die lokale Kernfunktion.</li>
+        <li><strong>Keine Weiterentwicklung der Tkinter-GUI:</strong> <code>modules/gui.py</code> wird durch React abgelöst.</li>
+        <li><strong>Keine Veränderung der Quell-PDFs</strong> in <code>Documents/Input/</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>2.3 Geplante optionale Erweiterungen (nur nach Pflichtkern &amp; Abstimmung mit Lehrenden)</h2>
+  <table class="data compact" style="margin-bottom:0;">
+    <thead>
+      <tr>
+        <th style="width:23%;">Erweiterung</th>
+        <th style="width:43%;">Fachlicher / technischer Nutzen</th>
+        <th style="width:17%;">Zuständig</th>
+        <th style="width:17%;">Kompetenz-Fokus</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>CI-Pipeline (GitHub Actions)</strong></td>
+        <td>Automatisierte Ausführung von <code>pytest</code>, <code>ruff</code> und <code>vitest</code> bei jedem Push/Pull-Request auf <code>main</code>.</td>
+        <td><span class="badge b-all">Team / Paul</span></td>
+        <td>SWP/PM (Vertiefte QS)</td>
+      </tr>
+      <tr>
+        <td><strong>Weiteres Abrechnungsjahr (2025)</strong></td>
+        <td>Zweiter versionierter Tarifparametersatz (Wien 2025) inkl. belegter Quellen und Referenztests (Nachweis Strategy-Pattern).</td>
+        <td><span class="badge b-emir">Emir</span> &amp; <span class="badge b-mateja">Mateja</span></td>
+        <td>OOP &amp; Historisierung</td>
+      </tr>
+      <tr>
+        <td><strong>L16-orientierte Jahresausgabe</strong></td>
+        <td>Befüllbare PDF-Jahresausgabe basierend auf aggregierten Monatsabrechnungen inkl. Summen-Verifikationstests.</td>
+        <td><span class="badge b-paul">Paul</span></td>
+        <td>WEB &amp; Reporting</td>
+      </tr>
+      <tr>
+        <td><strong>Externer Feiertags-Webservice</strong></td>
+        <td>Abruf österreichischer Feiertage (z. B. OpenHolidaysAPI) für Hinweis bei Sonntags-/Feiertagsüberstunden inkl. Ausfall-Fallback.</td>
+        <td><span class="badge b-drago">Drago</span> / <span class="badge b-mateja">Mateja</span></td>
+        <td>WEB (API-Resilienz)</td>
+      </tr>
+    </tbody>
+  </table>
+
+    <nav class="chapter-nav" aria-label="Kapitelwechsel">
+      <a href="01-projektauftrag.html">&larr; 01 · Kurzbeschreibung & Projektauftrag</a>
+      <span class="spacer"></span>
+      <a href="index.html">Übersicht</a>
+      <span class="spacer"></span>
+      <a href="03-stakeholder-team.html">03 · Stakeholder-Analyse & Teamorganisation &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>

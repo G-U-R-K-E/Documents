@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 – Kurzbeschreibung & Projektauftrag | Projektplan G.U.R.K.E</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Projektplan-Navigation">
+    <div>
+      <a class="brand" href="index.html">G.U.R.K.E Projektplan 2026/27</a>
+      <span class="crumb"> &nbsp;/&nbsp; 01 · Kurzbeschreibung & Projektauftrag</span>
+    </div>
+    <div>
+      <a href="index.html">Inhaltsverzeichnis</a>
+      &nbsp;·&nbsp;
+      <a href="../Projektplan_GURKE_2026_2027.pdf">Gesamt-PDF</a>
+    </div>
+  </nav>
+
+  <main class="page-sheet">
+    <h1 class="sec-title"><span class="num">1</span> Kurzbeschreibung &amp; Projektauftrag</h1>
+
+  <h2>1.1 Ausgangslage &amp; Kurzbeschreibung</h2>
+  <p>
+    Im Rahmen des fächerübergreifenden Projekts im 5. Jahrgang Betriebsinformatik entwickelt das Team
+    <strong>G.U.R.K.E (Gehalts- Und Rechnungs-Kalkulations-Engine)</strong> eine bestehende, prozedural und
+    strukturiert geschriebene Python/CustomTkinter-Desktopanwendung für die österreichische Lohnverrechnung
+    (Standort Wien 2026) zu einer modernen, lokal ausführbaren <strong>Full-Stack-Webanwendung</strong> weiter.
+  </p>
+  <p>
+    Der Ausgangscode in <code>Gurke-Deploy</code> deckt zwar bereits die sieben freigegebenen Rechenbeispiele für
+    Wien 2026 mit exakter <code>Decimal</code>-Arithmetik ab, erschwert jedoch durch monolithische Berechnungsfunktionen
+    (<code>calc_brutto2netto</code> mit &gt;30 Parametern), fehlende Schichttrennung, ein fehlerhaftes Active-Record-Modell
+    (<code>mitarbeiter</code> erbt von <code>person</code>, SQL direkt in Domänenklassen, Bruttogehalt als
+    <code>integer</code>/<code>float</code>), unparametrisierte SQL-Hilfsmethoden (<code>dbms.py</code>) sowie fehlende
+    Historisierung und Persistierung von Abrechnungen jede Wartung und Erweiterung.
+  </p>
+  <p>
+    Ziel ist das schrittweise, testgesicherte <strong>Refactoring</strong> in eine saubere objektorientierte Architektur
+    mit <strong>Python-REST-API (FastAPI)</strong>, <strong>React-Frontend (TypeScript)</strong>, <strong>historisierter
+    SQLite-Datenhaltung</strong>, <strong>serverseitigem Rollenmodell</strong> (<code>Admin</code>, <code>PV</code>,
+    <code>Mitarbeiter:in</code>) sowie <strong>PDF-Monatsabrechnung, Jahresübersicht und betrieblicher Auswertung</strong>.
+  </p>
+
+  <h2>1.2 Einbettung in die GitHub-Organisation <code>G-U-R-K-E</code></h2>
+  <table class="data compact">
+    <thead>
+      <tr>
+        <th style="width:22%;">Repository</th>
+        <th style="width:31%;">Zweck &amp; Bestand</th>
+        <th style="width:47%;">Verwendung &amp; Richtlinien im Projekt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>G-U-R-K-E/Gurke-Deploy</code></td>
+        <td>Python-Ausgangsprojekt (<code>modules/</code>, <code>tests/</code>, <code>seed_demo.py</code>, <code>referenzfaelle_2026.json</code>)</td>
+        <td>Ziel-Repository für Refactoring, FastAPI-Backend, React-Frontend, Alembic-Migrationen, automatisierte Tests, <code>CHANGELOG.md</code> und <code>docs/AGENT_CHANGELOG.md</code>.</td>
+      </tr>
+      <tr>
+        <td><code>G-U-R-K-E/Documents</code></td>
+        <td>Projektunterlagen in <code>Input/</code> (<code>LV_Projektbeschreibung_2026_2027.pdf</code>, Fachfolien Wien 2026, Westermann-Tabelle 2026, <code>Abrechnungsformular.pdf</code>)</td>
+        <td>Unveränderliche Quellen in <code>Input/</code> (keine Bearbeitung!); Ablage von Projektplan, Architektur-, Datenmodell- und Schnittstellendoku in <code>docs/</code> inkl. Changelogs.</td>
+      </tr>
+      <tr>
+        <td><code>G-U-R-K-E/.github</code></td>
+        <td>Organisationsprofil (<code>profile/README.md</code>), <code>CONTRIBUTING.md</code>, <code>PULL_REQUEST_TEMPLATE.md</code></td>
+        <td>Verbindliche Git-Workflow-, PR-Checklisten- und Conventional-Commit-Regeln für alle Repositories der Organisation.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1.3 Verbindliche Rahmenbedingungen &amp; dokumentierter Quell-Konflikt</h2>
+  <div class="grid-2" style="margin-bottom:4px;">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header" style="background:#334155;">Organisatorische Rahmenbedingungen</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>Laufzeit:</strong> 03.12.2026 bis 19.03.2027 (Techn. Abgabe A4: 26.02.2027)</li>
+        <li><strong>Unterrichtszeit:</strong> 6 UE/Woche (Wien-Ferien &amp; Feiertage eingeplant)</li>
+        <li><strong>Teamform:</strong> 4er-Gruppe (voller Pflichtumfang inkl. Login/Rollen/PDF)</li>
+        <li><strong>Abgaben:</strong> 4 Pakete (A1–A4) als Projekt-ZIP + Git-Tag/Commit-ID</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header" style="background:#334155;">Technische &amp; fachliche Vorgaben</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>Stack:</strong> Python-Backend, React-Frontend, REST/JSON, persistente DB</li>
+        <li><strong>Lokaler Betrieb:</strong> Start aus frischer Projektkopie anhand <code>README.md</code></li>
+        <li><strong>Referenzumfang:</strong> Alle 7 Wien-2026-Fälle, <code>Decimal</code> + <code>ROUND_HALF_UP</code></li>
+        <li><strong>Datenschutz:</strong> Ausschließlich fiktive Personaldaten, keine Secrets im Repo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout warn" style="margin-bottom:0;">
+    <strong>Dokumentierter Quell-Konflikt (gemäß <code>Documents/AGENTS.md</code>):</strong>
+    In <code>LV_Projektbeschreibung_2026_2027.pdf</code> wird auf S. 1 und S. 6 der <strong>03.12.2026</strong>,
+    auf S. 7 jedoch der <strong>02.12.2026</strong> als Projektstart genannt. Dieser Projektplan rechnet einheitlich
+    ab <strong>03.12.2026</strong> (KW 49) und markiert die Abweichung zur transparenten Klärung mit den Lehrenden.
+  </div>
+
+    <nav class="chapter-nav" aria-label="Kapitelwechsel">
+      <a href="index.html">&larr; Übersicht / Deckblatt</a>
+      <span class="spacer"></span>
+      <a href="index.html">Übersicht</a>
+      <span class="spacer"></span>
+      <a href="02-ziele-abgrenzung.html">02 · SMART-Ziele, Nicht-Ziele & Erweiterungen &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>

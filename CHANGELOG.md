@@ -7,6 +7,23 @@ same number in [`docs/AGENT_CHANGELOG.md`](docs/AGENT_CHANGELOG.md). Use the
 heading `## NNN — YYYY-MM-DD` and only those subsections that apply:
 `Added`, `Changed`, `Fixed`, `Removed`, and always `Contributors`.
 
+## 004 — 2026-12-03
+
+### Added
+
+- `docs/Projektplan_GURKE_2026_2027.pdf`: Preliminary scope-test PDF draft
+  (17 pages) exploring the structure and extent of the upcoming 4-person
+  team project plan (milestone A1). Not the final project plan.
+- `docs/project-plan/`: Preliminary scope-test modular HTML draft of the
+  project plan split into `index.html`, 13 linked chapter pages
+  (`01-projektauftrag.html` to `13-test-abnahme.html`), shared stylesheet
+  (`assets/styles.css`), and local organigram image (`assets/organigramm.jpg`).
+  Created solely as a test to evaluate the scope of the actual project plan.
+
+### Contributors
+
+- PHinterbauer
+
 ## 003 — 2026-12-03
 
 ### Added

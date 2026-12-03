@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 – Ressourcenplan (Personal & Tech-Stack) | Projektplan G.U.R.K.E</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Projektplan-Navigation">
+    <div>
+      <a class="brand" href="index.html">G.U.R.K.E Projektplan 2026/27</a>
+      <span class="crumb"> &nbsp;/&nbsp; 07 · Ressourcenplan (Personal & Tech-Stack)</span>
+    </div>
+    <div>
+      <a href="index.html">Inhaltsverzeichnis</a>
+      &nbsp;·&nbsp;
+      <a href="../Projektplan_GURKE_2026_2027.pdf">Gesamt-PDF</a>
+    </div>
+  </nav>
+
+  <main class="page-sheet">
+    <h1 class="sec-title"><span class="num">9</span> Ressourcenplan (Personal, Tech-Stack &amp; Werkzeuge)</h1>
+
+  <h2>9.1 Personal- und Zeitressourcen</h2>
+  <table class="data ultra">
+    <thead>
+      <tr>
+        <th style="width:20%;">Ressource</th>
+        <th style="width:24%;">Bereich / Rolle</th>
+        <th style="width:15%;">Unterrichtszeit</th>
+        <th style="width:15%;">Eigenleistung</th>
+        <th style="width:12%;">Summe</th>
+        <th style="width:14%;">Reserve (inkl.)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="badge b-paul">Paul Hinterbauer</span></td><td>Gruppenleitung, Auswertung, PDF, Auth</td><td>~57 UE</td><td>~15 UE</td><td><strong>72 UE</strong></td><td>~10 UE</td></tr>
+      <tr><td><span class="badge b-mateja">Mateja Gvozdenac</span></td><td>Lohnverrechnung, Rechenkern, Seed</td><td>~57 UE</td><td>~15 UE</td><td><strong>72 UE</strong></td><td>~10 UE</td></tr>
+      <tr><td><span class="badge b-emir">Emir Keser</span></td><td>Verträge, Tarife, Historisierung, DB</td><td>~57 UE</td><td>~15 UE</td><td><strong>72 UE</strong></td><td>~10 UE</td></tr>
+      <tr><td><span class="badge b-drago">Dragoljub Mitrovic</span></td><td>Personalstammdaten, Merkmale, API-Spec</td><td>~57 UE</td><td>~15 UE</td><td><strong>72 UE</strong></td><td>~10 UE</td></tr>
+      <tr style="font-weight:700;background:#E2E8F0;"><td colspan="2">Gesamtkapazität Projektteam (4 Personen bis A4)</td><td>~228 UE</td><td>~60 UE</td><td>288 UE</td><td>~40 UE (~14 %)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>9.2 Technischer Ressourcenplan (Sprachen, Frameworks, Bibliotheken &amp; Programme)</h2>
+  <table class="data ultra">
+    <thead>
+      <tr>
+        <th style="width:16%;">Kategorie</th>
+        <th style="width:24%;">Technologie / Tool</th>
+        <th style="width:14%;">Version / Lizenz</th>
+        <th style="width:46%;">Einsatzzweck &amp; fachliche Begründung</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="3"><strong>Programmier-sprachen</strong></td>
+        <td><strong>Python</strong></td>
+        <td>3.12 (PSF, frei)</td>
+        <td>Vorgabe für Backend &amp; Refactoring des Ausgangscodes; Standardbibliothek <code>decimal.Decimal</code> für exakte Geldbeträge.</td>
+      </tr>
+      <tr>
+        <td><strong>TypeScript</strong></td>
+        <td>5.x (Apache 2.0)</td>
+        <td>Typsichere React-Entwicklung; verhindert Typfehler bei REST-Verträgen (Geldbeträge strikt als <code>string</code> statt JS-<code>number</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>SQL / HTML5 / CSS3</strong></td>
+        <td>Standard</td>
+        <td>Datenbankabfragen, Migrationen, barrierefreie Weboberfläche und PDF-Layoutvorlagen.</td>
+      </tr>
+      <tr>
+        <td rowspan="5"><strong>Backend &amp; Datenbank</strong></td>
+        <td><strong>FastAPI + Uvicorn</strong></td>
+        <td>0.115+ (MIT)</td>
+        <td>Performante REST/JSON-API, eingebaute OpenAPI/Swagger-Doku, Dependency Injection für Auth &amp; Services.</td>
+      </tr>
+      <tr>
+        <td><strong>Pydantic v2</strong></td>
+        <td>2.x (MIT)</td>
+        <td>Strikte Eingabe- und Ausgabevalidierung an der API-Grenze, ISO-8601-Daten, saubere <code>Decimal</code>-Serialisierung.</td>
+      </tr>
+      <tr>
+        <td><strong>SQLite + SQLAlchemy 2.0</strong></td>
+        <td>3.x / 2.x (MIT)</td>
+        <td>Relationale Persistenz ohne externe Serverinstallation (ideal für Start aus frischer Kopie); parametrisiertes ORM gegen SQL-Injection.</td>
+      </tr>
+      <tr>
+        <td><strong>Alembic</strong></td>
+        <td>1.x (MIT)</td>
+        <td>Versionierte, reproduzierbare Datenbankmigrationen für Historisierungstabellen und Schema-Änderungen.</td>
+      </tr>
+      <tr>
+        <td><strong>PyJWT + Argon2/bcrypt</strong><br><strong>WeasyPrint / ReportLab</strong></td>
+        <td>MIT / BSD</td>
+        <td>Sichere Passwort-Hashes und serverseitige Rollenprüfung (<code>Admin</code>/<code>PV</code>/<code>MA</code>) sowie PDF-Erzeugung für Monatsabrechnungen.</td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>Frontend-Frameworks</strong></td>
+        <td><strong>React + Vite</strong></td>
+        <td>18/19 · 6.x (MIT)</td>
+        <td>Vorgegebenes Frontend-Framework mit schnellem lokalem Dev-Server und reproduzierbarem Build.</td>
+      </tr>
+      <tr>
+        <td><strong>React Router + Fetch/Axios</strong></td>
+        <td>MIT</td>
+        <td>Rollenabhängige Navigation (Route Guards) und zentralisierter HTTP-Client mit einheitlicher Fehler- und Ladebehandlung.</td>
+      </tr>
+      <tr>
+        <td><strong>Tailwind CSS + shadcn/ui</strong></td>
+        <td>MIT</td>
+        <td>Konsistentes, modernes und barrierefreies UI-Design (Formulare, Tabellen, Validierungshinweise auf Deutsch).</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><strong>Testing &amp; Qualität</strong></td>
+        <td><strong>pytest + httpx + Ruff</strong></td>
+        <td>MIT</td>
+        <td>Automatisierte Unit- und FastAPI-Integrationstests (7 Referenzfälle + Grenz-/Fehlerfälle) sowie Linting/Formatierung.</td>
+      </tr>
+      <tr>
+        <td><strong>Vitest + React Testing Lib</strong></td>
+        <td>MIT</td>
+        <td>Komponenten- und Workflow-Tests im Frontend; optional Playwright für automatisierte E2E-Systemtests.</td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>IDE, PM, UML &amp; Doku</strong></td>
+        <td><strong>VS Code + Git / GitHub</strong></td>
+        <td>Kostenlos</td>
+        <td>Entwicklungsumgebung, Versionsverwaltung in <code>G-U-R-K-E</code>, Pull-Request-Reviews und GitHub Projects Kanban-Board.</td>
+      </tr>
+      <tr>
+        <td><strong>Mermaid / draw.io</strong></td>
+        <td>MIT / Apache</td>
+        <td>UML-Diagramme (Klassen-, Aktivitäts-, Sequenzdiagramme) direkt im Repository versionierbar.</td>
+      </tr>
+      <tr>
+        <td><strong>Markdown + Pandoc / Edge-PDF</strong></td>
+        <td>Frei</td>
+        <td>Single-Source-Dokumentation im Repo mit synchroner PDF-Erzeugung für die Abgabepakete.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="callout info" style="margin-bottom:0;">
+    <strong>Hardware, Umgebung &amp; Kosten:</strong> Lokale Entwicklungsrechner der Teammitglieder (Windows 11 / Linux) mit
+    Python 3.12 und Node.js LTS (v20/22). Alle eingesetzten Werkzeuge sind frei/Open-Source – es fallen <strong>0 EUR Lizenz- oder Cloudkosten</strong> an.
+  </div>
+
+    <nav class="chapter-nav" aria-label="Kapitelwechsel">
+      <a href="06-meilensteine-gantt.html">&larr; 06 · Meilensteinplan & Gantt-Diagramm</a>
+      <span class="spacer"></span>
+      <a href="index.html">Übersicht</a>
+      <span class="spacer"></span>
+      <a href="08-risikomanagement.html">08 · Risikomanagement & Risikomatrix &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>

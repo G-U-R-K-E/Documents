@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 – User Stories & Akzeptanzkriterien (20) | Projektplan G.U.R.K.E</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Projektplan-Navigation">
+    <div>
+      <a class="brand" href="index.html">G.U.R.K.E Projektplan 2026/27</a>
+      <span class="crumb"> &nbsp;/&nbsp; 12 · User Stories & Akzeptanzkriterien (20)</span>
+    </div>
+    <div>
+      <a href="index.html">Inhaltsverzeichnis</a>
+      &nbsp;·&nbsp;
+      <a href="../Projektplan_GURKE_2026_2027.pdf">Gesamt-PDF</a>
+    </div>
+  </nav>
+
+  <main class="page-sheet">
+    <h1 class="sec-title"><span class="num">14</span> User Stories &amp; Akzeptanzkriterien (20 Stories)</h1>
+  <p>
+    Jede Person verantwortet <strong>5 fachlich sinnvolle User Stories</strong> für den eigenen Bereich (insgesamt 20 Stories).
+    Alle Stories gehören zum verbindlichen <strong>Pflichtkern (4er-Gruppe)</strong>, wurden im Team auf Überschneidungen
+    geprüft und sind direkt mit Arbeitspaketen und Abnahmeszenarien verknüpft.
+  </p>
+
+  <h2 style="color:#9A3412;border-bottom:1.5px solid #E8744A;padding-bottom:2px;">14.1 Auswertung, PDF-Ausgabe &amp; Mitarbeiteransicht (Paul Hinterbauer)</h2>
+  <table class="data compact">
+    <thead>
+      <tr>
+        <th style="width:9%;">ID / AP</th>
+        <th style="width:40%;">User Story (Rolle · Ziel · Nutzen)</th>
+        <th style="width:51%;">Überprüfbare Akzeptanzkriterien</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>US-P1</strong><br><small>AP 2.3/6.1</small></td>
+        <td>Als <strong>Mitarbeiter:in</strong> möchte ich mich anmelden und ausschließlich meine eigenen Abrechnungen einsehen, damit meine Lohndaten geschützt bleiben.</td>
+        <td>Login über JWT funktioniert; UI zeigt nur eigene Daten; ein direkter API-Aufruf auf fremde <code>person_id</code> liefert zwingend HTTP <code>403 Forbidden</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>US-P2</strong><br><small>AP 6.1</small></td>
+        <td>Als <strong>Mitarbeiter:in</strong> möchte ich meine gespeicherten Monatsabrechnungen nach Monat und Jahr auswählen, um vergangene Bezüge nachzuvollziehen.</td>
+        <td>Auswahlfilter nach Jahr/Monat lädt den gespeicherten Snapshot; fehlende Monate zeigen einen klaren Hinweis statt eines Fehlers; historische Adresse/Bezüge entsprechen dem damaligen Stand.</td>
+      </tr>
+      <tr>
+        <td><strong>US-P3</strong><br><small>AP 6.2</small></td>
+        <td>Als <strong>Mitarbeiter:in oder PV</strong> möchte ich eine Monatsabrechnung als PDF herunterladen, um einen lesbaren Lohnzettel zu archivieren.</td>
+        <td><code>GET /reports/payslip/{id}/pdf</code> liefert ein gültiges PDF (orientiert am <code>Abrechnungsformular.pdf</code>) mit Brutto, SV, LSt, SZ, Netto und Auszahlung exakt aus dem gespeicherten Snapshot.</td>
+      </tr>
+      <tr>
+        <td><strong>US-P4</strong><br><small>AP 6.3</small></td>
+        <td>Als <strong>Mitarbeiter:in oder PV</strong> möchte ich eine Jahresübersicht aus gespeicherten Abrechnungen abrufen, um Jahres-Brutto, Abgaben und Auszahlung zu sehen.</td>
+        <td>Jahressummen aggregieren ausschließlich die jeweils aktiven (ggf. korrigierten) Stände pro Monat; fehlende Monate werden transparent als offen markiert.</td>
+      </tr>
+      <tr>
+        <td><strong>US-P5</strong><br><small>AP 6.3</small></td>
+        <td>Als <strong>Personalverrechner:in</strong> möchte ich eine betriebliche Monatsauswertung (Bruttolohnsummen &amp; DG-Kosten) anzeigen, um die Personalkosten zu überblicken.</td>
+        <td>Nur Rolle <code>PV</code> hat Zugriff (<code>MA</code> erhält 403); zeigt Summe Brutto, DG-SV, BV, DB, DZ, KommSt, DGA und Gesamtkosten je Monat; Korrekturstände ersetzen keine Historie, sondern fließen definiert ein.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 style="color:#78350F;border-bottom:1.5px solid #B89364;padding-bottom:2px;margin-top:10px;">14.2 Lohnverrechnung &amp; Rechenkern (Mateja Gvozdenac)</h2>
+  <table class="data compact">
+    <thead>
+      <tr>
+        <th style="width:9%;">ID / AP</th>
+        <th style="width:40%;">User Story (Rolle · Ziel · Nutzen)</th>
+        <th style="width:51%;">Überprüfbare Akzeptanzkriterien</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>US-M1</strong><br><small>AP 5.1/5.4</small></td>
+        <td>Als <strong>PV</strong> möchte ich laufende Bezüge inkl. SV-Stufen, Pendlerpauschale, Pendlereuro, AVAB/AEAB, Familienbonus und Freibetrag berechnen, um korrekte Auszahlungen zu erhalten.</td>
+        <td>Referenzfälle 1 und 2 liefern exakt die Sollwerte (<code>1.928,97 EUR</code> bzw. <code>2.851,03 EUR</code>); alle Berechnungen nutzen <code>Decimal</code> + <code>ROUND_HALF_UP</code>; LSt wird nie negativ.</td>
+      </tr>
+      <tr>
+        <td><strong>US-M2</strong><br><small>AP 5.1/5.4</small></td>
+        <td>Als <strong>PV</strong> möchte ich Mehr-/Überstunden (50 %/100 % inkl. Sonntagsbestätigung) und Sachbezug (inkl. 20-%-DG-Übernahme) erfassen und berechnen.</td>
+        <td>Referenzfälle 3, 4 und 5 stimmen centgenau; 100-%-Stunden ohne Sonntagsbestätigung und Beträge &le; 551,10 EUR werden mit klarer Fehlermeldung (HTTP 422) abgelehnt.</td>
+      </tr>
+      <tr>
+        <td><strong>US-M3</strong><br><small>AP 5.1/5.4</small></td>
+        <td>Als <strong>PV</strong> möchte ich Sonderzahlungen mit Jahressechstel, 620-EUR-Freibetrag, Vorbezügen und E-Card (nur November) abrechnen.</td>
+        <td>Referenzfälle 6 und 7 stimmen centgenau (inkl. SV-Aufteilung auf J/6 und Überhang); E-Card außerhalb November sowie fehlendes J/6 bei SZ liefern HTTP 422.</td>
+      </tr>
+      <tr>
+        <td><strong>US-M4</strong><br><small>AP 5.1/5.4</small></td>
+        <td>Als <strong>PV</strong> möchte ich zu jeder Abrechnung alle Dienstgeber-Abgaben (DG-SV, BV, KommSt, DB, DZ, Wiener DGA) und den DG-Gesamtaufwand sehen.</td>
+        <td>SV-Höchstgrundlage deckelt nur DG-SV (nicht BV/DB/DZ/KommSt); DGA-Befreiung (&le; 10 h oder Haken) und BV-Pflicht werden korrekt angewendet und per Unit-Test nachgewiesen.</td>
+      </tr>
+      <tr>
+        <td><strong>US-M5</strong><br><small>AP 5.2/5.3</small></td>
+        <td>Als <strong>PV</strong> möchte ich eine durchgeführte Abrechnung dauerhaft als Snapshot speichern und im Frontend nachvollziehbar anzeigen.</td>
+        <td>Gespeicherte Abrechnung bleibt auch nach späterer Gehalts-, Adress- oder Tarifänderung unverändert abrufbar; React zeigt alle Zwischenwerte (Geldbrutto, SV-BMG, LSt-BMG, DN/DG-Abgaben, Auszahlung).</td>
+      </tr>
+    </tbody>
+  </table>
+<div style='margin-top:14px;'></div>
+<h2 style="color:#1E3A8A;border-bottom:1.5px solid #5B82C1;padding-bottom:2px;margin-top:0;">14.3 Vertragsdaten &amp; Historisierung (Emir Keser)</h2>
+  <table class="data compact">
+    <thead>
+      <tr>
+        <th style="width:9%;">ID / AP</th>
+        <th style="width:40%;">User Story (Rolle · Ziel · Nutzen)</th>
+        <th style="width:51%;">Überprüfbare Akzeptanzkriterien</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>US-E1</strong><br><small>AP 4.2/4.3</small></td>
+        <td>Als <strong>PV</strong> möchte ich einen Dienstvertrag mit Bruttobezug, Wochenstunden, KV-Teiler, BV/DGA-Merkmalen und Gültigkeitszeitraum anlegen.</td>
+        <td>Vertrag ist per Fremdschlüssel mit einer aktiven Person verknüpft; Bruttobezug wird als <code>Decimal</code> gespeichert; negative Gehälter oder Wochenstunden &le; 0 liefern HTTP 422.</td>
+      </tr>
+      <tr>
+        <td><strong>US-E2</strong><br><small>AP 4.1/4.2</small></td>
+        <td>Als <strong>PV</strong> möchte ich eine Vertragsänderung (z. B. Gehaltserhöhung ab 01.07.2026) erfassen, ohne den vorherigen Vertrag zu überschreiben.</td>
+        <td>Bisheriger Vertrag wird sauber zeitlich abgegrenzt (<code>valid_to</code>); neue Version gilt ab Stichtag; Abrechnung für Juni nutzt Altgehalt, Juli nutzt Neugehalt.</td>
+      </tr>
+      <tr>
+        <td><strong>US-E3</strong><br><small>AP 4.1/4.4</small></td>
+        <td>Als <strong>PV</strong> möchte ich vor zeitlichen Überschneidungen und fehlenden Zeiträumen automatisch gewarnt werden, um inkonsistente Daten zu vermeiden.</td>
+        <td>Überlappende Vertrags- oder Tarifintervalle werden serverseitig blockiert (HTTP <code>409 Conflict</code>) und verständlich im Frontend angezeigt; Lücken verhindern fehlerhafte Abrechnungen.</td>
+      </tr>
+      <tr>
+        <td><strong>US-E4</strong><br><small>AP 4.3</small></td>
+        <td>Als <strong>PV</strong> möchte ich gesetzliche Abgaben- und Tarifparameter (Wien 2026) mit Gültigkeitszeitraum verwalten, um Parameterwechsel nachvollziehbar abzubilden.</td>
+        <td>Alle 2026-Werte (SV-Grenzen/-Sätze, HBGL <code>6.930,00</code>, LSt-Stufen, AVAB, FaBo, DGA, DB/DZ/KommSt) liegen versioniert in der DB; Änderungen erzeugen neue Parameterversionen.</td>
+      </tr>
+      <tr>
+        <td><strong>US-E5</strong><br><small>AP 4.1/4.2</small></td>
+        <td>Als <strong>PV</strong> möchte ich einen Vertrag beenden (Austrittsdatum setzen), ohne frühere Abrechnungen oder Verknüpfungen zu verlieren.</td>
+        <td>Setzen von <code>valid_to</code> beendet künftige Abrechenbarkeit ab Folgemonat; bestehende <code>payroll_runs</code> und die Vertragshistorie bleiben vollständig erhalten.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 style="color:#14532D;border-bottom:1.5px solid #62B850;padding-bottom:2px;margin-top:12px;">14.4 Personalstammdaten &amp; persönliche Abrechnungsmerkmale (Dragoljub Mitrovic)</h2>
+  <table class="data compact">
+    <thead>
+      <tr>
+        <th style="width:9%;">ID / AP</th>
+        <th style="width:40%;">User Story (Rolle · Ziel · Nutzen)</th>
+        <th style="width:51%;">Überprüfbare Akzeptanzkriterien</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>US-D1</strong><br><small>AP 3.1/3.3</small></td>
+        <td>Als <strong>PV</strong> möchte ich Mitarbeiter:innen mit eindeutiger Personalnummer und Stammdaten (Name, Geburtsdatum, Adresse) anlegen.</td>
+        <td>Doppelte Personalnummer wird mit HTTP <code>409</code> abgelehnt; Pflichtfelder und Datumsformat (ISO 8601) werden per Validierungskette geprüft; neuer Datensatz erscheint sofort in der Übersicht.</td>
+      </tr>
+      <tr>
+        <td><strong>US-D2</strong><br><small>AP 3.2/3.4</small></td>
+        <td>Als <strong>PV</strong> möchte ich Änderungen an Adresse (z. B. Umzug) oder Ansprüchen mit Gültigkeitsdatum erfassen, sodass alte und neue Stände nachvollziehbar bleiben.</td>
+        <td>Änderung legt eine neue <code>person_version</code> an; in der Detailansicht sind aktuelle und frühere Gültigkeiten einsehbar; Abrechnungen vor dem Umzug zeigen weiterhin die alte Adresse.</td>
+      </tr>
+      <tr>
+        <td><strong>US-D3</strong><br><small>AP 3.2/3.3</small></td>
+        <td>Als <strong>PV</strong> möchte ich Kinderangaben, AVAB/AEAB, Familienbonus (Alter/Anteil), Freibetragsbescheid, Pendlerpauschale, Pendlereuro und ÖGB-Mitgliedschaft pflegen.</td>
+        <td>Ungültige Kombinationen (z. B. FaBo-Kinder ohne bestätigten Anspruch oder negative Beträge) werden mit verständlicher deutscher Meldung abgelehnt; gültige Daten stehen der Abrechnung zeitpunktbezogen bereit.</td>
+      </tr>
+      <tr>
+        <td><strong>US-D4</strong><br><small>AP 3.3</small></td>
+        <td>Als <strong>PV</strong> möchte ich die Mitarbeiterliste nach Name, Personalnummer oder Aktiv-Status suchen und filtern, um Datensätze schnell zu finden.</td>
+        <td>Such- und Filterparameter werden an der API (<code>GET /persons?q=...&amp;active=...</code>) ausgewertet; leere Trefferlisten zeigen einen sauberen Empty-State im React-Frontend.</td>
+      </tr>
+      <tr>
+        <td><strong>US-D5</strong><br><small>AP 3.1/3.4</small></td>
+        <td>Als <strong>PV</strong> möchte ich eine Person deaktivieren statt physisch zu löschen, damit historische Verträge und Abrechnungen intakt bleiben.</td>
+        <td>Deaktivieren setzt Status <code>is_active = false</code> (kein <code>DELETE</code> bei bestehenden Verknüpfungen); historische Abrechnungen bleiben abrufbar; deaktivierte Personen sind klar gekennzeichnet.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:10px;">
+    <strong>Admin-Kontenverwaltung (Querschnitt zu US-P1 &amp; US-D1):</strong> Über den geschützten Admin-Bereich legt die Rolle
+    <code>Admin</code> Benutzerkonten (<code>Admin</code>, <code>PV</code>, <code>MA</code>) an und verknüpft <code>MA</code>-Konten
+    eindeutig mit einer <code>person_id</code>. Passwörter werden ausschließlich gesalzen und gehasht (Argon2/bcrypt) gespeichert.
+  </div>
+
+    <nav class="chapter-nav" aria-label="Kapitelwechsel">
+      <a href="11-gof-solid-uml.html">&larr; 11 · GoF-Entwurfsmuster, SOLID & UML</a>
+      <span class="spacer"></span>
+      <a href="index.html">Übersicht</a>
+      <span class="spacer"></span>
+      <a href="13-test-abnahme.html">13 · Test-, Referenzdaten- & Abnahmekonzept &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>
