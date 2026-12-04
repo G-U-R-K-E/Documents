@@ -1,8 +1,8 @@
-# Changelog — @000_example
+# Changelog - @000_example
 
 > **Example template only.** Do not overwrite this file with real entries. When creating a new contributor file at `changelogs/contributors/<GitHubHandle>.md`, copy this structure and replace `@000_example` with `@<GitHubHandle>`.
 
-## 2026-01-15 — Lorem ipsum sample task
+## 2026-01-15 - Lorem ipsum sample task
 
 - **Repository:** `Gurke-Deploy`
 - **Commits:** `a1b2c3d`, `e4f5g6h`

@@ -1,4 +1,4 @@
-# Agent Session Log — 000 Example
+# Agent Session Log - 000 Example
 
 > **Example template only.** Do not overwrite this file with real entries. Create new session logs as `changelogs/agent/YYYY-MM-DD_HHMM_<GitHubHandle>_<slug>.md` following this exact structure.
 
