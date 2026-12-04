@@ -6,12 +6,12 @@ Shared branching, commit, and pull request rules for all **G.U.R.K.E** repositor
 
 - Keep `main` always in a working, reviewable state.
 - Create a short-lived topic branch for every change:
-  - `feat/<short-topic>` — new user-visible functionality
-  - `fix/<short-topic>` — bug fix
-  - `refactor/<short-topic>` — behavior-preserving code restructuring
-  - `docs/<short-topic>` — documentation, guidelines, or changelog updates
-  - `test/<short-topic>` — test additions or test-only fixes
-  - `chore/<short-topic>` — tooling, dependencies, or repository maintenance
+  - `feat/<short-topic>`: new user-visible functionality
+  - `fix/<short-topic>`: bug fix
+  - `refactor/<short-topic>`: behavior-preserving code restructuring
+  - `docs/<short-topic>`: documentation, guidelines, or changelog updates
+  - `test/<short-topic>`: test additions or test-only fixes
+  - `chore/<short-topic>`: tooling, dependencies, or repository maintenance
 - Open a pull request into `main` once the branch is ready for review. Never force-push `main` or push directly to `main` unless explicitly requested.
 
 ## 2. Commit Message Format
@@ -61,12 +61,12 @@ docs(changelog): log payroll tax refactor session
 
 ## 3. When to Commit (Atomic & Automatic Checkpoint Commits)
 
-Good Git history is built from small, logical, reviewable commits — not one massive commit at the end of a multi-hour session.
+Good Git history is built from small, logical, reviewable commits rather than one massive commit at the end of a multi-hour session.
 
 ### Rules for Humans and AI Agents
 
 1. **One logical change per commit:** Keep unrelated changes (such as formatting untouched legacy files alongside a bug fix) in separate commits.
-2. **Automatic checkpoint commits during large tasks:** When working on a multi-step feature, refactor, or long AI session on a **topic branch**, create clean checkpoint commits automatically after each self-contained, verified milestone — for example:
+2. **Automatic checkpoint commits during large tasks:** When working on a multi-step feature, refactor, or long AI session on a **topic branch**, create clean checkpoint commits automatically after each self-contained, verified milestone, for example:
    - Commit 1: `feat(db): add contract validity schema and Alembic migration`
    - Commit 2: `feat(contracts): implement overlap validation and unit tests`
    - Commit 3: `feat(api): expose contract CRUD endpoints and integration tests`

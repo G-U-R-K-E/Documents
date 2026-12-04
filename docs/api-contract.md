@@ -1,4 +1,4 @@
-# G.U.R.K.E — REST API v1 & Internal Interface Contract
+# G.U.R.K.E - REST API v1 & Internal Interface Contract
 
 > **Status:** Binding target contract for Milestone A1 (`v0.1-a1`). Not yet implemented in `Gurke-Deploy`.
 > **References:** `Input/LV_Projektbeschreibung_2026_2027.pdf` (p. 4), `Gurke-Deploy/tests/referenzfaelle_2026.json`.
@@ -25,10 +25,10 @@
 | `PUT /api/v1/persons/{id}` | `PV` | DM (US-02/03) | Create new historized profile version | `401`, `403`, `404`, `409`, `422` |
 | `PATCH /api/v1/persons/{id}/deactivate` | `PV` | DM (US-05) | Soft-deactivate person (`is_active = false`) | `401`, `403`, `404` |
 | `GET /api/v1/contracts` | `PV` | EK (US-06/10) | List contracts and point-in-time history | `401`, `403` |
-| `POST /api/v1/contracts` | `PV` | EK (US-06–08) | Create contract version with overlap check | `401`, `403`, `409`, `422` |
+| `POST /api/v1/contracts` | `PV` | EK (US-06 to US-08) | Create contract version with overlap check | `401`, `403`, `409`, `422` |
 | `PUT / PATCH /api/v1/contracts/{id}` | `PV` | EK (US-07/10) | End contract (`valid_to`) or create successor | `401`, `403`, `404`, `409`, `422` |
 | `GET / POST / PUT /api/v1/tax-parameters` | `PV` | EK (US-09) | Read and version Vienna 2026 tariff parameters | `401`, `403`, `404`, `409`, `422` |
-| `POST /api/v1/payroll/run` | `PV` | MG (US-11–15) | Execute monthly payroll run & persist snapshot | `401`, `403`, `404`, `422` |
+| `POST /api/v1/payroll/run` | `PV` | MG (US-11 to US-15) | Execute monthly payroll run & persist snapshot | `401`, `403`, `404`, `422` |
 | `POST /api/v1/payroll/{run_id}/correct` | `PV` | MG (US-16) | Create correction version (`FINAL` / `CORRECTED`) | `401`, `403`, `404`, `422` |
 | `GET /api/v1/payroll/runs` | `PV`, `MA` | PH (US-18) | List saved runs (`MA`: own only via `PortalAccessProxy`) | `401`, `403` |
 | `GET /api/v1/reports/payslip/{run_id}/pdf` | `PV`, `MA` | PH (US-19) | Download historical monthly payslip PDF | `401`, `403`, `404` |
@@ -51,7 +51,7 @@ Dependencies strictly point inward toward the pure domain core (zero SQL or Fast
 ### 4.1 Authentication & User Management (`POST /api/v1/auth/login`, `/api/v1/users`)
 
 ```json
-// POST /api/v1/auth/login — Request
+// POST /api/v1/auth/login (Request)
 {"username": "m.muster", "password": "[REDACTED]"}
 
 // 200 OK
@@ -62,7 +62,7 @@ Dependencies strictly point inward toward the pure domain core (zero SQL or Fast
 ```
 
 ```json
-// POST /api/v1/users — Request (ADMIN token)
+// POST /api/v1/users (Request, ADMIN token)
 {"username": "m.muster", "password": "[REDACTED]", "role": "MA", "person_id": 101}
 
 // 201 Created
@@ -75,7 +75,7 @@ Dependencies strictly point inward toward the pure domain core (zero SQL or Fast
 ### 4.2 Persons & Profiles (`PUT /api/v1/persons/101`, `PATCH /api/v1/persons/101/deactivate`)
 
 ```json
-// PUT /api/v1/persons/101 — Request (PV token)
+// PUT /api/v1/persons/101 (Request, PV token)
 {
   "address": "Wexstraße 19",
   "postal_code": "1200",
@@ -99,7 +99,7 @@ Dependencies strictly point inward toward the pure domain core (zero SQL or Fast
 ### 4.3 Contracts & Tax Parameters (`POST /api/v1/contracts`, `POST /api/v1/tax-parameters`)
 
 ```json
-// POST /api/v1/contracts — Request (PV token)
+// POST /api/v1/contracts (Request, PV token)
 {
   "person_id": 101,
   "gross_salary": "2500.00",
@@ -118,7 +118,7 @@ Dependencies strictly point inward toward the pure domain core (zero SQL or Fast
 ```
 
 ```json
-// POST /api/v1/tax-parameters — 201 Created
+// POST /api/v1/tax-parameters (201 Created)
 {"param_id": 12, "year": 2026, "sv_hbgl": "6930.00", "valid_from": "2026-01-01", "valid_to": null}
 
 // 409 Conflict
@@ -128,7 +128,7 @@ Dependencies strictly point inward toward the pure domain core (zero SQL or Fast
 ### 4.4 Payroll Run & Correction (`POST /api/v1/payroll/run`, `POST /api/v1/payroll/501/correct`)
 
 ```json
-// POST /api/v1/payroll/run — Request (Reference Case 1, PV token)
+// POST /api/v1/payroll/run (Request, Reference Case 1, PV token)
 {"person_id": 101, "year": 2026, "month": 6, "overtime_50": "0.00", "overtime_100": "0.00", "special_pay": "0.00", "ecard": false}
 
 // 201 Created
@@ -158,7 +158,7 @@ Dependencies strictly point inward toward the pure domain core (zero SQL or Fast
 ```
 
 ```json
-// POST /api/v1/payroll/501/correct — 201 Created
+// POST /api/v1/payroll/501/correct (201 Created)
 {"run_id": 502, "person_id": 101, "period": "2026-06", "version": 2, "status": "FINAL", "supersedes_run_id": 501}
 
 // 404 Not Found
@@ -168,7 +168,7 @@ Dependencies strictly point inward toward the pure domain core (zero SQL or Fast
 ### 4.5 Employee Portal, Payslip PDF, Annual & Company Reports
 
 ```json
-// GET /api/v1/payroll/runs?person_id=101&year=2026 — 200 OK
+// GET /api/v1/payroll/runs?person_id=101&year=2026 (200 OK)
 [{"run_id": 501, "period": "2026-06", "version": 1, "status": "FINAL", "net_payout": "1928.97"}]
 
 // 403 Forbidden (MA requesting another employee's person_id)
@@ -176,7 +176,7 @@ Dependencies strictly point inward toward the pure domain core (zero SQL or Fast
 ```
 
 ```json
-// GET /api/v1/reports/payslip/501/pdf — 200 OK
+// GET /api/v1/reports/payslip/501/pdf (200 OK)
 // Content-Type: application/pdf (binary PDF stream from frozen snapshot)
 
 // 404 Not Found / 403 Forbidden
@@ -184,7 +184,7 @@ Dependencies strictly point inward toward the pure domain core (zero SQL or Fast
 ```
 
 ```json
-// GET /api/v1/reports/annual/101?year=2026 — 200 OK
+// GET /api/v1/reports/annual/101?year=2026 (200 OK)
 {
   "person_id": 101,
   "year": 2026,
@@ -194,7 +194,7 @@ Dependencies strictly point inward toward the pure domain core (zero SQL or Fast
   "total_net_payout": "1928.97"
 }
 
-// GET /api/v1/reports/company?year=2026 — 200 OK (PV only; MA receives 403 Forbidden)
+// GET /api/v1/reports/company?year=2026 (200 OK, PV only; MA receives 403 Forbidden)
 {
   "year": 2026,
   "months": [{"month": 6, "employee_count": 1, "gross_total": "2500.00", "dg_total": "3255.50"}]

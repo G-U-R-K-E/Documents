@@ -10,7 +10,7 @@ Central engineering standards for all **G.U.R.K.E** repositories. Formatting and
 
 ## 2. Docstrings & Code Documentation
 
-Every language that supports structured documentation comments must document its public API consistently. Describe **what** a unit does, its units/rounding/ranges, side effects, and exceptions callers should handle — not a line-by-line restatement of the implementation.
+Every language that supports structured documentation comments must document its public API consistently. Describe **what** a unit does, its units/rounding/ranges, side effects, and exceptions callers should handle, rather than repeating the implementation line by line.
 
 ### Python (Google Style, PEP 257)
 
@@ -119,10 +119,10 @@ export function PayslipSummaryCard({
 As the baseline is refactored into the modular monolith:
 
 - **Layer boundaries:** Dependencies point inward toward the pure domain core:
-  1. `router.py` — Thin FastAPI endpoints (HTTP status codes, `Depends(...)`, Pydantic schemas only).
-  2. `service.py` — Application orchestration, transaction boundaries, and server-side RBAC checks.
-  3. `domain/` — Pure payroll calculation, validation chains, and value objects (100% unit-testable without HTTP or DB).
-  4. `models.py` / `repositories.py` — SQLAlchemy 2.0 persistence using parameterized queries only.
+  1. `router.py`: Thin FastAPI endpoints (HTTP status codes, `Depends(...)`, Pydantic schemas only).
+  2. `service.py`: Application orchestration, transaction boundaries, and server-side RBAC checks.
+  3. `domain/`: Pure payroll calculation, validation chains, and value objects (100% unit-testable without HTTP or DB).
+  4. `models.py` / `repositories.py`: SQLAlchemy 2.0 persistence using parameterized queries only.
 - **Pydantic DTO separation:** Never expose SQLAlchemy ORM models directly in API responses. Define dedicated `*Create`, `*Update`, and `*Response` schemas.
 - **SQLAlchemy & Alembic:** Define an explicit `MetaData(naming_convention=...)` so constraints and foreign keys have deterministic names across SQLite/Alembic migrations. Always enable `PRAGMA foreign_keys = ON` for SQLite.
 
@@ -131,7 +131,7 @@ As the baseline is refactored into the modular monolith:
 Once the frontend is initialized:
 
 - **Strict compiler settings:** Enable `"strict": true`, `"noUncheckedIndexedAccess": true`, and `"jsx": "react-jsx"` in `tsconfig.json`. Avoid `any`; use `unknown` with type narrowing.
-- **Components:** Type props directly on function components — do not use `React.FC`. Organize code by domain slice (`src/features/personal/`, `src/features/contracts/`, `src/features/payroll/`, `src/features/reporting/`) plus `src/shared/`.
+- **Components:** Type props directly on function components; do not use `React.FC`. Organize code by domain slice (`src/features/personal/`, `src/features/contracts/`, `src/features/payroll/`, `src/features/reporting/`) plus `src/shared/`.
 - **Monetary values in the browser:** Treat all payroll amounts from the API strictly as `string` values. Never perform arithmetic in JavaScript floating-point `number` types; keep all authoritative calculation and validation on the backend.
 - **HTTP & UI states:** Centralize API calls in a typed client and handle loading, empty, success, validation-error, and server-error states consistently.
 - **Tooling:** Enforce formatting, linting, and TSDoc checks via **Biome** (or ESLint + Prettier + `eslint-plugin-jsdoc`) and test components/workflows with **Vitest + React Testing Library**.
@@ -147,7 +147,7 @@ Once the frontend is initialized:
 
 ### Security & Authentication
 
-- **Password hashing:** Always hash passwords with **Argon2** or **bcrypt** — never store plaintext or fast-hash (MD5/SHA-256) passwords.
+- **Password hashing:** Always hash passwords with **Argon2** or **bcrypt**; never store plaintext or fast-hash (MD5/SHA-256) passwords.
 - **Secrets management:** Load JWT signing keys, database URLs, and environment configuration exclusively via environment variables (`pydantic-settings`). Commit a sanitized `.env.example`, never real `.env` files, tokens, or credentials.
 - **Server-side authorization:** Enforce role-based access control (`Admin`, `PV`, `MA`) on the backend for every protected endpoint via FastAPI dependencies. Frontend route guards improve UX only and are never a security boundary.
 - **Safe logging:** Never write secrets, tokens, passwords, or real personal data into application logs, error responses, or public changelogs.
@@ -173,6 +173,6 @@ Once the frontend is initialized:
 
 - Write in clean, direct English. Use one `# H1` per document without skipping heading levels.
 - Use standard paragraph wrapping (do not hard-wrap prose at 80 characters).
-- Always give Markdown tables explicit, descriptive column headers — never use empty header rows (`| | |`).
+- Always give Markdown tables explicit, descriptive column headers; never use empty header rows (`| | |`).
 - Always add a language tag to fenced code blocks (`python`, `tsx`, `powershell`, `json`, `text`).
 - Prefer relative links within the same repository and verify that all links resolve after edits.

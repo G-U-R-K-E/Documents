@@ -7,7 +7,7 @@ All changelogs for the **G.U.R.K.E** organization are maintained centrally in `D
 | Track | Location | Granularity | Purpose |
 | --- | --- | --- | --- |
 | Contributor Changelogs | `Documents/changelogs/contributors/<GitHubHandle>.md` | One file per team member | Concise, human-readable record of each team member's contributions across all repositories |
-| Agent Session Changelogs | `Documents/changelogs/agent/YYYY-MM-DD_HHMM_<GitHubHandle>_<slug>.md` | One file per completed AI task/session | Full audit-grade documentation of AI-assisted work (prompts, responses, decisions, files, sources, checks) |
+| Agent Session Changelogs | `Documents/changelogs/agent/YYYY-MM-DD_HHMM_<GitHubHandle>_<slug>.md` | One file per completed AI task/session | Detailed documentation of AI-assisted work (prompts, responses, decisions, files, sources, checks) |
 
 Keeping one file per contributor and one file per AI session eliminates merge conflicts when four team members work in parallel and prevents agent logs from growing into unmanageable single files.
 
@@ -36,7 +36,7 @@ When updating changelogs on behalf of the human requester:
 1. **Resolve the GitHub handle:** Run `gh api user --jq .login`. If `gh` is unavailable or unauthenticated, fall back to `git config user.name` (or ask the user if ambiguous).
 2. **Never credit the AI:** Always attribute contributor entries to the human requester's GitHub handle.
 3. **Auto-create missing contributor files (mandatory):** Check whether `Documents/changelogs/contributors/<GitHubHandle>.md` already exists.
-   - If it **does not exist**, create it automatically using the exact structure in [`../changelogs/contributors/000_example.md`](../changelogs/contributors/000_example.md), replacing the header with `# Changelog — @<GitHubHandle>`, and add the new entry at the top.
+   - If it **does not exist**, create it automatically using the exact structure in [`../changelogs/contributors/000_example.md`](../changelogs/contributors/000_example.md), replacing the header with `# Changelog - @<GitHubHandle>`, and add the new entry at the top.
    - Never skip updating the contributor changelog just because a team member's file has not been created yet.
 
 ## 4. Contributor Changelog Specification
@@ -45,7 +45,7 @@ File path: `Documents/changelogs/contributors/<GitHubHandle>.md`
 Reference template: [`../changelogs/contributors/000_example.md`](../changelogs/contributors/000_example.md)
 
 - Prepend new entries at the top (newest first).
-- Use headings in the format `## YYYY-MM-DD — <Short Task Title>`.
+- Use headings in the format `## YYYY-MM-DD - <Short Task Title>`.
 - Include a compact metadata line for **Repository** (`Gurke-Deploy`, `Documents`, `.github`), **Commits** (short SHAs or `uncommitted`), and **Agent Log** (relative link to `../agent/<filename>.md`, or `None` for manual work).
 - Include only the change subsections that apply: `Added`, `Changed`, `Fixed`, `Removed`.
 
@@ -53,18 +53,18 @@ Reference template: [`../changelogs/contributors/000_example.md`](../changelogs/
 
 File path: `Documents/changelogs/agent/YYYY-MM-DD_HHMM_<GitHubHandle>_<slug>.md`
 - Timestamp prefix (`YYYY-MM-DD_HHMM`) uses `Europe/Vienna` local time.
-- `<slug>` is a short lowercase kebab-case summary (2–5 words, e.g., `refactor-payroll-tax`).
+- `<slug>` is a short lowercase kebab-case summary (2-5 words, e.g., `refactor-payroll-tax`).
 Reference template: [`../changelogs/agent/000_example.md`](../changelogs/agent/000_example.md)
 
 Every session log must contain all eight sections below:
 
 1. **Metadata table (`Field | Value`):**
-   - `Timestamp (Europe/Vienna)` — ISO 8601 with numeric UTC offset (e.g., `2026-12-03T18:55:00+01:00`)
-   - `Contributor` — `@<GitHubHandle>`
-   - `Agent / Tool & Model` — Tool and model used (e.g., `Claude Code (Claude Sonnet)`, `Antigravity (Gemini)`, `OpenCode`, `GitHub Copilot`)
-   - `Repository & Branch` — Affected repo(s) and active Git branch(es)
-   - `Commits` — Short SHAs of all commits produced in this session (or `uncommitted`)
-   - `Contributor Log` — Relative link to `../contributors/<GitHubHandle>.md`
+   - `Timestamp (Europe/Vienna)`: ISO 8601 with numeric UTC offset (e.g., `2026-12-03T18:55:00+01:00`)
+   - `Contributor`: `@<GitHubHandle>`
+   - `Agent / Tool & Model`: Tool and model used (e.g., `Claude Code (Claude Sonnet)`, `Antigravity (Gemini)`, `OpenCode`, `GitHub Copilot`)
+   - `Repository & Branch`: Affected repo(s) and active Git branch(es)
+   - `Commits`: Short SHAs of all commits produced in this session (or `uncommitted`)
+   - `Contributor Log`: Relative link to `../contributors/<GitHubHandle>.md`
 2. **Summary & Goal:** Concise statement of the task objective and final outcome.
 3. **User Prompts (Verbatim):** The initial user prompt and all material follow-up prompts inside fenced `text` blocks.
 4. **Agent Response & Key Decisions:** Clear summary of the agent's response, architectural or implementation decisions, trade-offs, and rejected alternatives.
