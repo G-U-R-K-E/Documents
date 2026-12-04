@@ -14,7 +14,10 @@ Central documentation, engineering guidelines, reference materials, and changelo
 | [`guidelines/git-and-commits.md`](guidelines/git-and-commits.md) | Branching, Conventional Commits, checkpoint commits, and PR rules |
 | [`guidelines/changelog-policy.md`](guidelines/changelog-policy.md) | Format and rules for contributor and AI agent changelogs |
 | [`changelogs/`](changelogs/README.md) | Central per-contributor and per-session AI changelogs across all repositories |
-| [`docs/`](docs/project-plan/index.html) | Project plan drafts (PDF and modular HTML) |
+| [`docs/`](docs/project-plan/index.html) | Project plan drafts (PDF and modular HTML) and technical design specifications |
+| [`docs/data-model.md`](docs/data-model.md) | Complete SQLite relational schema, constraints, and historization rules |
+| [`docs/api-contract.md`](docs/api-contract.md) | Complete REST API v1 specification, layer signatures, and JSON examples |
+| [`docs/oop-gof-design.md`](docs/oop-gof-design.md) | GoF-23 design patterns, SOLID rationale, and legacy refactoring plan |
 | `Input/` | Original project brief and Vienna 2026 reference PDFs (read-only) |
 | [`gurke.code-workspace`](gurke.code-workspace) | Multi-root VS Code / Antigravity workspace loading all three repositories |
 
