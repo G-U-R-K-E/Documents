@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Projektplan G.U.R.K.E – Lohnverrechnung 2026/27</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  AUFBAU: Alle Diagramme und Tabellen werden beim Öffnen aus dem Block "PROJEKTDATEN" im <script> erzeugt.
+  Ändert ihr dort Termine, Arbeitspakete, Risiken oder Stories, passen sich alle Diagramme automatisch an.
+  Gelb gestrichelte Kästen = Platzhalter für Fließtext (im Browser editierbar, dauerhaft im Quelltext eintragen).
+  PDF: Browser → Drucken → Als PDF speichern, A4, Hintergrundgrafiken an.
+-->
+<style>
+  :root{
+    --navy:#1E3A8A; --ink:#0B1F44; --muted:#5B7AA6; --line:#C7D7EE; --soft:#EEF3FB;
+    --ph-bg:#F0F7FF; --ph-line:#60A5FA; --red:#0284C7;
+  }
+  *{box-sizing:border-box}
+  html{background:#E1EAF7}
+  body{margin:0;font:10.5pt/1.45 "Segoe UI","Noto Sans",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+  .sheet{width:210mm;min-height:297mm;margin:10mm auto;background:#fff;padding:14mm 16mm 16mm;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+  header.run{display:flex;justify-content:space-between;font-size:8pt;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:10px}
+  h1.sec{display:flex;align-items:center;gap:10px;font-size:17pt;margin:6px 0 10px;border-bottom:2px solid var(--navy);padding-bottom:4px}
+  h1.sec .no{background:var(--navy);color:#fff;border-radius:6px;font-size:12pt;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center}
+  h2{font-size:12pt;margin:14px 0 6px}
+  figure{margin:8px 0 12px;border:1px solid var(--line);border-radius:8px;padding:8px;break-inside:avoid}
+  figure svg{width:100%;height:auto;display:block}
+  figcaption{font-size:8.5pt;color:var(--muted);margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:8.5pt;margin:6px 0 10px}
+  th{background:var(--navy);color:#fff;text-align:left;padding:4px 6px;font-weight:600}
+  td{border-bottom:1px solid var(--line);padding:3px 6px;vertical-align:top}
+  tr:nth-child(even) td{background:#F7FAFE}
+  code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.92em;background:var(--soft);padding:0 3px;border-radius:3px}
+  .ph{background:var(--ph-bg);border:1.5px dashed var(--ph-line);border-radius:6px;padding:6px 9px;margin:6px 0;color:#1E3A8A;font-style:italic;min-height:2.2em}
+  .ph:focus{outline:2px solid var(--ph-line);font-style:normal;color:var(--ink)}
+  span.ph{display:inline-block;padding:0 6px;margin:0;min-height:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tag{display:inline-block;padding:0 6px;border-radius:9px;font-size:8pt;font-weight:600;color:#fff}
+  .cover{display:flex;flex-direction:column;gap:10px}
+  .cover .kicker{font-size:9pt;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .cover .title{font-size:34pt;font-weight:800;letter-spacing:.02em;margin:0}
+  .cover .sub{font-size:13pt;font-weight:600}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .card{border-radius:8px;padding:8px;border-top:5px solid}
+  .card b{display:block}
+  .toc{columns:2;font-size:10pt}
+  .toc a{color:inherit;text-decoration:none}
+  .toc div{break-inside:avoid;padding:2px 0;border-bottom:1px dotted var(--line)}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:8pt;color:var(--muted);margin-top:4px}
+  .legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  .yes{color:#1D4ED8;font-weight:700}.no{color:var(--red);font-weight:700}
+  @page{size:A4;margin:12mm 14mm}
+  @media print{
+    html{background:#fff}
+    .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;break-after:page}
+    .ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  .raci{display:inline-block;width:22px;text-align:center;border-radius:4px;font-weight:700;color:#fff}
+  .raci-R{background:#1E40AF}.raci-A{background:#075985}.raci-C{background:#2563EB}.raci-I{background:#93AFD6}
+  h1.sec .area{margin-left:auto;font-size:9pt;font-weight:700;letter-spacing:.08em;color:#1E3A8A;background:#DBEAFE;border-radius:12px;padding:2px 10px}
+  .gofblock{break-inside:avoid;margin-bottom:10px}
+  pre.code{background:#0B1F44;color:#E1EAF7;border-radius:8px;padding:10px 12px;font:8.5pt/1.45 Consolas,"DejaVu Sans Mono",monospace;margin:6px 0;white-space:pre-wrap}
+</style>
+</head>
+<body>
+
+<!-- ============================ DECKBLATT ============================ -->
+<section class="sheet cover">
+  <div class="kicker">5. Jahrgang Betriebsinformatik · Schuljahr 2026/27 · SWP/PM · OOP · WEB · Abgabepaket A1</div>
+  <p class="title">PROJEKTPLAN</p>
+  <div class="sub">G.U.R.K.E – Lohnverrechnung Wien 2026 als containerisierte Webanwendung</div>
+  <div class="ph" contenteditable>Ausgangspunkt ist die lokal laufende Python-Desktop-Anwendung in <code>legacy/</code>, die die Lohnverrechnung für Wien 2026 prozedural berechnet, ihre Ergebnisse aber nicht historisiert. Ziel ist eine containerisierte Webanwendung mit React-Frontend, FastAPI-Backend und PostgreSQL, die Abrechnungen nachvollziehbar speichert und historische Stamm-, Vertrags- und Parameterdaten zeitlich korrekt berücksichtigt. Umgesetzt wird das Projekt von einem Viererteam (Dragoljub Mitrovic, Emir Keser, Mateja Gvozdenac, Paul Hinterbauer) im Schuljahr 2026/27.</div>
+  <h2>Projektsteckbrief</h2>
+  <table id="steckbrief"></table>
+  <h2>Projektteam</h2>
+  <div class="cards" id="teamCards"></div>
+  <h2>Inhaltsverzeichnis</h2>
+  <div class="toc" id="toc"></div>
+  <h2>Dokumenthistorie</h2>
+  <table id="docHist"></table>
+</section>
+
+<!-- ============================ 1 PROJEKTAUFTRAG ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">1</span>Projektauftrag<span class="area">SWP</span></h1>
+  <h2>1.1 Ausgangslage</h2>
+  <div class="ph" contenteditable>Die bestehende Anwendung in <code>legacy/</code> ist eine lokal laufende Python-Desktop-Anwendung mit grafischer Oberfläche. Die gesamte Berechnung steckt in der prozeduralen Datei <code>Abrechnung.py</code>, die Daten liegen in einer SQLite-Datei. Es gibt keine Historisierung: Änderungen an Stammdaten, Verträgen oder Parametern überschreiben den bisherigen Stand, und erzeugte Abrechnungen werden nicht gespeichert. Dadurch lassen sich frühere Ergebnisse nicht reproduzieren, und es ist nicht auszuschließen, dass versteckte fachliche Rechenfehler unentdeckt bleiben. Genau diese Schwachstellen sind der Anlass für die Neuentwicklung.</div>
+  <h2>1.2 Projektumfeld (Systemkontext)</h2>
+  <figure><div id="figContext"></div><figcaption>Abb. 1.1: Systemkontext – Benutzerrollen, Eingangsquellen und bewusst ausgeschlossene Nachbarsysteme (gestrichelt).</figcaption></figure>
+  <h2>1.3 Projektziele</h2>
+  <table id="zieleTable"></table>
+  <div class="ph" contenteditable>Die sieben Projektziele Z1–Z7 bauen aufeinander auf und sind jeweils einem Meilenstein zugeordnet. Bis A1 muss die vollständige Planung samt lauffähigen Referenztests am Ausgangscode vorliegen (Z1), bis A2 ein bedienbarer Prototyp (Z2) und bis A3 der durchgängige Referenzfall 1 (Z3). Zur Endabnahme A4 werden die fachlich korrekte Berechnung (Z4), die Historisierung (Z5), Rollen, Portal, PDF und Auswertung (Z6) sowie der reproduzierbare Docker-Start (Z7) geprüft. Jedes Kriterium ist messbar formuliert (z. B. „7 von 7 Referenzfällen centgenau“) und wird bei der jeweiligen Abgabe anhand der genannten Nachweise kontrolliert.</div>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>1.4 Abgrenzung (Scope)</h2>
+  <figure><div id="figScope"></div><figcaption>Abb. 1.2: Was zum Pflichtkern gehört, was Bonus ist und was ausdrücklich nicht umgesetzt wird.</figcaption></figure>
+  <h2>1.5 Stakeholder</h2>
+  <figure><div id="figStakeholder"></div><figcaption>Abb. 1.3: Stakeholder-Portfolio (Einfluss × Interesse).</figcaption></figure>
+  <table id="stakeTable"></table>
+  <h2>1.6 Überprüfbare Erfolgskriterien</h2>
+  <table id="erfolgTable"></table>
+</section>
+
+<!-- ============================ 2 VORGEHENSMODELL ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">2</span>Vorgehensmodell<span class="area">SWP</span></h1>
+  <figure><div id="figModel"></div><figcaption>Abb. 2.1: Kanban mit Meilenstein-Gates – der Fluss der Arbeit läuft kontinuierlich über das Board, an den Gates A1–A4 wird der Stand geprüft und abgegeben.</figcaption></figure>
+  <h2>2.1 Wahl und Begründung</h2>
+  <div class="ph" contenteditable>Wir arbeiten mit Kanban und festen Meilenstein-Gates, weil die Randbedingungen der Schule keinen klassischen Sprint-Rhythmus zulassen: Es stehen nur sechs Unterrichtseinheiten pro Woche in Blöcken zur Verfügung, die Ferien unterbrechen den Fluss (Weihnachts- und Semesterferien), und vier Fachbereiche laufen parallel. Feste Scrum-Sprints würden durch diese Unterbrechungen künstlich zerschnitten; ein reines Wasserfallmodell wäre zu starr, weil Rückmeldungen aus den Abgaben erst spät wirken. Kanban erlaubt kontinuierlichen Fluss mit begrenzter paralleler Arbeit (WIP-Limits), während die Gates A1–A4 den verbindlichen Rahmen und die Abgabetermine vorgeben.</div>
+  <h2>2.2 Wochenrhythmus</h2>
+  <figure><div id="figCadence"></div><figcaption>Abb. 2.2: Fester Ablauf jeder Unterrichtswoche.</figcaption></figure>
+  <div class="ph" contenteditable>Eine Aufgabe ist fertig (Definition of Done), wenn (1) alle zugehörigen Tests lokal grün laufen, (2) der Pull Request von der Vertretung reviewt und freigegeben wurde, (3) ein Changelog-Eintrag in <code>role_&lt;nr&gt;_changelog.md</code> existiert und bei KI-Nutzung zusätzlich ein Eintrag in <code>AGENTS_CHANGELOG.md</code> dokumentiert ist sowie (4) die Schnittstelle entweder unverändert geblieben oder die Änderung mit den Nutzern abgestimmt und dokumentiert ist. Erst dann wird gemergt und die Karte im Board auf „Fertig“ gesetzt.</div>
+</section>
+
+<!-- ============================ 3 TEAM & GIT ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">3</span>Teamorganisation &amp; Git-Regeln<span class="area">SWP</span></h1>
+  <figure><div id="figOrg"></div><figcaption>Abb. 3.1: Organigramm mit Rollen 1–4, Projektleitung und Vertretungen (gestrichelt).</figcaption></figure>
+  <h2>3.1 Verantwortungsmatrix (RACI)</h2>
+  <table id="raciTable"></table>
+  <div class="legend"><span><b>R</b> = durchführend</span><span><b>A</b> = verantwortlich</span><span><b>C</b> = wird befragt</span><span><b>I</b> = wird informiert</span></div>
+  <div class="ph" contenteditable>Jede Rolle hat eine feste Vertretung: Dragoljub ↔ Emir, Mateja ↔ Paul. Fällt die Projektleitung (Paul) aus, übernimmt Mateja die Projektleitung und damit das Docker-Setup, die Abgaben, Tags und Statusberichte; ihre Rolle 3 vertritt in dieser Zeit Paul. Ab einer absehbaren Abwesenheit von mehr als einer Unterrichtswoche (z. B. Krankheit) übernimmt die Vertretung die laufenden Aufgaben des Fachbereichs, reviewt dessen Pull Requests und hält den Changelog aktuell. Kurzfristige Ausfälle bis zu einer Woche werden über das Board dokumentiert und nachgeholt; bei längeren Ausfällen entscheidet die Projektleitung über eine Umverteilung und reduziert gegebenenfalls den Bonus-Scope.</div>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>3.2 Branching-Modell</h2>
+  <figure><div id="figGit"></div><figcaption>Abb. 3.2: Branches im Gruppen-Fork über die Projektlaufzeit, Merges per Pull Request und Abgabe-Tags auf <code>main</code>.</figcaption></figure>
+  <h2>3.3 Ablauf vom Branch bis zum Merge</h2>
+  <figure><div id="figPR"></div><figcaption>Abb. 3.3: Pull-Request-Ablauf mit Review durch die Vertretung.</figcaption></figure>
+  <table id="gitRules"></table>
+  <div class="ph" contenteditable>Ergänzend gilt: Alembic-Migrationen legt ausschließlich Rolle 2 (Emir) an, Änderungswünsche laufen über das Board. Jeder Branch wird vor dem Pull Request auf den aktuellen <code>main</code>-Stand gebracht; Merge-Konflikte löst die Person, die den Branch führt, gemeinsam mit der betroffenen Rolle und nie durch Überschreiben fremder Änderungen. Force-Pushes auf gemeinsame Branches und direkte Commits auf <code>main</code> sind nicht erlaubt. <code>.env</code>, Zugangsdaten und generierte Dateien werden nie committet.</div>
+</section>
+
+<!-- ============================ 4 STRUKTUR- & ZEITPLAN ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">4</span>Projektstrukturplan<span class="area">SWP</span></h1>
+  <figure><div id="figPSP"></div><figcaption>Abb. 4.1: Phasenorientierter PSP – Teilprojekte entlang der Abgaben, Arbeitspakete nach verantwortlicher Person eingefärbt (grau = Team, rot umrandet = kritischer Pfad).</figcaption></figure>
+  <div class="ph" contenteditable>Der Projektstrukturplan ist nach Phasen (Teilprojekte 1–6) und nicht nach Rollen gegliedert, weil die Abgabetermine A1–A4 den tatsächlichen Projektfortschritt bestimmen. So wird sichtbar, welche Arbeitspakete bis zu welchem Gate fertig sein müssen, und Abhängigkeiten zwischen den Fachbereichen (z. B. DB-Schema vor Migrationen) bleiben erkennbar. Die Zuordnung zu Personen erfolgt erst innerhalb der Arbeitspakete über Farbe und Verantwortlichkeit; das vermeidet, dass der Plan in vier getrennte „Silos“ zerfällt.</div>
+  <h2>4.1 Aufwandsverteilung</h2>
+  <figure><div id="figEffort"></div><figcaption>Abb. 4.2: Geplanter Aufwand je Teilprojekt, gestapelt nach Person.</figcaption></figure>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>4.2 Arbeitspakete</h2>
+  <table id="apTable"></table>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">5</span>Meilensteine &amp; Terminplan<span class="area">SWP</span></h1>
+  <figure><div id="figMilestones"></div><figcaption>Abb. 5.1: Meilenstein-Zeitleiste mit Phasen und unterrichtsfreien Zeiten (Wien).</figcaption></figure>
+  <table id="msTable"></table>
+  <div class="ph" contenteditable>Jede Abgabe erfolgt als Git-Tag (<code>v1.0-A1</code> … <code>v4.0-A4</code>) auf dem geprüften <code>main</code>-Stand. Zusätzlich wird ein ZIP ohne <code>.venv</code>, <code>node_modules</code> und <code>.env</code> abgegeben; beigelegt werden der Link zum Gruppen-Fork und der Commit-SHA des getaggten Stands, damit die Abgabe eindeutig reproduzierbar ist.</div>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>5.1 Gantt-Diagramm</h2>
+  <figure><div id="figGantt"></div><div class="legend" id="ganttLegend"></div><figcaption>Abb. 5.2: Terminplan auf Arbeitspaket-Ebene inkl. Ferien und Feiertag.</figcaption></figure>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>5.2 Netzplan &amp; kritischer Pfad</h2>
+  <figure><div id="figNetwork"></div><figcaption>Abb. 5.3: Abhängigkeiten der Arbeitspakete (Ebene = Anzahl Vorgänger-Stufen; rot = kritischer Pfad).</figcaption></figure>
+  <div class="ph" contenteditable>Der kritische Pfad verläuft über Analyse (2.1) → DB-Schema (2.5) → Migrationen (3.3) → Stichtagsauswahl (4.2) → Durchstich (4.7) → Abrechnung speichern (5.3) → PDF (5.9) → Systemtests (6.2) → Release A4 (6.4). Vor der Endabnahme A4 gibt es praktisch keinen Puffer: Systemtests (6.2), Clean-Clone-Test (6.3) und README/Release (6.4) liegen alle in KW 08 und bauen direkt aufeinander auf. Jede Verzögerung auf dem kritischen Pfad verschiebt damit unmittelbar A3 bzw. A4. Deshalb werden diese Pakete zuerst eingeplant und im Weekly Sync besonders beobachtet; bei Verzug wird sofort die Projektleitung informiert und der Bonus-Scope gestrichen. Der Puffer in KW 09–11 liegt nach A4 und dient nur der Nachbesserung, nicht der Endabgabe.</div>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>5.3 Kapazität &amp; Auslastung</h2>
+  <figure><div id="figCapacity"></div><figcaption>Abb. 5.4: Verfügbare Unterrichtszeit des Teams je Kalenderwoche gegen geplanten Aufwand.</figcaption></figure>
+  <figure><div id="figResources"></div><figcaption>Abb. 5.5: Aufwand je Person gegen Kapazität (Unterricht und Hausarbeit).</figcaption></figure>
+  <table id="resTable"></table>
+  <div class="ph" contenteditable>Die Kapazitätsrechnung geht von sechs Unterrichtseinheiten pro Woche und Person aus, die an Schultagen in Blöcken anfallen; Ferien und der Feiertag am 8. Dezember sind bereits abgezogen. Schulautonome Tage, Schularbeiten und Exkursionen sind nicht einzeln im Kalender erfasst; dafür werden pauschal 10 % der Unterrichtszeit abgezogen. Zusätzlich wird eine Stunde Hausarbeit pro Unterrichtswoche und Person angenommen (12 UE gesamt). Der geplante Aufwand ist je Arbeitspaket gleichmäßig auf dessen Schultage verteilt. Bei Überlast (geplanter Aufwand über der Kapazität) wird zuerst der Bonus-Scope gestrichen, danach werden Aufgaben im Board umverteilt; der Pflichtkern hat Vorrang.</div>
+</section>
+
+<!-- ============================ 6 RISIKEN ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">6</span>Risikoanalyse<span class="area">SWP</span></h1>
+  <figure><div id="figRisk"></div><figcaption>Abb. 6.1: Risikomatrix (W = Wahrscheinlichkeit, A = Auswirkung, RW = W × A).</figcaption></figure>
+  <table id="riskTable"></table>
+</section>
+
+<!-- ============================ 7 USER STORIES ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">7</span>User Stories<span class="area">SWP</span></h1>
+  <div class="ph" contenteditable>Die User Stories sind nach Rolle gegliedert; pro Funktion gibt es genau eine Story mit Akzeptanzkriterien. 21 Stories sind Pflicht, 2 sind Bonus (Abrechnungsjahr 2025 und CSV-Export). Jede Story verweist auf die zugehörigen Arbeitspakete (AP) und auf die Abnahmeszenarien S1–S7, in denen sie bei der Endabnahme geprüft wird.</div>
+  <div id="stories"></div>
+</section>
+
+<!-- ============================ 8 ARCHITEKTUR ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">8</span>Architektur<span class="area">SWP</span></h1>
+  <figure><div id="figArch"></div><figcaption>Abb. 8.1: Container- und Schichtenarchitektur mit Datenfluss Browser → React → FastAPI → PostgreSQL (Abläufe im Detail: Sequenzdiagramme Kap. 13).</figcaption></figure>
+  <table id="deployTable"></table>
+  <div class="ph" contenteditable>Der Browser lädt zuerst die React-App vom Frontend-Container (im lokalen Docker-Betrieb über HTTP, nicht HTTPS); erst danach ruft React per HTTP/REST die API des FastAPI-Backends auf, das über Repositories auf PostgreSQL zugreift. Innerhalb des Backends ruft <code>app/api</code> die Services auf, die Services die Domäne, und nur die Repositories kennen SQLAlchemy und SQL. Die Abhängigkeitsregel lautet: Die Fachlogik in <code>app/domain</code> kennt weder FastAPI noch SQL noch die Datenbank – sie arbeitet nur mit Decimal und den Domänenobjekten. Dadurch ist der Rechenkern isoliert testbar, und ein Wechsel von Framework oder Datenbank berührt die Fachlogik nicht.</div>
+</section>
+
+<!-- ============================ 9 DATENBANK ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">9</span>Datenbankstruktur &amp; Historisierung<span class="area">SWP</span></h1>
+  <figure><div id="figER"></div><figcaption>Abb. 9.1: PostgreSQL-Relationenschema mit Schlüsseln, Gültigkeitsspalten und Constraints.</figcaption></figure>
+  <div class="ph" contenteditable>Zeitabhängige Daten liegen in eigenen Stand-Tabellen: <code>mitarbeiter_stand</code> und <code>vertrag_stand</code> speichern jeweils einen Gültigkeitszeitraum (<code>gueltig_ab</code> bis <code>gueltig_bis</code>); <code>parameter_satz</code> und <code>parameter_wert</code> bilden die Abgaben- und Tarifparameter mit Gültigkeit ab. Monatlich wechselnde Eingaben (Mehr-/Überstunden inkl. Sonntagsbestätigung, Sachbezüge, Sonderzahlungen samt Jahressechstel und Vorbezügen, E-Card, Diäten und Reisekosten) liegen in <code>monatsdaten</code>, je Mitarbeiter:in, Jahr und Monat. Eine Abrechnung verweist auf die zum Stichtag gültigen Stände und den passenden Parametersatz, übernimmt die Monatsdaten, speichert ihre Positionen (DN/DG/Brutto) in <code>abrechnung_position</code> und zusätzlich einen Snapshot (JSONB) aller Eingaben, Parameter und Ergebnisse. So bleibt eine einmal erzeugte Abrechnung unabhängig von späteren Änderungen reproduzierbar.</div>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>9.1 Historisierungskonzept</h2>
+  <figure><div id="figHist"></div><figcaption>Abb. 9.2: Pflichtnachweis 2026 an einer fiktiven Person – Umzug, Vertragsänderung und Parameterwechsel greifen ab ihrem Stichtag, gespeicherte Abrechnungen bleiben unverändert.</figcaption></figure>
+  <table id="histRules"></table>
+  <div class="ph" contenteditable>Die Kombination aus versionierten Verweisen und Snapshot löst zwei Anforderungen gleichzeitig: Die Verweise (<code>mitarbeiter_stand_id</code>, <code>vertrag_stand_id</code>, <code>parameter_satz_id</code>) machen nachvollziehbar, auf welcher Datenbasis eine Abrechnung beruht, und erlauben Auswertungen über die Historie. Der Snapshot friert zusätzlich alle Eingaben, Parameter und Ergebnisse zum Zeitpunkt der Berechnung ein. Er schützt damit auch dann, wenn ein Stand wegen eines Tippfehlers korrigiert oder ein Fehler in der Rechenlogik später behoben wird: Die alte Abrechnung rechnet weiterhin mit den ursprünglich gespeicherten Werten und bleibt reproduzierbar. Reine Verweise allein wären nicht ausreichend, weil eine solche Korrektur sonst rückwirkend alle darauf basierenden Abrechnungen verändern würde; ein reiner Snapshot würde dagegen die Nachvollziehbarkeit der Herkunft verlieren.</div>
+</section>
+
+<!-- ============================ 10 SCHNITTSTELLEN ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">10</span>Schnittstellenübersicht<span class="area">WEB</span></h1>
+  <table id="apiTable"></table>
+  <h2>10.1 Beispiel: Abrechnung erstellen (Referenzfall 1)</h2>
+  <div class="grid2"><pre class="code" id="exReq"></pre><pre class="code" id="exRes"></pre></div>
+  <div class="ph" contenteditable>Für jeden Endpunkt sind Pflichtfelder, Datentypen und Einheiten festgelegt: Geldbeträge werden als Dezimal-String (<code>"2500.00"</code>, zwei Nachkommastellen) übertragen, Datumsangaben als ISO-String (<code>JJJJ-MM-TT</code>), Zeiträume als <code>jahr</code> und <code>monat</code>. Das Referenzbeispiel zeigt eine Abrechnung für Mitarbeiter 1 im Jänner 2026; die Antwort enthält Bruttobezug, SV, Lohnsteuer, Auszahlung und Revision. Die vollständige Feldliste je Endpunkt wird im Anhang bzw. pro Rolle dokumentiert, damit Frontend und Backend denselben Vertrag verwenden.</div>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>10.2 Interne Modulgrenzen</h2>
+  <figure><div id="figModules"></div><figcaption>Abb. 10.1: Interne Schnittstellen zwischen den Fachbereichen (Anbieter → Nutzer).</figcaption></figure>
+  <table id="errTable"></table>
+</section>
+
+<!-- ============================ 11 WEB-ROLLEN ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">11</span>Web-Rollenverteilung &amp; Berechtigungskonzept<span class="area">WEB</span></h1>
+  <figure><div id="figPerm"></div><figcaption>Abb. 11.1: Berechtigungsmatrix der drei Systemrollen – jede Zelle wird serverseitig in FastAPI geprüft, das Frontend blendet nur aus.</figcaption></figure>
+  <h2>11.1 Prüfung einer Anfrage</h2>
+  <figure><div id="figAuthFlow"></div><figcaption>Abb. 11.2: Ablauf der Berechtigungsprüfung im Backend (FastAPI-Dependencies in <code>app/core</code>).</figcaption></figure>
+  <table id="authRules"></table>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>11.2 Navigation je Rolle</h2>
+  <figure><div id="figNav"></div><figcaption>Abb. 11.3: Seitenstruktur (React-Routen) je Rolle – nach dem Login landet jede Rolle auf ihrer Startseite.</figcaption></figure>
+  <div class="ph" contenteditable>Konten werden ausschließlich vom Admin angelegt: Er erstellt PV- und MA-Konten und verknüpft ein MA-Konto mit genau einer Personalnummer (<code>mitarbeiter_id</code>). Passwörter werden nie im Klartext gespeichert, sondern als bcrypt-Hash; sie müssen mindestens 12 Zeichen lang sein und Buchstaben, Ziffern und ein Sonderzeichen enthalten. Bei vergessenem Passwort setzt der Admin das Passwort zurück und vergibt ein temporäres Passwort, das beim nächsten Login geändert werden muss. Eine Selbstregistrierung gibt es nicht.</div>
+</section>
+
+<!-- ============================ 12 STYLEGUIDE ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">12</span>React-Styleguide<span class="area">WEB</span></h1>
+  <h2>12.1 Farbschema</h2>
+  <figure><div id="figColors"></div><figcaption>Abb. 12.1: Farb-Tokens als CSS-Variablen (<code>src/frontend/src/styles/tokens.css</code>).</figcaption></figure>
+  <h2>12.2 Typografie</h2>
+  <figure><div id="figType"></div><figcaption>Abb. 12.2: Schriftgrößen und Einsatz; Beträge immer mit gleich breiten Ziffern.</figcaption></figure>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>12.3 Layout</h2>
+  <figure><div id="figLayout"></div><figcaption>Abb. 12.3: Grundlayout jeder Seite (App-Shell) im 8-px-Raster.</figcaption></figure>
+  <h2>12.4 Komponenten</h2>
+  <figure><div id="figComponents"></div><figcaption>Abb. 12.4: Basiskomponenten in <code>src/frontend/src/components/ui/</code> mit ihren Zuständen.</figcaption></figure>
+  <table id="styleRules"></table>
+</section>
+
+<!-- ============================ 13 SEQUENZDIAGRAMME ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">13</span>Sequenzdiagramme zentraler Abläufe<span class="area">OOP</span></h1>
+  <h2>13.1 Monatsabrechnung erstellen (Rolle 3)</h2>
+  <figure><div id="seqM"></div><figcaption>Abb. 13.1: Abrechnung von React bis PostgreSQL – Template Method und Strategy im Rechenkern.</figcaption></figure>
+  <h2>13.2 Umzug erfassen (Rolle 1)</h2>
+  <figure><div id="seqD"></div><figcaption>Abb. 13.2: Neuer Mitarbeiterstand mit Gültigkeitsprüfung und Benachrichtigung der Beobachter (Observer).</figcaption></figure>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>13.3 Vertrag ändern (Rolle 2)</h2>
+  <figure><div id="seqE"></div><figcaption>Abb. 13.3: Vertragsänderung über den Vertragszustand (State) und die Prüfkette (Chain of Responsibility).</figcaption></figure>
+  <h2>13.4 Monatsabrechnung als PDF laden (Rolle 4)</h2>
+  <figure><div id="seqP"></div><figcaption>Abb. 13.4: PDF-Download einer Mitarbeiterin mit Eigentumsprüfung über die Fassade und Erzeugung per Factory Method.</figcaption></figure>
+</section>
+
+<!-- ============================ 14 GoF ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">14</span>GoF-Muster &amp; fokussierte Klassendiagramme<span class="area">OOP</span></h1>
+  <p style="font-size:9pt;color:#3D5A80">Je Person ein Klassendiagramm, das nur die Klassen der eingesetzten Muster zeigt. Alle übrigen Beteiligten sind als <b>«Akteur»</b> (gestrichelt) dargestellt.</p>
+  <div id="gofBlocks"></div>
+</section>
+
+<!-- ============================ 15 TESTS ============================ -->
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h1 class="sec" data-toc><span class="no">15</span>Tests &amp; Abnahme<span class="area">SWP</span></h1>
+  <figure><div id="figTestLevels"></div><figcaption>Abb. 15.1: Die zwei Testebenen laut Angabe.</figcaption></figure>
+  <h2>15.1 Referenztests mit Ergebnisdatei</h2>
+  <figure><div id="figSnapshot"></div><figcaption>Abb. 15.2: Ablauf eines Referenztest-Laufs mit <code>src/backend/tests/reference_snapshots.jsonl</code>.</figcaption></figure>
+  <div class="ph" contenteditable>Jede Zeile in <code>reference_snapshots.jsonl</code> enthält die Fall-ID, die Eingabewerte, die tatsächlich berechneten Ergebnisse (Brutto, SV, LSt, Netto, DG-Abgaben), den Zeitstempel und den Commit-SHA; die Sollwerte stehen getrennt in <code>referenzfaelle_2026.json</code>. Beim ersten Lauf gibt es noch keine vorherige Zeile: Dann wird die berechnete Zeile nur angehängt und nichts verglichen. Ab dem zweiten Lauf vergleicht pytest die neuen tatsächlichen Werte mit der letzten Zeile; jede Abweichung macht den Test rot. Fachliche Korrekturen prüft Rolle 3 (Mateja) laufend in den Arbeitspaketen 4.1, 5.1 und 5.2 sowie abschließend in 6.5 gegen <code>Lohnverrechnung_Wien_2026.pdf</code>; die Vertretung reviewt sie. Jede bewusste Korrektur wird im Code als Kommentar mit vorher/nachher/warum festgehalten und danach als neue Zeile mit Begründung, Datum und Commit angehängt.</div>
+</section>
+<section class="sheet">
+  <header class="run"><span>G.U.R.K.E · Projektplan 2026/27</span><span>docs/projektplan.pdf</span></header>
+  <h2>15.2 Abnahme-Checkliste (Systemtests)</h2>
+  <table id="acceptTable"></table>
+</section>
+<script>
+/* =====================================================================
+   PROJEKTDATEN – einzige Quelle für alle Diagramme und Tabellen.
+   Termine/Personen/Arbeitspakete hier ändern → alle Diagramme passen sich an.
+   ===================================================================== */
+const PROJECT = {
+  name: 'G.U.R.K.E – Gehalts- Und Rechnungs-Kalkulations-Engine',
+  start: '2026-12-03', end: '2027-03-19',
+  ueProWoche: 6,          // Unterrichtseinheiten pro Woche und Person (laut Angabe)
+  ausfallPauschale: 0.9,  // ANNAHME: 10 % Abzug für Unterrichtsausfälle (schulautonome Tage, Schularbeiten, Exkursionen)
+  eigenleistung: 12,      // ANNAHME: ca. 1 Stunde Hausarbeit pro Unterrichtswoche und Person
+};
+
+const PEOPLE = {
+  D: {name:'Dragoljub Mitrovic', kurz:'Dragoljub', rolle:'Rolle 1', bereich:'Personalstammdaten & persönliche Abrechnungsmerkmale', short:'Stammdaten', color:'#5A9BE6', light:'#E6F0FD', branch:'role-1/…', vertretung:'E'},
+  E: {name:'Emir Keser',          kurz:'Emir',      rolle:'Rolle 2', bereich:'Vertragsdaten & Historisierung', short:'Verträge', color:'#3474D4', light:'#DCE8FB', branch:'role-2/…', vertretung:'D'},
+  M: {name:'Mateja Gvozdenac',    kurz:'Mateja',    rolle:'Rolle 3', bereich:'Lohnverrechnung', short:'Lohnverr.', color:'#1F55B5', light:'#D8E3F8', branch:'role-3/…', vertretung:'P'},
+  P: {name:'Paul Hinterbauer',    kurz:'Paul',      rolle:'Rolle 4', bereich:'Auswertung, PDF-Ausgabe & Mitarbeiteransicht', short:'Auswertung', color:'#12357E', light:'#D3DCF0', branch:'role-4/…', vertretung:'M', pl:true},
+};
+const ALL = ['D','E','M','P'];
+const TEAM_COLOR = '#5B7AA6';
+
+// Quelle: Ferienkalender 2026/27 (oesterreich.gv.at) – Wien
+const HOLIDAYS = [
+  {from:'2026-12-08', to:'2026-12-08', label:'Mariä Empf.'},
+  {from:'2026-12-24', to:'2027-01-06', label:'Weihnachtsferien'},
+  {from:'2027-02-01', to:'2027-02-06', label:'Semesterferien'},
+];
+
+const MILESTONES = [
+  {id:'M0', date:'2026-12-03', name:'Kickoff', tag:'–', stand:'Fork angelegt, Collaborators eingetragen, Rollen verteilt, legacy-Tests lokal ausgeführt'},
+  {id:'A1', date:'2026-12-18', name:'Projektplanung & Entwurf', tag:'v1.0-A1', stand:'docs/projektplan.pdf vollständig, erste Referenztests am Ausgangscode grün'},
+  {id:'A2', date:'2027-01-14', name:'Prototyp & Pitch', tag:'v2.0-A2', stand:'React-Rohling mit Stubs lokal vorführbar, Pitch im 4-stündigen Block'},
+  {id:'A3', date:'2027-01-28', name:'Integrierter Kern', tag:'v3.0-A3', stand:'Referenzfall 1 durchgängig React → FastAPI → PostgreSQL, Unit-Tests laufen'},
+  {id:'A4', date:'2027-02-26', name:'Endabnahme', tag:'v4.0-A4', stand:'Pflichtkern via Docker startbar, 7/7 Referenzfälle, Systemtests, README, Changelogs'},
+  {id:'E',  date:'2027-03-19', name:'Projektende', tag:'–', stand:'Abschlussgespräche im OOP-Unterricht geführt, Projekt abgeschlossen'},
+];
+
+// Phasenorientierte Teilprojekte
+const TPS = [
+  {id:'1', name:'Projektmanagement', owners:['P']},
+  {id:'2', name:'Analyse & Entwurf', owners:ALL, ms:'A1'},
+  {id:'3', name:'Basis & Prototyp', owners:ALL, ms:'A2'},
+  {id:'4', name:'Integrierter Kern', owners:ALL, ms:'A3'},
+  {id:'5', name:'Fachlicher Ausbau', owners:ALL, ms:'A4'},
+  {id:'6', name:'QS & Abschluss', owners:ALL, ms:'E'},
+];
+
+// Arbeitspakete: owners, ue = Aufwand in UE, deps = Vorgänger, cont = laufende Tätigkeit, ms = schließt Meilenstein ab
+const APS = [
+  {id:'1.1', name:'Kickoff, Fork & Rollenverteilung',          owners:ALL,       ue:4,  start:'2026-12-03', end:'2026-12-04', deps:[], out:'Fork, Collaborators, Board, Rollen'},
+  {id:'1.2', name:'Wöchentliche Steuerung & Statusberichte',   owners:['P'],     ue:6,  start:'2026-12-07', end:'2027-03-19', deps:[], cont:true, out:'Board aktuell, Soll-Ist je Woche'},
+  {id:'1.3', name:'Abgabe-Management A1–A4',                   owners:['P'],     ue:3,  start:'2026-12-17', end:'2027-02-26', deps:[], cont:true, out:'Tags, ZIP, Commit-SHA je Abgabe'},
+  {id:'1.4', name:'Changelogs & KI-Dokumentation',             owners:ALL,       ue:4,  start:'2026-12-03', end:'2027-03-19', deps:[], cont:true, out:'role_<nr>_changelog.md, AGENTS_CHANGELOG.md'},
+  {id:'2.1', name:'Analyse legacy-Code & Fachunterlagen',      owners:['M'],     ue:4,  start:'2026-12-03', end:'2026-12-10', deps:['1.1'], out:'Liste Code Smells & Rechenschritte'},
+  {id:'2.2', name:'Erste Referenztests am Ausgangscode',       owners:['M'],     ue:4,  start:'2026-12-09', end:'2026-12-17', deps:['2.1'], ms:'A1', out:'7 Fälle gegen legacy, Ergebnisdatei'},
+  {id:'2.3', name:'Projektauftrag, Zeitplan & Risiken',        owners:['P'],     ue:5,  start:'2026-12-04', end:'2026-12-16', deps:['1.1'], out:'Kap. 1–6 des Projektplans'},
+  {id:'2.4', name:'Architektur & Docker-Konzept',              owners:['P'],     ue:2,  start:'2026-12-09', end:'2026-12-15', deps:['2.1'], out:'Architekturbild, Container-Liste'},
+  {id:'2.5', name:'DB-Schema & Historisierungskonzept',        owners:['E'],     ue:6,  start:'2026-12-07', end:'2026-12-15', deps:['2.1'], out:'Relationenschema, Intervallregeln'},
+  {id:'2.6', name:'Schnittstellenübersicht (REST)',            owners:['D'],     ue:5,  start:'2026-12-10', end:'2026-12-17', deps:['2.5'], out:'Endpunkte, Beispiele, Fehlercodes'},
+  {id:'2.7', name:'Sequenz-/Klassendiagramme & GoF-Planung',   owners:ALL,       ue:8,  start:'2026-12-10', end:'2026-12-17', deps:['2.1'], out:'4 Sequenzdiagramme, 4 fokussierte Klassendiagramme, 8 Muster'},
+  {id:'2.8', name:'User Stories & Akzeptanzkriterien',         owners:ALL,       ue:4,  start:'2026-12-07', end:'2026-12-11', deps:['1.1'], out:'23 Stories (21 Pflicht, 2 Bonus)'},
+  {id:'2.9', name:'Fiktive Test- & Seed-Daten festlegen',      owners:['D'],     ue:2,  start:'2026-12-14', end:'2026-12-17', deps:['2.5'], out:'Personen & Verträge zu den 7 Fällen'},
+  {id:'2.10',name:'projektplan.pdf konsolidieren',             owners:['P'],     ue:2,  start:'2026-12-16', end:'2026-12-18', deps:['2.3','2.6','2.7','2.11','2.12'], ms:'A1', out:'docs/projektplan.pdf, Tag v1.0-A1'},
+  {id:'2.11',name:'Web-Rollen & Berechtigungskonzept',         owners:['P'],     ue:2,  start:'2026-12-10', end:'2026-12-16', deps:['2.6'], out:'Berechtigungsmatrix, Prüfablauf, Routen je Rolle'},
+  {id:'2.12',name:'React-Styleguide',                          owners:['D'],     ue:3,  start:'2026-12-09', end:'2026-12-16', deps:['1.1'], out:'Farben, Typografie, Layout, Komponenten'},
+  {id:'3.1', name:'Docker-Compose-Setup & .env.example',       owners:['P'],     ue:5,  start:'2026-12-21', end:'2027-01-08', deps:['2.4'], out:'frontend, backend, db startbar'},
+  {id:'3.2', name:'FastAPI- & React-Grundgerüst',              owners:['P'],     ue:3,  start:'2027-01-07', end:'2027-01-11', deps:['3.1'], out:'Projektstruktur, API-Client'},
+  {id:'3.3', name:'PostgreSQL-Migrationen (Alembic)',          owners:['E'],     ue:4,  start:'2027-01-07', end:'2027-01-12', deps:['2.5','3.1'], out:'Tabellen inkl. Constraints'},
+  {id:'3.4', name:'Prototyp Personalansichten',                owners:['D'],     ue:6,  start:'2026-12-21', end:'2027-01-14', deps:['2.6','2.12'], out:'Liste, Detail, Formular (Stubs)'},
+  {id:'3.5', name:'Prototyp Vertrags- & Parameteransichten',   owners:['E'],     ue:5,  start:'2026-12-21', end:'2027-01-14', deps:['2.6','2.12'], out:'Vertrag, Zeitachse (Stubs)'},
+  {id:'3.6', name:'Prototyp Abrechnungsansicht',               owners:['M'],     ue:5,  start:'2026-12-21', end:'2027-01-14', deps:['2.6','2.12'], out:'Eingabe & Ergebnis (Stubs)'},
+  {id:'3.7', name:'Prototyp MA-Portal & Auswertung',           owners:['P'],     ue:3,  start:'2027-01-07', end:'2027-01-14', deps:['2.6','2.12'], out:'Login-Maske, Portal (Stubs)'},
+  {id:'3.8', name:'Domänenmodell Rechenkern (Decimal)',        owners:['M'],     ue:4,  start:'2027-01-07', end:'2027-01-14', deps:['2.2','2.7'], out:'Klassen ohne UI/DB, Rundungsregel'},
+  {id:'3.9', name:'Stammdaten-Modell & Repository',            owners:['D'],     ue:3,  start:'2027-01-11', end:'2027-01-14', deps:['3.3'], out:'Mitarbeiter, Stand, Repository'},
+  {id:'3.10',name:'Pitch vorbereiten',                         owners:ALL,       ue:4,  start:'2027-01-12', end:'2027-01-14', deps:['3.4','3.5','3.6','3.7'], ms:'A2', out:'Demo-Ablauf, Tag v2.0-A2'},
+  {id:'4.1', name:'Rechenkern: laufende Bezüge, SV, LSt',      owners:['M'],     ue:8,  start:'2027-01-15', end:'2027-01-27', deps:['3.8'], out:'Fälle 1–2 als Unit-Test grün'},
+  {id:'4.2', name:'Stichtagsauswahl & Überschneidungsprüfung', owners:['E'],     ue:7,  start:'2027-01-15', end:'2027-01-26', deps:['3.3'], out:'Gültiger Stand je Monat, 409'},
+  {id:'4.3', name:'Vertrags-API (CRUD)',                       owners:['E'],     ue:4,  start:'2027-01-20', end:'2027-01-28', deps:['4.2'], out:'/api/vertraege'},
+  {id:'4.4', name:'Stammdaten-API, Suche & Filter',            owners:['D'],     ue:7,  start:'2027-01-15', end:'2027-01-27', deps:['3.9'], out:'/api/mitarbeiter'},
+  {id:'4.5', name:'Kinder & Absetzbeträge erfassen',           owners:['D'],     ue:4,  start:'2027-01-21', end:'2027-01-29', deps:['4.4'], out:'FaBo, AVAB/AEAB, Pendler'},
+  {id:'4.6', name:'Login & Rollenmodell (Admin/PV/MA)',        owners:['P'],     ue:6,  start:'2027-01-15', end:'2027-01-28', deps:['3.2'], out:'Hash, Token, Rollenprüfung'},
+  {id:'4.7', name:'Durchstich Referenzfall 1',                 owners:['M','P'], ue:6,  start:'2027-01-22', end:'2027-01-28', deps:['4.1','4.2','4.4'], ms:'A3', out:'React → FastAPI → PostgreSQL, Tag v3.0-A3'},
+  {id:'5.1', name:'Rechenkern: Überstunden & Sachbezug',       owners:['M'],     ue:7,  start:'2027-01-29', end:'2027-02-17', deps:['4.7'], out:'Fälle 3–5 grün'},
+  {id:'5.2', name:'Rechenkern: Sonderzahlungen & DG-Abgaben',  owners:['M'],     ue:6,  start:'2027-02-10', end:'2027-02-22', deps:['5.1'], out:'Fälle 6–7, LNK grün'},
+  {id:'5.3', name:'Abrechnung speichern & reproduzieren',      owners:['M'],     ue:4,  start:'2027-02-08', end:'2027-02-19', deps:['4.7','4.2'], out:'Snapshot + Positionen'},
+  {id:'5.4', name:'Stammdaten-Historie, Umzug, Deaktivieren',  owners:['D'],     ue:7,  start:'2027-01-29', end:'2027-02-17', deps:['4.5'], out:'Stände mit Gültigkeit'},
+  {id:'5.5', name:'Validierung & Fehlermeldungen (UI)',        owners:['D'],     ue:5,  start:'2027-02-15', end:'2027-02-23', deps:['5.4'], out:'Client- & serverseitig'},
+  {id:'5.6', name:'Parameterverwaltung Wien 2026',             owners:['E'],     ue:7,  start:'2027-01-29', end:'2027-02-17', deps:['4.2'], out:'Parametersätze mit Gültigkeit'},
+  {id:'5.7', name:'Vertragsänderung & -beendigung',            owners:['E'],     ue:6,  start:'2027-02-10', end:'2027-02-22', deps:['4.3'], out:'Neue Stände, Ende ohne Löschen'},
+  {id:'5.8', name:'MA-Portal mit serverseitiger Sperre',       owners:['P'],     ue:6,  start:'2027-01-29', end:'2027-02-15', deps:['4.6','4.7'], out:'Eigene Abrechnungen, 403'},
+  {id:'5.9', name:'PDF-Monatsabrechnung',                      owners:['P'],     ue:6,  start:'2027-02-11', end:'2027-02-22', deps:['5.3'], out:'PDF aus gespeicherter Abrechnung'},
+  {id:'5.10',name:'Jahresübersicht & Betriebsauswertung',      owners:['P'],     ue:5,  start:'2027-02-15', end:'2027-02-24', deps:['5.3'], out:'Summen je Monat/Jahr, DG-Kosten'},
+  {id:'5.11',name:'Monatliche Bewegungsdaten',                 owners:['M'],     ue:5,  start:'2027-02-01', end:'2027-02-17', deps:['4.7'], out:'Tabelle monatsdaten, API, Eingabemaske; Fälle 3–7 über App'},
+  {id:'6.1', name:'Alle 7 Referenzfälle & Ergebnisdatei',      owners:['M'],     ue:3,  start:'2027-02-17', end:'2027-02-24', deps:['5.2','5.11'], out:'7/7 grün, Snapshot-Datei'},
+  {id:'6.2', name:'Systemtests nach Abnahmeszenarien',         owners:ALL,       ue:8,  start:'2027-02-22', end:'2027-02-25', deps:['5.5','5.7','5.9','5.10','6.1'], out:'Checkliste S1–S7'},
+  {id:'6.3', name:'Clean-Clone-Test via Docker',               owners:['D'],     ue:2,  start:'2027-02-23', end:'2027-02-24', deps:['3.1','5.5'], out:'Start aus frischer Kopie belegt'},
+  {id:'6.4', name:'README & projektplan.pdf, Release A4',      owners:['P'],     ue:3,  start:'2027-02-22', end:'2027-02-26', deps:['6.2'], ms:'A4', out:'Tag v4.0-A4, ZIP'},
+  {id:'6.5', name:'Fachliche Korrekturen prüfen',              owners:['M'],     ue:2,  start:'2027-02-15', end:'2027-02-24', deps:['5.1'], out:'Abgleich mit PDF; Kommentar vorher/nachher/warum'},
+  {id:'6.6', name:'Nachbesserung nach Feedback',               owners:ALL,       ue:16, start:'2027-03-01', end:'2027-03-12', deps:['6.4'], out:'Offene Punkte aus A4'},
+  {id:'6.7', name:'Vorbereitung Abschlussgespräche',           owners:ALL,       ue:12, start:'2027-03-08', end:'2027-03-17', deps:['6.4'], out:'Eigenen Teil erklären können'},
+  {id:'6.8', name:'Abschlussgespräche & Projektabschluss',     owners:ALL,       ue:4,  start:'2027-03-15', end:'2027-03-19', deps:['6.6','6.7'], ms:'E', out:'Gespräche, Archivierung'},
+];
+const CRIT_PATH = ['2.1','2.5','3.3','4.2','4.7','5.3','5.9','6.2','6.4'];
+
+const ZIELE = [
+  {id:'Z1', ziel:'Vollständige Planung vor dem Coden', krit:'projektplan.pdf enthält alle 11 Pflichtbestandteile (SWP 7, OOP 2, WEB 2); 7 Referenzfälle laufen gegen den legacy-Code', ms:'A1'},
+  {id:'Z2', ziel:'Bedienbarer Prototyp', krit:'Alle 4 Fachbereiche als React-Ansichten mit fiktiven Daten vorführbar', ms:'A2'},
+  {id:'Z3', ziel:'Durchgängiger Kern', krit:'Referenzfall 1 wird über React → FastAPI → PostgreSQL berechnet, gespeichert und angezeigt', ms:'A3'},
+  {id:'Z4', ziel:'Korrekte Lohnverrechnung Wien 2026', krit:'7/7 Referenzfälle centgenau (Decimal, ROUND_HALF_UP), Abweichungen dokumentiert', ms:'A4'},
+  {id:'Z5', ziel:'Historisierung & Reproduzierbarkeit', krit:'Umzug, Vertragsänderung, Parameterwechsel greifen zeitlich korrekt; alte Abrechnungen unverändert', ms:'A4'},
+  {id:'Z6', ziel:'Rollen, Portal, PDF & Auswertung', krit:'Fremdzugriff per API → 403; PDF, Jahresübersicht und Betriebsauswertung erzeugbar', ms:'A4'},
+  {id:'Z7', ziel:'Reproduzierbarer Start', krit:'docker compose up --build aus frischer Kopie laut README inkl. Seed-Daten', ms:'A4'},
+];
+
+const SCOPE = {
+  pflicht:['Wien 2026, ganze Monate','Arbeiter:innen & Angestellte, vollversichert','Laufende Bezüge, Mehr-/Überstunden','Sachbezüge inkl. 20-%-Regel','DN-/DG-SV, Lohnsteuer, Sonderzahlungen','Lohnnebenkosten (BV, DB, DZ, KommSt, DGA)','Historisierte Stamm-, Vertrags-, Parameterdaten','Login & Rollen Admin/PV/MA (4er-Gruppe)','MA-Portal, PDF, Jahres- & Betriebsauswertung','Docker-Deployment, Seed-Daten'],
+  bonus:['Abrechnungsjahr 2025','CSV-Export der Betriebsauswertung','Automatische Tests bei Pull Requests'],
+  nicht:['Geringfügige Beschäftigung (≤ 551,10 €)','Teilmonate / Aliquotierung','Lehrlinge, Mehrfachbeschäftigung','Kontrollsechstel / Aufrollung','Zeitwirtschaft, Urlaubsanträge','Auslandsentsendungen','Elektronische Behördenübermittlung','Echte Personendaten'],
+};
+
+const STAKEHOLDER = [
+  {name:'Lehrende SWP/PM', einfluss:2.9, interesse:2.8, erw:'Vollständiger Plan, Termintreue, nachvollziehbare Changelogs', strat:'Statusbericht je Abgabe, Fragen im Unterricht'},
+  {name:'Lehrende OOP', einfluss:2.9, interesse:2.8, erw:'Sauberes Refactoring, GoF & SOLID, verständlicher Code', strat:'GoF-Planung in A1 abstimmen, Abschlussgespräch'},
+  {name:'Lehrende WEB', einfluss:2.9, interesse:2.8, erw:'REST-Vertrag, React-UI, Docker, Rollen', strat:'Pitch A2, Durchstich A3 zeigen'},
+  {name:'Projektteam', einfluss:2.35, interesse:2.8, erw:'Fairer Aufwand, gute Note, klarer eigener Anteil', strat:'Weekly Sync, Board, Changelogs'},
+  {name:'Personalverrechnung (fiktiv)', einfluss:1.55, interesse:2.55, erw:'Richtige Zahlen, Historie, Auswertung', strat:'User Stories, Abnahmeszenarien'},
+  {name:'Mitarbeiter:innen (fiktiv)', einfluss:1.2, interesse:2.15, erw:'Eigene Abrechnungen & PDF, Datenschutz', strat:'Portal-Stories, 403-Test'},
+  {name:'IT-Betreuung der Schule', einfluss:2.25, interesse:1.35, erw:'Keine Probleme mit Docker/Virtualisierung auf Schulgeräten', strat:'Früh fragen, Fallback planen'},
+  {name:'Andere Projektgruppen', einfluss:1.2, interesse:1.4, erw:'Erfahrungsaustausch, fairer Vergleich', strat:'Bei Bedarf informieren'},
+];
+
+const RISKS = [
+  {id:'R1',  name:'Versteckte Rechenfehler im legacy-Code', w:3, a:5, owner:'M', prev:'Jede Zwischenstufe gegen Lohnverrechnung_Wien_2026.pdf prüfen', notfall:'Korrektur im Code kommentieren, Lehrende informieren'},
+  {id:'R2',  name:'Historisierung komplexer als geplant', w:4, a:4, owner:'E', prev:'Intervallregel in A1 fixieren, DB-Constraint gegen Überschneidung', notfall:'Auf ganze Monate 2026 begrenzen, Bonus streichen'},
+  {id:'R3',  name:'Docker läuft auf einem Rechner nicht (WSL2/Virtualisierung)', w:3, a:4, owner:'P', prev:'Setup in KW 52/01 auf allen 4 Geräten testen', notfall:'Lokale venv + lokales PostgreSQL als Ausweichweg'},
+  {id:'R4',  name:'Ausfall durch Krankheit (Jänner/Februar)', w:3, a:3, owner:'P', prev:'Vertretungspaare, Aufgaben im Board dokumentiert', notfall:'Vertretung übernimmt, Bonus entfällt'},
+  {id:'R5',  name:'Doppelbelastung Diplomarbeit & Matura-Vorbereitung', w:4, a:3, owner:'P', prev:'Puffer KW 09–11, Pflichtkern vor Bonus', notfall:'Scope auf Pflichtkern reduzieren'},
+  {id:'R6',  name:'Konflikte bei Datenbank-Migrationen', w:3, a:3, owner:'E', prev:'Nur Rolle 2 legt Migrationen an, nach Absprache', notfall:'Migrationskette gemeinsam neu ordnen'},
+  {id:'R7',  name:'Schnittstellen-Drift Frontend ↔ Backend', w:3, a:4, owner:'D', prev:'Schnittstellenübersicht + OpenAPI /docs als Referenz', notfall:'Änderung nur nach Abstimmung, Tests anpassen'},
+  {id:'R8',  name:'float statt Decimal (Rundungsfehler)', w:2, a:5, owner:'M', prev:'Geld als String im JSON, Decimal aus String', notfall:'Referenztests schlagen sofort an'},
+  {id:'R9',  name:'PDF-Ausgabe aufwendiger als gedacht', w:3, a:2, owner:'P', prev:'Bibliothek in KW 06 in einem kurzen Test ausprobieren', notfall:'Einfaches Layout, Inhalt vor Optik'},
+  {id:'R10', name:'Fremdzugriff nur im Frontend gesperrt', w:2, a:5, owner:'P', prev:'Rollenprüfung serverseitig in FastAPI', notfall:'Test auf fremde ID → 403 vor jeder Abgabe'},
+  {id:'R11', name:'KI-Code wird nicht verstanden', w:3, a:3, owner:'ALL', prev:'Review durch Vertretung, Eintrag im AGENTS_CHANGELOG', notfall:'Nicht erklärbaren Code nicht mergen'},
+];
+
+const API = [
+  {m:'POST',   p:'/api/auth/login', o:'P', z:'Anmelden, Token erhalten', r:'alle', e:'400, 401'},
+  {m:'GET/POST/PATCH', p:'/api/benutzer', o:'P', z:'Konten & Rollen verwalten', r:'Admin', e:'400, 403, 409'},
+  {m:'GET',    p:'/api/mitarbeiter?suche=&aktiv=', o:'D', z:'Liste mit Suche & Filter', r:'PV', e:'401, 403'},
+  {m:'POST',   p:'/api/mitarbeiter', o:'D', z:'Person anlegen', r:'PV', e:'400, 409'},
+  {m:'GET',    p:'/api/mitarbeiter/{id}', o:'D', z:'Detail inkl. aller Stände', r:'PV', e:'404'},
+  {m:'POST',   p:'/api/mitarbeiter/{id}/staende', o:'D', z:'Neuer Stand (z. B. Umzug) ab Datum', r:'PV', e:'400, 404, 409'},
+  {m:'PATCH',  p:'/api/mitarbeiter/{id}/deaktivieren', o:'D', z:'Deaktivieren statt löschen', r:'PV', e:'404, 409'},
+  {m:'GET/POST', p:'/api/vertraege', o:'E', z:'Dienstverträge', r:'PV', e:'400, 404, 409'},
+  {m:'POST',   p:'/api/vertraege/{id}/staende', o:'E', z:'Vertragsänderung ab Stichtag', r:'PV', e:'400, 409'},
+  {m:'PATCH',  p:'/api/vertraege/{id}/beenden', o:'E', z:'Vertrag beenden', r:'PV', e:'404, 409'},
+  {m:'GET/POST', p:'/api/parametersaetze', o:'E', z:'Abgaben- & Tarifparameter', r:'PV', e:'400, 409'},
+  {m:'GET/POST', p:'/api/monatsdaten?mitarbeiter=&jahr=&monat=', o:'M', z:'Monatliche Bewegungsdaten (Mehr-/Überstunden, Sachbezüge, SZ, E-Card, Diäten)', r:'PV', e:'400, 404, 409, 422'},
+  {m:'POST',   p:'/api/abrechnungen/vorschau', o:'M', z:'Berechnen ohne Speichern', r:'PV', e:'400, 404, 422'},
+  {m:'POST',   p:'/api/abrechnungen', o:'M', z:'Berechnen & speichern', r:'PV', e:'400, 404, 409, 422'},
+  {m:'GET',    p:'/api/abrechnungen/{id}', o:'M', z:'Gespeicherte Abrechnung', r:'PV, MA (eigene)', e:'403, 404'},
+  {m:'GET',    p:'/api/abrechnungen/{id}/pdf', o:'P', z:'Monatsabrechnung als PDF', r:'PV, MA (eigene)', e:'403, 404'},
+  {m:'GET',    p:'/api/auswertungen/jahr?mitarbeiter=&jahr=', o:'P', z:'Jahresübersicht', r:'PV, MA (eigene)', e:'403'},
+  {m:'GET',    p:'/api/auswertungen/betrieb?jahr=&monat=', o:'P', z:'Bruttolohnsummen & DG-Kosten', r:'PV', e:'403'},
+];
+
+const ERRORS = [
+  ['400','Validierung fehlgeschlagen','Pflichtfeld fehlt, Datum nicht ISO, Betrag kein Dezimal-String'],
+  ['401','Nicht angemeldet','Token fehlt oder abgelaufen'],
+  ['403','Keine Berechtigung','MA ruft fremde Abrechnung auf'],
+  ['404','Nicht gefunden','Mitarbeiter-ID existiert nicht'],
+  ['409','Gültigkeitskonflikt','Neuer Stand überschneidet bestehenden, Personalnummer doppelt'],
+  ['422','Fachlich nicht abrechenbar','Kein gültiger Vertrag zum Stichtag, Bezug ≤ 551,10 €'],
+];
+
+const GOF = [
+  {p:'D', muster:'Builder', kat:'Erzeugung', klasse:'MitarbeiterBuilder', einsatz:'Mitarbeiter mit Kindern, Absetzbeträgen und Pendlermerkmalen schrittweise und geprüft aufbauen (statt Konstruktor mit vielen Parametern).'},
+  {p:'D', muster:'Observer', kat:'Verhalten', klasse:'StammdatenService → AenderungsBeobachter', einsatz:'Bei Stammdatenänderung werden Historienprotokoll und Hinweis „Abrechnung betroffen“ benachrichtigt.'},
+  {p:'E', muster:'State', kat:'Verhalten', klasse:'VertragsZustand (Entwurf/Aktiv/Beendet)', einsatz:'Erlaubte Aktionen hängen vom Vertragszustand ab (z. B. beendeten Vertrag nicht mehr ändern).'},
+  {p:'E', muster:'Chain of Responsibility', kat:'Verhalten', klasse:'GueltigkeitsPruefer', einsatz:'Prüfkette für neue Stände: Beginn vor Ende → keine Überschneidung → keine Lücke.'},
+  {p:'M', muster:'Template Method', kat:'Verhalten', klasse:'Lohnabrechnung', einsatz:'Fester Ablauf Brutto → SV → LSt → Netto → DG-Abgaben; laufende Abrechnung und Sonderzahlung überschreiben einzelne Schritte.'},
+  {p:'M', muster:'Strategy', kat:'Verhalten', klasse:'LohnsteuerTarif', einsatz:'Effektiv-Tarif 2026 austauschbar (Bonus: 2025) ohne Änderung des Ablaufs.'},
+  {p:'P', muster:'Factory Method', kat:'Erzeugung', klasse:'BerichtErzeuger', einsatz:'Monatsabrechnung, Jahresübersicht und Betriebsauswertung erzeugen jeweils ihr eigenes Dokument.'},
+  {p:'P', muster:'Facade', kat:'Struktur', klasse:'AuswertungsFassade', einsatz:'Eine einfache Schnittstelle für Router über Abrechnungs-Repository, Rollenprüfung und PDF-Erzeugung.'},
+];
+
+const STORIES = [
+  {id:'R1-01', p:'D', ap:['4.4'], f:'Mitarbeiter:in anlegen', s:'Als PV möchte ich eine Person mit Personalnummer, Name, Geburtsdatum und Adresse anlegen, um sie abrechnen zu können.', ak:'Doppelte Personalnummer → 409; fehlende Pflichtfelder → 400; Person erscheint sofort in der Liste.', ab:[2]},
+  {id:'R1-02', p:'D', ap:['4.4'], f:'Suchen & filtern', s:'Als PV möchte ich nach Name, Personalnummer und Aktiv-Status filtern, um Personen schnell zu finden.', ak:'Filter wirkt serverseitig; ohne Treffer erscheint ein Hinweis statt einer leeren Tabelle.', ab:[2]},
+  {id:'R1-03', p:'D', ap:['5.4'], f:'Umzug erfassen', s:'Als PV möchte ich eine neue Adresse ab einem Datum erfassen, ohne die alte zu verlieren.', ak:'Alter Stand endet am Vortag; beide Stände sind in der Historie sichtbar; Überschneidung → 409.', ab:[2,5]},
+  {id:'R1-04', p:'D', ap:['4.5'], f:'Abrechnungsmerkmale pflegen', s:'Als PV möchte ich Kinder, AVAB/AEAB, Familienbonus, Freibetrag, Pendler und Gewerkschaft pflegen.', ak:'Ungültige Kombination (z. B. AVAB ohne Kind) → 400 mit verständlichem Text; Werte gelten ab Datum.', ab:[2,6]},
+  {id:'R1-05', p:'D', ap:['5.4'], f:'Person deaktivieren', s:'Als PV möchte ich eine Person deaktivieren, damit sie nicht mehr abgerechnet wird.', ak:'Kein Löschen; gespeicherte Abrechnungen bleiben abrufbar; neue Abrechnung → 422.', ab:[5]},
+  {id:'R2-01', p:'E', ap:['4.3'], f:'Dienstvertrag anlegen', s:'Als PV möchte ich einen Vertrag mit Beginn, Bruttobezug, Wochenstunden, Beschäftigungsart und KV-Teiler anlegen.', ak:'Betrag als Decimal; Bruttobezug ≤ 551,10 € → 422; Vertrag hängt an einer aktiven Person.', ab:[3]},
+  {id:'R2-02', p:'E', ap:['5.7'], f:'Vertrag ändern', s:'Als PV möchte ich eine Gehaltsänderung ab Stichtag erfassen.', ak:'Abrechnung Juni nutzt den alten, Juli den neuen Bruttobezug; alter Stand bleibt erhalten.', ab:[3,5]},
+  {id:'R2-03', p:'E', ap:['4.2'], f:'Überschneidung verhindern', s:'Als PV möchte ich bei überlappenden Zeiträumen gewarnt werden.', ak:'Überlappender Stand → 409 mit Angabe des Konflikts; Lücke beim Abrechnen → 422.', ab:[6]},
+  {id:'R2-04', p:'E', ap:['5.6'], f:'Parameter verwalten', s:'Als PV möchte ich Abgaben- und Tarifparameter Wien 2026 mit Gültigkeit verwalten.', ak:'Neuer Parametersatz ab Datum; bestehende Abrechnungen behalten ihren Parameterstand.', ab:[5]},
+  {id:'R2-05', p:'E', ap:['5.7'], f:'Vertrag beenden', s:'Als PV möchte ich einen Vertrag beenden, ohne Historie zu verlieren.', ak:'Ende gesetzt; danach keine Abrechnung möglich; Verknüpfungen bleiben bestehen.', ab:[3]},
+  {id:'R3-01', p:'M', ap:['4.1','4.7'], f:'Laufende Abrechnung', s:'Als PV möchte ich laufende Bezüge mit SV und Lohnsteuer berechnen.', ak:'Referenzfälle 1–2 centgenau; Decimal + ROUND_HALF_UP; LSt nie negativ.', ab:[4]},
+  {id:'R3-02', p:'M', ap:['5.1'], f:'Mehr- & Überstunden', s:'Als PV möchte ich Mehr- und Überstunden mit Zuschlägen abrechnen.', ak:'Fälle 4–5 centgenau; 100-%-Zuschlag nur bei bestätigtem Sonntag, sonst 422.', ab:[4,6]},
+  {id:'R3-03', p:'M', ap:['5.1'], f:'Sachbezüge', s:'Als PV möchte ich Sachbezüge inkl. 20-%-Regel abrechnen.', ak:'Fall 3 centgenau inkl. DG-Übernahme.', ab:[4]},
+  {id:'R3-04', p:'M', ap:['5.2'], f:'Sonderzahlungen & DG-Abgaben', s:'Als PV möchte ich Sonderzahlungen und alle Dienstgeberabgaben sehen.', ak:'Fälle 6–7 centgenau; E-Card nur im November; BV, DB, DZ, KommSt, DGA ausgewiesen.', ab:[4]},
+  {id:'R3-05', p:'M', ap:['5.3'], f:'Abrechnung speichern', s:'Als PV möchte ich eine Abrechnung speichern und später unverändert ansehen.', ak:'Nach Stamm- oder Parameteränderung identische Werte; Positionen DN/DG sichtbar.', ab:[4,5]},
+  {id:'R3-06', p:'M', ap:['5.11'], f:'Bewegungsdaten erfassen', s:'Als PV möchte ich monatliche Bewegungsdaten wie Mehr-/Überstunden, Sachbezüge, Sonderzahlungen, E-Card und Diäten erfassen, damit die Abrechnung auch die Fälle 3–7 abdeckt.', ak:'Werte je Mitarbeiter:in, Jahr und Monat; Sonntagszuschlag nur mit Bestätigung; Daten fließen in Berechnung und Snapshot ein.', ab:[4]},
+  {id:'R4-01', p:'P', ap:['4.6'], f:'Login & Rollen', s:'Als Benutzer:in möchte ich mich anmelden und nur die Funktionen meiner Rolle sehen.', ak:'Passwort nur gehasht gespeichert; falsche Daten → 401; Menü je Rolle.', ab:[7]},
+  {id:'R4-02', p:'P', ap:['5.8'], f:'Eigene Abrechnungen', s:'Als Mitarbeiter:in möchte ich meine Abrechnungen nach Monat und Jahr ansehen.', ak:'Nur eigene Daten; fremde ID direkt per API → 403.', ab:[7]},
+  {id:'R4-03', p:'P', ap:['5.9'], f:'PDF-Monatsabrechnung', s:'Als Mitarbeiter:in oder PV möchte ich eine Monatsabrechnung als PDF laden.', ak:'PDF entsteht aus der gespeicherten Abrechnung; Beträge identisch zur Ansicht.', ab:[7]},
+  {id:'R4-04', p:'P', ap:['5.10'], f:'Jahresübersicht', s:'Als Mitarbeiter:in oder PV möchte ich eine Jahresübersicht sehen.', ak:'Summen Brutto, SV, LSt, Netto je Monat und Jahr; fehlende Monate gekennzeichnet.', ab:[7]},
+  {id:'R4-05', p:'P', ap:['5.10'], f:'Betriebliche Auswertung', s:'Als PV möchte ich Bruttolohnsummen und DG-Kosten je Monat sehen.', ak:'Nur Rolle PV (MA → 403); DG-SV, BV, DB, DZ, KommSt, DGA getrennt summiert.', ab:[7]},
+  {id:'B-01',  p:'M', ap:['5.2'], f:'Abrechnungsjahr 2025', s:'Als PV möchte ich auch 2025 abrechnen können.', ak:'Eigener Parametersatz 2025; ein Referenzfall 2025 grün.', ab:[], bonus:true},
+  {id:'B-02',  p:'P', ap:['5.10'], f:'CSV-Export', s:'Als PV möchte ich die Betriebsauswertung als CSV exportieren.', ak:'Datei mit Dezimal-Strings, Summen stimmen mit Ansicht.', ab:[], bonus:true},
+];
+
+const ACCEPT = [
+  'Anwendung aus frischer Projektkopie laut README.md via Docker starten und fiktive Testdaten einspielen',
+  'Person anlegen, Stammdaten ändern und alte wie neue Gültigkeit korrekt anzeigen',
+  'Vertrag ändern und für unterschiedliche Abrechnungszeiträume den jeweils gültigen Stand verwenden',
+  'Alle 7 Referenzbeispiele Wien 2026 prüfen, Abrechnungen inkl. DN-/DG-Abgaben speichern und im React-Frontend anzeigen',
+  'Nach Änderung von Stammdaten oder Parametern eine frühere Abrechnung unverändert anzeigen',
+  'Ungültige Eingaben, fehlende Daten und Gültigkeitsüberschneidungen mit klaren Fehlermeldungen abfangen',
+  'Login und Rollen prüfen, fremde Daten auch per direktem API-Aufruf sperren; PDF, Jahresübersicht und Betriebsauswertung erzeugen',
+];
+
+// RACI: Ergebnis → [D, E, M, P]
+const RACI = [
+  ['docs/projektplan.pdf', 'R','R','R','A'],
+  ['Docker-Setup & Grundgerüst', 'I','C','I','A'],
+  ['DB-Schema & Migrationen', 'C','A','C','I'],
+  ['Schnittstellenübersicht', 'A','C','C','C'],
+  ['Web-Rollen & Berechtigungskonzept', 'C','I','I','A'],
+  ['React-Styleguide', 'A','C','C','C'],
+  ['Sequenz- & Klassendiagramme, GoF', 'R','R','R','A'],
+  ['Stammdaten & Merkmale', 'A','C','I','I'],
+  ['Verträge, Parameter, Historisierung', 'C','A','C','I'],
+  ['Rechenkern & 7 Referenzfälle', 'I','C','A','I'],
+  ['Login, Rollen, MA-Portal', 'C','I','I','A'],
+  ['PDF & Auswertungen', 'I','I','C','A'],
+  ['Systemtests & Abnahme', 'R','R','R','A'],
+  ['Abgaben A1–A4 (Tag, ZIP, SHA)', 'I','I','I','A'],
+];
+
+/* =====================================================================
+   HILFSFUNKTIONEN
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const D = s => new Date(s + 'T00:00:00');
+const DAY = 86400000;
+const addDays = (d,n) => new Date(d.getTime() + n*DAY);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fmt = s => { const d = typeof s==='string'? D(s): s; return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.`; };
+const fmtY = s => fmt(s) + D(s).getFullYear();
+const kw = d => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const n = t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-n); const y0 = new Date(Date.UTC(t.getUTCFullYear(),0,1)); return Math.ceil(((t-y0)/DAY+1)/7); };
+const isHoliday = d => HOLIDAYS.some(h => d >= D(h.from) && d <= D(h.to));
+const isSchoolDay = d => { const wd = d.getDay(); return wd>=1 && wd<=5 && d>=D(PROJECT.start) && d<=D(PROJECT.end) && !isHoliday(d); };
+const pc = k => k==='ALL' ? TEAM_COLOR : PEOPLE[k].color;
+const ownerColor = owners => owners.length===1 ? PEOPLE[owners[0]].color : (owners.length>=4 ? TEAM_COLOR : null);
+const ownerName = owners => owners.length>=4 ? 'Team' : owners.map(o=>PEOPLE[o].kurz).join(' / ');
+APS.forEach(a=>{ a.crit = CRIT_PATH.includes(a.id); });
+const critEdge = (a,b) => { const i=CRIT_PATH.indexOf(a); return i>=0 && CRIT_PATH[i+1]===b; };
+const AP = Object.fromEntries(APS.map(a=>[a.id,a]));
+const MS = Object.fromEntries(MILESTONES.map(m=>[m.id,m]));
+
+function wrap(text, maxChars){
+  const words = String(text).split(' '); const lines=[]; let cur='';
+  for(const w of words){ if((cur+' '+w).trim().length > maxChars && cur){ lines.push(cur); cur=w; } else cur=(cur+' '+w).trim(); }
+  if(cur) lines.push(cur); return lines;
+}
+function T(x,y,str,o={}){
+  const a = [`x="${x}"`,`y="${y}"`,`font-size="${o.size||12}"`];
+  if(o.anchor) a.push(`text-anchor="${o.anchor}"`);
+  if(o.weight) a.push(`font-weight="${o.weight}"`);
+  a.push(`fill="${o.fill||'#0B1F44'}"`);
+  if(o.italic) a.push('font-style="italic"');
+  if(o.family) a.push(`font-family="${o.family}"`);
+  if(o.rot) a.push(`transform="rotate(${o.rot} ${x} ${y})"`);
+  if(o.base) a.push(`dominant-baseline="${o.base}"`);
+  return `<text ${a.join(' ')}>${esc(str)}</text>`;
+}
+function TL(x,y,lines,o={}){ const lh=(o.size||12)*1.2; return lines.map((l,i)=>T(x,y+i*lh,l,o)).join(''); }
+function R(x,y,w,h,o={}){ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx??4}" fill="${o.fill||'#fff'}" stroke="${o.stroke||'none'}" stroke-width="${o.sw||1}" ${o.dash?`stroke-dasharray="${o.dash}"`:''} ${o.op!=null?`opacity="${o.op}"`:''}/>`; }
+function L(x1,y1,x2,y2,o={}){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.stroke||'#27457F'}" stroke-width="${o.sw||1.2}" ${o.dash?`stroke-dasharray="${o.dash}"`:''} ${o.marker?`marker-end="url(#${o.marker})"`:''} ${o.mstart?`marker-start="url(#${o.mstart})"`:''}/>`; }
+const DEFS = `<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#27457F"/></marker>
+  <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0284C7"/></marker>
+  <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#27457F" stroke-width="1.3"/></marker>
+  <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#27457F" stroke-width="1.2"/></marker>
+  <marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto-start-reverse"><path d="M1,5 L7,1 L13,5 L7,9 z" fill="#27457F"/></marker>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EEF3FB"/><line x1="0" y1="0" x2="0" y2="6" stroke="#C7D7EE" stroke-width="2"/></pattern>
+</defs>`;
+const SVG = (w,h,body) => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Noto Sans, Roboto, Helvetica, Arial, sans-serif">${DEFS}${body}</svg>`;
+function diamond(x,y,s,fill){ return `<path d="M${x},${y-s} L${x+s},${y} L${x},${y+s} L${x-s},${y} z" fill="${fill}" stroke="#fff" stroke-width="1"/>`; }
+// Linie zwischen zwei Rechtecken (Randpunkt zu Randpunkt)
+function edgePts(a,b){
+  const ca={x:a.x+a.w/2,y:a.y+a.h/2}, cb={x:b.x+b.w/2,y:b.y+b.h/2};
+  const clip=(r,c,t)=>{ const dx=t.x-c.x, dy=t.y-c.y; if(!dx&&!dy) return c; const sx=(r.w/2)/Math.abs(dx||1e-9), sy=(r.h/2)/Math.abs(dy||1e-9); const s=Math.min(sx,sy); return {x:c.x+dx*s, y:c.y+dy*s}; };
+  return [clip(a,ca,cb), clip(b,cb,ca)];
+}
+
+/* ---------- abgeleitete Werte (Kapazität & Plan je Woche/Person) ---------- */
+const WEEK0 = (()=>{ const d=D(PROJECT.start); return addDays(d, -((d.getDay()+6)%7)); })();
+const WEEKS = []; for(let d=new Date(WEEK0); d<=D(PROJECT.end); d=addDays(d,7)) WEEKS.push(new Date(d));
+const T_END = addDays(WEEKS[WEEKS.length-1],7);
+function schoolDays(from,to){ const r=[]; for(let d=D(from); d<=D(to); d=addDays(d,1)) if(isSchoolDay(d)) r.push(new Date(d)); return r; }
+const UE_PER_DAY = PROJECT.ueProWoche/5;
+const weekIdx = d => Math.floor((d - WEEK0)/(7*DAY));
+const capWeekPerson = WEEKS.map(w => schoolDays(iso(w), iso(addDays(w,6))).length * UE_PER_DAY * PROJECT.ausfallPauschale);
+const planWeek = WEEKS.map(()=>0);
+const planPerson = Object.fromEntries(ALL.map(k=>[k,{}]));
+for(const a of APS){
+  const days = schoolDays(a.start,a.end); const per = a.ue/Math.max(days.length,1);
+  days.forEach(d => planWeek[weekIdx(d)] += per);
+  a.owners.forEach(o => { const tp=a.id.split('.')[0]; planPerson[o][tp]=(planPerson[o][tp]||0)+a.ue/a.owners.length; });
+}
+const capPersonTotal = capWeekPerson.reduce((s,v)=>s+v,0);
+const capPersonA4 = schoolDays(PROJECT.start, MS.A4.date).length*UE_PER_DAY;
+const totalUE = APS.reduce((s,a)=>s+a.ue,0);
+const r1 = v => Math.round(v*10)/10;
+const num = v => r1(v).toLocaleString('de-AT');
+
+
+
+function addISO(s,n){ return iso(addDays(D(s),n)); }
+function timeAxis(x0,w){ const t0=WEEK0.getTime(), t1=T_END.getTime(); return d => x0 + (D(typeof d==='string'?d:iso(d)).getTime()-t0)/(t1-t0)*w; }
+function holidayBands(X,y,h,label){ return HOLIDAYS.map(hd=>{ const x1=X(hd.from), x2=X(addISO(hd.to,1)); return R(x1,y,Math.max(x2-x1,3),h,{fill:'url(#hatch)',rx:0}) + (label&&x2-x1>30?T((x1+x2)/2,y+12,hd.label,{anchor:'middle',size:10,fill:'#5B7AA6'}):''); }).join(''); }
+function weekHeader(X,y,showDate=true){ return WEEKS.map((w,i)=>{ const x=X(w), xn=X(addDays(w,7)); return T((x+xn)/2,y,'KW'+String(kw(w)).padStart(2,'0'),{anchor:'middle',size:10.5,weight:700,fill:'#fff'})+(showDate?T((x+xn)/2,y+13,fmt(w),{anchor:'middle',size:9,fill:'#C7D7EE'}):''); }).join(''); }
+/* =====================================================================
+   TABELLEN
+   ===================================================================== */
+const tpOf = a => a.id.split('.')[0];
+const TPN = Object.fromEntries(TPS.map(t=>[t.id,t]));
+function ph(t){ return `<span class="ph" contenteditable>${esc(t)}</span>`; }
+function table(id, head, rows){ $(id).innerHTML = `<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`; }
+const chip = k => k==='ALL'? `<span class="tag" style="background:${TEAM_COLOR}">Team</span>` : `<span class="tag" style="background:${PEOPLE[k].color}">${PEOPLE[k].kurz}</span>`;
+const chips = owners => owners.length>=4 ? chip('ALL') : owners.map(chip).join(' ');
+const sumP = k => Object.values(planPerson[k]).reduce((a,b)=>a+b,0);
+const rwColor = rw => rw>=12?'#1E3A8A':rw>=6?'#3B82F6':'#7FB0EE';
+
+function renderTables(){
+  table('steckbrief',['Feld','Inhalt'],[
+    ['Projekt', esc(PROJECT.name)],
+    ['Zeitraum', `${fmtY(PROJECT.start)} – ${fmtY(PROJECT.end)} · technische Endabgabe ${fmtY(MS.A4.date)}`],
+    ['Unterrichtszeit', `${PROJECT.ueProWoche} UE/Woche je Person · ${num(capPersonTotal)} UE je Person im Projektzeitraum (nach Abzug von Ferien, Feiertag und 10 % Ausfallpauschale)`],
+    ['Projektleitung', PEOPLE.P.name],
+    ['Tech-Stack', 'React · FastAPI (Python) · PostgreSQL · Docker Compose'],
+    ['Repository', '<a href="https://github.com/G-U-R-K-E/Gurke-Deploy">github.com/G-U-R-K-E/Gurke-Deploy</a>'],
+    ['Geplanter Aufwand', `${totalUE} UE in ${APS.length} Arbeitspaketen`],
+  ]);
+  $('teamCards').innerHTML = ALL.map(k=>{const p=PEOPLE[k];return `<div class="card" style="border-color:${p.color};background:${p.light}"><b>${p.name}</b><span style="font-size:8.5pt">${p.rolle}${p.pl?' · Projektleitung':''}</span><div style="font-size:8.5pt;margin-top:3px">${p.bereich}</div></div>`}).join('');
+  table('docHist',['Version','Datum','Änderung','Autor:in'],[['1.0', fmtY(MS.A1.date), 'Abgabe A1', 'Team'],['0.9', fmtY('2026-12-10'), 'Platzhaltertexte ergänzt, Korrekturen nach Review', 'Team']]);
+  table('zieleTable',['ID','Ziel','Messbares Kriterium','Bis'], ZIELE.map(z=>[`<b>${z.id}</b>`, z.ziel, esc(z.krit), `${z.ms} · ${fmt(MS[z.ms].date)}`]));
+  table('stakeTable',['Stakeholder','Einfluss','Interesse','Erwartung','Einbindung'], STAKEHOLDER.map(s=>[`<b>${s.name}</b>`, lvl(s.einfluss), lvl(s.interesse), esc(s.erw), esc(s.strat)]));
+  table('erfolgTable',['Kriterium','Messung','Nachweis'],[
+    ['Referenzfälle korrekt','7 von 7 centgenau','pytest-Ausgabe + Ergebnisdatei'],
+    ['Termintreue','4 von 4 Abgaben pünktlich mit Tag & SHA','Git-Tags, Abgabe-ZIP'],
+    ['Reproduzierbarer Start','Start aus frischer Kopie ohne manuelle Schritte außer README','Clean-Clone-Test (AP 6.3)'],
+    ['Abnahmeszenarien','S1–S7 bestanden','Checkliste Kap. 15.2'],
+    ['Nachvollziehbarkeit','Jede Person mit gepflegtem Changelog','role_<nr>_changelog.md'],
+  ]);
+  table('raciTable',['Ergebnis',...ALL.map(k=>PEOPLE[k].kurz)], RACI.map(r=>[`<b>${r[0]}</b>`, ...r.slice(1).map(v=>`<span class="raci raci-${v}">${v}</span>`)]));
+  table('gitRules',['Regel','Festlegung'],[
+    ['Branch-Namen', '<code>role-&lt;nr&gt;/&lt;thema&gt;</code> (z. B. <code>role-1/stammdaten</code>), <code>setup/…</code> für die Grundstruktur, <code>docs/…</code> für Dokumentation'],
+    ['Commits', 'Kleine Commits, Präfix <code>feat</code>/<code>fix</code>/<code>test</code>/<code>docs</code>/<code>refactor</code> mit Rolle, z. B. <code>feat(role-2): add contract overlap check</code>'],
+    ['Merge in main', 'Nur per Pull Request, Tests lokal grün, Review durch die Vertretung'],
+    ['Migrationen', 'Nur Rolle 2 legt Alembic-Migrationen an (Anfrage über das Board)'],
+    ['Abgabe', 'Tag <code>v1.0-A1</code> … <code>v4.0-A4</code> auf geprüftem main-Stand'],
+  ]);
+  table('apTable',['AP','Arbeitspaket','Verantw.','Zeitraum','Vorgänger','UE','Ergebnis'], APS.map(a=>[`<b>${a.id}</b>`, esc(a.name)+(a.crit?' <span class="tag" style="background:#0284C7">krit.</span>':'')+(a.ms?` <span class="tag" style="background:#075985">◆ ${a.ms}</span>`:''), chips(a.owners), `${fmt(a.start)}–${fmt(a.end)}`, a.deps.join(', ')||'–', a.ue, esc(a.out)]));
+  table('msTable',['ID','Termin','KW','Meilenstein','Git-Tag','Erwarteter Stand','Abschluss durch'], MILESTONES.map(m=>[`<b>${m.id}</b>`, fmtY(m.date), kw(D(m.date)), m.name, `<code>${m.tag}</code>`, esc(m.stand), APS.filter(a=>a.ms===m.id).map(a=>a.id).join(', ')||'–']));
+  const capT = capPersonTotal+PROJECT.eigenleistung;
+  table('resTable',['Person','Unterricht bis A4','Unterricht gesamt','+ Hausarbeit','Kapazität','Plan','Reserve'], ALL.map(k=>{const s=sumP(k);
+    return [PEOPLE[k].name, num(capPersonA4)+' UE', num(capPersonTotal)+' UE', PROJECT.eigenleistung+' UE', num(capT)+' UE', num(s)+' UE', `<b style="color:${capT-s<0?'#0284C7':'#1D4ED8'}">${num(capT-s)} UE</b>`];}).concat([[ '<b>Team</b>', num(capPersonA4*4)+' UE', num(capPersonTotal*4)+' UE', PROJECT.eigenleistung*4+' UE', num(capT*4)+' UE', num(totalUE)+' UE', `<b>${num(capT*4-totalUE)} UE</b>`]]));
+  table('riskTable',['ID','Risiko','W','A','RW','Vorbeugung','Wenn es eintritt','Owner'], [...RISKS].sort((a,b)=>b.w*b.a-a.w*a.a).map(r=>[`<b>${r.id}</b>`, esc(r.name), r.w, r.a, `<b style="color:${rwColor(r.w*r.a)}">${r.w*r.a}</b>`, esc(r.prev), esc(r.notfall), chip(r.owner)]));
+  $('stories').innerHTML = ALL.map(k=>{const p=PEOPLE[k]; const st=STORIES.filter(s=>s.p===k);
+    return `<h2 style="color:${p.color}">${p.rolle} – ${p.bereich} (${p.name})</h2><table><thead><tr><th style="width:9%">ID</th><th style="width:40%">User Story</th><th>Akzeptanzkriterien</th><th style="width:7%">AP</th><th style="width:6%">Abn.</th><th style="width:7%">Typ</th></tr></thead><tbody>${
+      st.map(s=>`<tr><td><b>${s.id}</b><br><span style="color:#5B7AA6">${esc(s.f)}</span></td><td>${esc(s.s)}</td><td>${esc(s.ak)}</td><td>${s.ap.join(', ')}</td><td>${s.ab.map(n=>'S'+n).join(', ')||'–'}</td><td>${s.bonus?'<span class="tag" style="background:#2563EB">Bonus</span>':'<span class="tag" style="background:#1E40AF">Pflicht</span>'}</td></tr>`).join('')}</tbody></table>`;}).join('');
+  table('deployTable',['Service','Image / Basis','Port','Aufgabe'],[
+    ['<code>frontend</code>','node (Build) → nginx','8080','Ausgelieferte React-App, ruft nur die REST-API auf'],
+    ['<code>backend</code>','python:3.12-slim + uvicorn','8000','FastAPI, Fachlogik, PDF-Erzeugung, OpenAPI unter <code>/docs</code>'],
+    ['<code>db</code>','postgres','5432 (nur intern)','Persistente Daten im Volume <code>pgdata</code>'],
+    ['<code>seed</code> (einmalig)','wie backend','–','Migrationen ausführen und fiktive Demo-Daten (7 Referenzfälle) einspielen'],
+  ]);
+  table('histRules',['Regel','Festlegung'],[
+    ['Gültigkeit','<code>gueltig_ab</code> (inkl.) bis <code>gueltig_bis</code> (inkl.); <code>NULL</code> = offen'],
+    ['Stichtag einer Abrechnung','Letzter Tag des Abrechnungsmonats (es werden nur ganze Monate abgerechnet)'],
+    ['Neuer Stand','Bisheriger offener Stand wird automatisch am Vortag beendet; Überschneidung → 409'],
+    ['Lücke','Fehlt zum Stichtag ein gültiger Stand → 422, keine Abrechnung'],
+    ['Reproduzierbarkeit','Abrechnung verweist auf die verwendeten Stände und speichert zusätzlich einen Snapshot (JSONB) aller Eingaben, Parameter und Ergebnisse'],
+    ['Löschen','Kein physisches Löschen verknüpfter Daten; Deaktivieren bzw. Beenden'],
+  ]);
+  table('apiTable',['Methode','Pfad','Rolle','Zweck','Berechtigt','Fehler'], API.map(e=>[`<b>${e.m}</b>`, `<code>${esc(e.p)}</code>`, chip(e.o), esc(e.z), e.r, e.e]));
+  $('exReq').textContent = `POST /api/abrechnungen
+Authorization: Bearer <token>   (Rolle PV)
+
+{
+  "mitarbeiter_id": 1,
+  "jahr": 2026,
+  "monat": 1
+}`;
+  $('exRes').textContent = `201 Created
+{
+  "id": 17,
+  "mitarbeiter_id": 1,
+  "zeitraum": "2026-01",
+  "bruttobezug": "2500.00",
+  "sv_dn": "434.25",
+  "lst_bemessung": "2007.75",
+  "lohnsteuer": "136.78",
+  "auszahlung": "1928.97",
+  "revision": 1
+}`;
+  table('errTable',['Status','Bedeutung','Beispiel'], ERRORS.map(e=>[`<b>${e[0]}</b>`, e[1], e[2]]));
+  // GoF-Tabelle jetzt je Person in Kap. 14 (renderNewTables)
+  table('acceptTable',['Nr.','Abnahmeszenario','Stories','Durchgeführt am','Bestanden','Fehler (falls Nein)','Tester:in'], ACCEPT.map((t,i)=>[`<b>S${i+1}</b>`, esc(t), STORIES.filter(s=>s.ab.includes(i+1)).map(s=>s.id).join(', '), '', 'Ja ☐ / Nein ☐', '', '']));
+  document.querySelectorAll('h1[data-toc]').forEach((h,i)=>{ h.id='sec'+i; });
+  $('toc').innerHTML = [...document.querySelectorAll('h1[data-toc]')].map(h=>`<div><a href="#${h.id}">${esc(h.textContent.replace(/^(\d+)/,'$1 '))}</a></div>`).join('');
+}
+const lvl = v => v>=2.34?'Hoch':v>=1.67?'Mittel':'Gering';
+
+/* =====================================================================
+   DIAGRAMME
+   ===================================================================== */
+// ---------- 1.1 Systemkontext ----------
+function figContext(){
+  const W=1000,H=420; let s='';
+  const cx=500, cy=210;
+  s+=R(cx-150,cy-70,300,140,{fill:'#1E3A8A',rx:14})+T(cx,cy-30,'G.U.R.K.E',{anchor:'middle',size:22,weight:800,fill:'#fff'})+T(cx,cy-6,'Lohnverrechnung Wien 2026',{anchor:'middle',size:13,fill:'#C7D7EE'})+T(cx,cy+18,'React · FastAPI · PostgreSQL',{anchor:'middle',size:12,fill:'#C7D7EE'})+T(cx,cy+40,'Docker Compose',{anchor:'middle',size:12,fill:'#C7D7EE'});
+  const actor=(x,y,label,sub,col)=>`<circle cx="${x}" cy="${y-22}" r="11" fill="none" stroke="${col}" stroke-width="2"/>`+L(x,y-11,x,y+12,{stroke:col,sw:2})+L(x-14,y-2,x+14,y-2,{stroke:col,sw:2})+L(x,y+12,x-10,y+28,{stroke:col,sw:2})+L(x,y+12,x+10,y+28,{stroke:col,sw:2})+T(x,y+46,label,{anchor:'middle',size:13,weight:700})+T(x,y+62,sub,{anchor:'middle',size:11,fill:'#3D5A80'});
+  const ext=(x,y,w,h,t,sub,dash)=>R(x,y,w,h,{fill:dash?'#fff':'#EEF3FB',stroke:dash?'#93AFD6':'#3D5A80',dash:dash?'6 4':null,rx:8})+T(x+w/2,y+h/2-3,t,{anchor:'middle',size:12.5,weight:700,fill:dash?'#93AFD6':'#0B1F44'})+T(x+w/2,y+h/2+14,sub,{anchor:'middle',size:10.5,fill:dash?'#93AFD6':'#3D5A80'});
+  // Akteure links
+  s+=actor(100,70,'Personalverrechnung','Stammdaten, Abrechnung','#1E40AF')+actor(100,210,'Mitarbeiter:in','eigene Abrechnungen, PDF','#1E40AF')+actor(100,350,'Admin','Konten & Rollen','#1E40AF');
+  s+=L(200,80,cx-152,cy-40,{marker:'arr'})+L(200,215,cx-152,cy,{marker:'arr'})+L(200,350,cx-152,cy+40,{marker:'arr'});
+  s+=T(265,120,'HTTPS/Browser',{size:10.5,fill:'#3D5A80',rot:22});
+  // Quellen rechts
+  s+=ext(760,20,220,58,'legacy/ (Python)','Ausgangscode & Tests')+ext(760,100,220,58,'Fachunterlagen','Lohnverrechnung_Wien_2026.pdf')+ext(760,180,220,58,'Referenzfälle','referenzfaelle_2026.json');
+  s+=L(758,49,cx+152,cy-50,{marker:'arr'})+L(758,129,cx+152,cy-20,{marker:'arr'})+L(758,209,cx+152,cy+5,{marker:'arr'});
+  s+=T(700,60,'Refactoring',{size:10.5,fill:'#3D5A80'})+T(690,138,'Regeln',{size:10.5,fill:'#3D5A80'})+T(690,200,'Sollwerte',{size:10.5,fill:'#3D5A80'});
+  // Ausgaben/ausgeschlossen
+  s+=ext(760,270,220,58,'PDF-Monatsabrechnung','Download im Browser');
+  s+=L(cx+152,cy+40,758,299,{marker:'arr'});
+  s+=ext(330,350,170,56,'ELDA / Finanzamt','keine Übermittlung',true)+ext(520,350,170,56,'Zeiterfassung','nicht im Umfang',true)+ext(760,350,220,56,'Echte Personaldaten','nur fiktive Daten',true);
+  s+=L(415,350,cx-40,cy+72,{stroke:'#93AFD6',dash:'5 4'})+L(605,350,cx+40,cy+72,{stroke:'#93AFD6',dash:'5 4'});
+  $('figContext').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 1.2 Scope ----------
+function figScope(){
+  const W=1000; const cols=[['Pflichtkern','#1E40AF','#EFF6FF',SCOPE.pflicht],['Bonus (nach Pflichtkern)','#2563EB','#EFF6FF',SCOPE.bonus],['Nicht im Projekt','#075985','#F0F8FF',SCOPE.nicht]];
+  const H=Math.max(...cols.map(c=>c[3].length))*24+60; let s='';
+  const ws=[400,290,290]; let x=0;
+  cols.forEach(([t,c,bg,items],i)=>{ const w=ws[i]-10; s+=R(x,0,w,H,{fill:bg,stroke:c,sw:1.6,rx:10})+R(x,0,w,34,{fill:c,rx:10})+R(x,24,w,10,{fill:c,rx:0})+T(x+14,23,t,{size:14,weight:700,fill:'#fff'});
+    items.forEach((it,j)=>{ s+=T(x+16,60+j*24,(i===2?'✕ ':i===1?'+ ':'✓ ')+it,{size:12.5,fill:i===2?'#0B3A6E':'#0B1F44'}); }); x+=ws[i]; });
+  $('figScope').innerHTML=SVG(W,H+2,s);
+}
+
+// ---------- 1.3 Stakeholder ----------
+function figStakeholder(){
+  const W=1000,H=400, x0=110,y0=20,w=860,h=320; let s='';
+  const q=[['Zufriedenstellen','#E0EDFF',0,0],['Eng einbinden','#E0F2FE',1,0],['Beobachten','#EEF3FB',0,1],['Informieren','#E0F2FE',1,1]];
+  q.forEach(([n,c,i,j])=>{ s+=R(x0+i*w/2,y0+j*h/2,w/2,h/2,{fill:c,stroke:'#fff',sw:3,rx:0}); s+=T(x0+i*w/2+10,y0+j*h/2+20,n,{size:14,weight:700,fill:'#5B7AA6'}); });
+  s+=L(x0,y0+h,x0+w+10,y0+h,{marker:'arr'})+L(x0,y0+h,x0,y0-10,{marker:'arr'});
+  s+=T(x0+w/2,y0+h+34,'Interesse am Projekt →',{anchor:'middle',size:13,weight:600})+T(x0-70,y0+h/2,'Einfluss →',{anchor:'middle',size:13,weight:600,rot:-90});
+  const X=v=>x0+(v-1)/2*w, Y=v=>y0+h-(v-1)/2*h;
+  ['gering','mittel','hoch'].forEach((t,i)=>{ s+=T(X(1+i)+(i===0?20:i===2?-20:0),y0+h+16,t,{anchor:'middle',size:11,fill:'#5B7AA6'}); s+=T(x0-8,Y(1+i)+(i===0?-6:i===2?14:4),t,{anchor:'end',size:11,fill:'#5B7AA6'}); });
+  const used={};
+  STAKEHOLDER.forEach(st=>{ const key=st.einfluss+'|'+st.interesse; const n=used[key]=(used[key]||0); used[key]++;
+    const cx=X(st.interesse)-(st.interesse>2.5?180:0), cy=Y(st.einfluss)+n*22;
+    s+=`<circle cx="${cx}" cy="${cy}" r="7" fill="#1E3A8A"/>`+T(cx+12,cy+4,st.name,{size:12.5,weight:600}); });
+  $('figStakeholder').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 2.1 Kanban + Gates ----------
+function figModel(){
+  const W=1000,H=470; let s=''; const X=timeAxis(20,960);
+  s+=T(20,16,'MEILENSTEIN-GATES (fester Rahmen der Schule)',{size:13,weight:700,fill:'#3D5A80'});
+  s+=R(20,26,960,26,{fill:'#1E3A8A',rx:4})+WEEKS.map(wk=>T((X(wk)+X(addDays(wk,7)))/2,43,'KW'+String(kw(wk)).padStart(2,'0'),{anchor:'middle',size:10,weight:700,fill:'#fff'})).join('');
+  s+=holidayBands(X,52,70,false);
+  const gates=MILESTONES.filter(m=>/^A/.test(m.id));
+  const crit={A1:'Plan vollständig, Referenztests legacy',A2:'Prototyp vorführbar',A3:'Fall 1 Ende-zu-Ende',A4:'Pflichtkern, 7/7, Docker'};
+  let prev=PROJECT.start;
+  gates.forEach((g,i)=>{ const x1=X(prev), x2=X(addISO(g.date,1)); s+=R(x1,60,x2-x1-4,22,{fill:['#27457F','#3D5A80','#27457F','#3D5A80'][i],rx:3})+T((x1+x2)/2,75,['Entwurf','Prototyp','Kern','Ausbau'][i],{anchor:'middle',size:11,weight:600,fill:'#fff'});
+    s+=diamond(x2-2,71,10,'#0284C7')+T(x2-2,100,g.id,{anchor:'middle',size:12,weight:700,fill:'#075985'})+TL(x2-2,114,wrap(crit[g.id],18),{anchor:x2>880?'end':'middle',size:10,fill:'#3D5A80'}); prev=addISO(g.date,1); });
+  const xe1=X(prev), xe2=X(addISO(PROJECT.end,1)); s+=R(xe1,60,xe2-xe1,22,{fill:'#93AFD6',rx:3})+T((xe1+xe2)/2,75,'Abschluss',{anchor:'middle',size:11,weight:600,fill:'#fff'});
+  // Kanban
+  const y0=168; s+=T(20,y0,'KANBAN-BOARD (laufender Arbeitsfluss, GitHub Projects)',{size:13,weight:700,fill:'#3D5A80'});
+  const colsK=[['Backlog','alle Stories & Tasks',''],['Bereit','geschätzt, Vorgänger erledigt',''],['In Arbeit','eigener Branch','WIP ≤ 2 je Person'],['Review','Pull Request offen','WIP ≤ 4 gesamt'],['Fertig','DoD erfüllt, gemergt','']];
+  const cw=186;
+  colsK.forEach(([t,sub,wip],i)=>{ const x=20+i*(cw+8); s+=R(x,y0+12,cw,220,{fill:'#F7FAFE',stroke:'#C7D7EE',rx:8})+R(x,y0+12,cw,30,{fill:i===4?'#1D4ED8':'#27457F',rx:8})+R(x,y0+32,cw,10,{fill:i===4?'#1D4ED8':'#27457F',rx:0})+T(x+10,y0+32,t,{size:13,weight:700,fill:'#fff'})+(wip?T(x+cw-8,y0+32,wip,{anchor:'end',size:10,fill:'#BFDBFE',weight:700}):'')+T(x+10,y0+58,sub,{size:10.5,fill:'#5B7AA6',italic:true});
+    if(i<4) s+=L(x+cw,y0+127,x+cw+8,y0+127,{marker:'arr'}); });
+  const cards=[[0,'R2-04','E'],[0,'R4-05','P'],[0,'B-01','M'],[1,'R1-03','D'],[1,'R3-02','M'],[2,'R2-02','E'],[2,'R3-03','M'],[2,'R4-02','P'],[3,'R1-02','D'],[4,'R3-01','M'],[4,'R2-03','E'],[4,'R1-01','D']];
+  const cnt={}; cards.forEach(([c,id,k])=>{ const n=cnt[c]=(cnt[c]||0); cnt[c]++; const x=20+c*(cw+8)+10, y=y0+70+n*38;
+    s+=R(x,y,cw-20,30,{fill:'#fff',stroke:PEOPLE[k].color,sw:1.2,rx:5})+R(x,y,5,30,{fill:PEOPLE[k].color,rx:2})+T(x+12,y+19,`${id} · ${(f=>f.length>22?f.slice(0,21)+'…':f)(STORIES.find(st=>st.id===id).f)}`,{size:10.5})+''; });
+  s+=T(500,y0+256,'Momentaufnahme (Beispiel) · Karten = User Stories, Farbe = verantwortliche Person',{anchor:'middle',size:11,italic:true,fill:'#5B7AA6'});
+  $('figModel').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 2.2 Wochenrhythmus ----------
+function figCadence(){
+  const W=1000,H=170; let s='';
+  const steps=[['Beginn 1. Block','Weekly Sync (10 min)','Gestern / heute / Blocker, Board aktualisieren'],['Unterrichtsblöcke','Umsetzen','Feature-Branch, Tests, kleine Commits'],['Laufend','Pull Requests','Review durch Vertretung innerhalb von 2 Tagen'],['Letzter Block','Integration','Gemergte Stände gemeinsam auf main starten'],['Wochenende','Changelog & Soll-Ist','Changelog-Einträge, Abgleich mit Gantt (PL)']];
+  const bw=184; steps.forEach(([when,t,d],i)=>{ const x=6+i*(bw+15); s+=T(x+bw/2,16,when,{anchor:'middle',size:11,weight:700,fill:'#5B7AA6'})+R(x,24,bw,110,{fill:i===0||i===4?'#EFF6FF':'#EEF3FB',stroke:i===0||i===4?'#12357E':'#93AFD6',rx:10})+T(x+bw/2,52,t,{anchor:'middle',size:13.5,weight:700})+TL(x+bw/2,74,wrap(d,24),{anchor:'middle',size:11,fill:'#27457F'});
+    if(i<4) s+=L(x+bw+1,79,x+bw+13,79,{marker:'arr'}); });
+  s+=`<path d="M${6+4*(bw+15)+bw/2},134 C${6+4*(bw+15)+bw/2},164 ${6+bw/2},164 ${6+bw/2},136" fill="none" stroke="#27457F" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr)"/>`+T(500,162,'nächste Woche',{anchor:'middle',size:11,italic:true,fill:'#3D5A80'});
+  $('figCadence').innerHTML=SVG(W,H+6,s);
+}
+
+// ---------- 3.1 Organigramm ----------
+function figOrg(){
+  const W=1000,H=390; let s='';
+  const box=(x,y,w,h,title,sub,color,light,extra,wc)=>R(x,y,w,h,{fill:light||'#fff',stroke:color,sw:2,rx:8})+R(x,y,w,6,{fill:color,rx:3})+T(x+w/2,y+28,title,{anchor:'middle',size:15,weight:700})+TL(x+w/2,y+47,wrap(sub,wc||26),{anchor:'middle',size:12,fill:'#27457F'})+(extra||'');
+  s+=box(330,10,340,62,'Auftraggeber & Bewertung','Lehrende SWP/PM · OOP · WEB','#1E3A8A','#F7FAFE',null,40);
+  s+=L(500,72,500,100,{sw:1.6});
+  s+=box(300,100,400,76,`Projektleitung: ${PEOPLE.P.name}`,'main-Grundstruktur, Docker-Basis, Integration, Abgaben, Statusberichte','#12357E','#D3DCF0',null,50);
+  s+=L(500,176,500,200,{sw:1.6})+L(125,200,875,200,{sw:1.6});
+  ALL.forEach((k,i)=>{ const p=PEOPLE[k], x=10+i*250, y=224; s+=L(x+115,200,x+115,y,{sw:1.6});
+    s+=box(x,y,230,112,`${p.rolle}: ${p.name}`,p.bereich,p.color,p.light, T(x+115,y+104,`Changelog: role_${i+1}_changelog.md`,{anchor:'middle',size:10.5,family:'Consolas, monospace',fill:'#3D5A80'})); });
+  const vx = k=>10+ALL.indexOf(k)*250+115;
+  [['D','E'],['M','P']].forEach(([a,b])=>{ const x1=vx(a),x2=vx(b); s+=`<path d="M${x1},338 C${x1},368 ${x2},368 ${x2},338" fill="none" stroke="#5B7AA6" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr)" marker-start="url(#arr)"/>`+T((x1+x2)/2,380,'Vertretung & Review',{anchor:'middle',size:11,fill:'#5B7AA6'}); });
+  $('figOrg').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 3.2 Git ----------
+function figGit(){
+  const W=1000, x0=170, w=815; const X=timeAxis(x0,w);
+  const lanes=[
+    {name:'docs/projektplan',k:'ALL',from:'2026-12-04',to:'2026-12-18',merges:['2026-12-11','2026-12-17']},
+    {name:'setup/docker-basis',k:'P',from:'2026-12-21',to:'2027-01-11',merges:['2027-01-08','2027-01-11']},
+    {name:'role-1/stammdaten',k:'D',from:'2026-12-21',to:'2027-02-23',merges:['2027-01-13','2027-01-27','2027-02-12','2027-02-23']},
+    {name:'role-2/vertraege',k:'E',from:'2026-12-21',to:'2027-02-23',merges:['2027-01-12','2027-01-26','2027-02-17','2027-02-23']},
+    {name:'role-3/abrechnung',k:'M',from:'2026-12-21',to:'2027-02-24',merges:['2027-01-14','2027-01-27','2027-02-19','2027-02-24']},
+    {name:'role-4/auswertung',k:'P',from:'2027-01-07',to:'2027-02-24',merges:['2027-01-14','2027-01-28','2027-02-15','2027-02-24']},
+  ];
+  const yMain=78, H=yMain+40+lanes.length*34+30; let s='';
+  s+=R(x0,0,w,30,{fill:'#1E3A8A',rx:4})+weekHeader(X,13);
+  s+=holidayBands(X,30,H-60,false);
+  s+=L(X(PROJECT.start),yMain,X(PROJECT.end),yMain,{stroke:'#1E3A8A',sw:5});
+  s+=T(x0-8,yMain+4,'main',{anchor:'end',size:13,weight:700,family:'Consolas, monospace'});
+  lanes.forEach((ln,i)=>{ const y=yMain+40+i*34, c=pc(ln.k), xs=X(ln.from), xe=X(ln.to);
+    s+=T(x0-8,y+4,ln.name,{anchor:'end',size:11.5,family:'Consolas, monospace',fill:c,weight:600});
+    s+=`<path d="M${xs-12},${yMain} C${xs-4},${yMain} ${xs-6},${y} ${xs+4},${y}" fill="none" stroke="${c}" stroke-width="2"/>`;
+    s+=L(xs+4,y,xe,y,{stroke:c,sw:3});
+    for(let d=D(ln.from); d<=D(ln.to); d=addDays(d,2)) if(isSchoolDay(d)) s+=`<circle cx="${X(iso(d))}" cy="${y}" r="2.8" fill="#fff" stroke="${c}" stroke-width="1.5"/>`;
+    ln.merges.forEach(m=>{ const xm=X(m); s+=`<path d="M${xm},${y} C${xm+8},${y} ${xm+2},${yMain} ${xm+10},${yMain+3}" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#arr)"/>`; });
+  });
+  MILESTONES.filter(m=>m.tag!=='–').forEach(m=>{ const x=X(m.date)+6; s+=diamond(x,yMain,9,'#0284C7')+R(x-30,yMain-36,60,18,{fill:'#E0F2FE',stroke:'#0284C7',rx:9})+T(x,yMain-23,m.tag,{anchor:'middle',size:10.5,weight:700,fill:'#075985'}); });
+  s+=T(x0,H-8,'Gestrichelt = Pull Request mit Review → Merge. Rauten = Abgabe-Tag auf main. Nach jedem Merge holen alle Branches den neuen main-Stand.',{size:11,fill:'#3D5A80',italic:true});
+  $('figGit').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 3.3 PR-Ablauf ----------
+function figPR(){
+  const W=1000,H=200; let s='';
+  const b=(x,y,w,h,t,o={})=>R(x,y,w,h,{fill:o.fill||'#EEF3FB',stroke:o.stroke||'#5B7AA6',rx:8,sw:1.4})+TL(x+w/2,y+h/2-(wrap(t,o.wc||16).length-1)*7+4,wrap(t,o.wc||16),{anchor:'middle',size:12,weight:600,fill:o.tf||'#0B1F44'});
+  const dmd=(cx,cy,t)=>`<path d="M${cx},${cy-38} L${cx+68},${cy} L${cx},${cy+38} L${cx-68},${cy} z" fill="#E0EDFF" stroke="#2563EB" stroke-width="1.4"/>`+TL(cx,cy-3,wrap(t,13),{anchor:'middle',size:11,weight:600});
+  s+=b(6,60,118,56,'Branch von aktuellem main');
+  s+=L(124,88,146,88,{marker:'arr'})+b(148,60,118,56,'Commits mit Präfix');
+  s+=L(266,88,288,88,{marker:'arr'})+dmd(358,88,'pytest lokal grün?');
+  s+=L(426,88,452,88,{marker:'arr'})+T(436,80,'ja',{size:11,weight:700,fill:'#1D4ED8'})+b(454,60,118,56,'Pull Request mit Story-ID');
+  s+=L(572,88,594,88,{marker:'arr'})+dmd(664,88,'Review OK (Vertretung)?');
+  s+=L(732,88,756,88,{marker:'arr'})+T(740,80,'ja',{size:11,weight:700,fill:'#1D4ED8'})+b(758,60,110,56,'Merge in main',{fill:'#DBEAFE',stroke:'#1D4ED8'});
+  s+=L(868,88,886,88,{marker:'arr'})+b(888,60,106,56,'Changelog eintragen',{fill:'#EFF6FF',stroke:'#12357E',wc:10});
+  s+=`<path d="M358,126 L358,170 L207,170 L207,118" fill="none" stroke="#075985" stroke-width="1.3" marker-end="url(#arr)"/>`+T(366,150,'nein → korrigieren',{size:11,fill:'#075985',weight:600});
+  s+=`<path d="M664,126 L664,184 L207,184" fill="none" stroke="#075985" stroke-width="1.3" stroke-dasharray="5 3"/>`+T(672,164,'nein → Änderungswünsche',{size:11,fill:'#075985',weight:600});
+  $('figPR').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 4.1 PSP ----------
+function figPSP(){
+  const W=1000, cw=W/TPS.length, bw=cw-14; let s='', maxH=0;
+  s+=R(W/2-170,6,340,50,{fill:'#1E3A8A',rx:8})+T(W/2,28,'G.U.R.K.E – Lohnverrechnung Wien 2026',{anchor:'middle',size:14.5,weight:700,fill:'#fff'})+T(W/2,46,`${APS.length} Arbeitspakete · ${totalUE} UE`,{anchor:'middle',size:11,fill:'#C7D7EE'});
+  s+=L(W/2,56,W/2,76,{sw:1.5})+L(cw/2,76,W-cw/2,76,{sw:1.5});
+  TPS.forEach((tp,i)=>{ const x=i*cw+7, cx=i*cw+cw/2, oc=ownerColor(tp.owners)||TEAM_COLOR; s+=L(cx,76,cx,92,{sw:1.5});
+    const aps=APS.filter(a=>tpOf(a)===tp.id), tue=aps.reduce((t,a)=>t+a.ue,0);
+    s+=R(x,92,bw,62,{fill:oc,rx:6})+TL(cx,112,wrap(`${tp.id} ${tp.name}`,18),{anchor:'middle',size:12.5,weight:700,fill:'#fff'})+T(cx,148,`${tp.ms?'→ '+tp.ms+' · ':''}${tue} UE`,{anchor:'middle',size:10.5,fill:'#EEF3FB'});
+    let y=168; const bh=60, step=66;
+    s+=L(x+8,154,x+8,y+(aps.length-1)*step+bh/2,{stroke:'#93AFD6'});
+    aps.forEach(a=>{ const c=ownerColor(a.owners); const lines=wrap(a.name,22);
+      s+=L(x+8,y+bh/2,x+16,y+bh/2,{stroke:'#93AFD6'});
+      s+=R(x+16,y,bw-16,bh,{fill:'#fff',stroke:a.crit?'#0284C7':'#C7D7EE',sw:a.crit?1.6:1,rx:5});
+      if(c) s+=R(x+16,y,6,bh,{fill:c,rx:2}); else { s+=R(x+16,y,6,bh/2,{fill:PEOPLE[a.owners[0]].color,rx:2})+R(x+16,y+bh/2,6,bh/2,{fill:PEOPLE[a.owners[1]].color,rx:2}); }
+      s+=T(x+28,y+14,a.id,{size:11,weight:700})+T(x+bw-4,y+14,`${ownerName(a.owners).split(' ')[0]} · ${a.ue}`,{anchor:'end',size:9.5,fill:'#5B7AA6'})+TL(x+28,y+28,lines.slice(0,3),{size:10});
+      y+=step; }); maxH=Math.max(maxH,y); });
+  $('figPSP').innerHTML=SVG(W,maxH+4,s);
+}
+
+// ---------- 4.2 Aufwand ----------
+function figEffort(){
+  const W=1000, x0=250, rowH=34, H=TPS.length*rowH+50; const tot=tp=>APS.filter(a=>tpOf(a)===tp.id).reduce((s,a)=>s+a.ue,0);
+  const max=Math.max(...TPS.map(tot)); const sc=(W-x0-140)/max; let s='';
+  TPS.forEach((tp,i)=>{ const y=10+i*rowH; let x=x0; const aps=APS.filter(a=>tpOf(a)===tp.id); const t=tot(tp);
+    s+=T(x0-10,y+18,`${tp.id} ${tp.name}`,{anchor:'end',size:12.5,weight:600});
+    ALL.forEach(k=>{ const v=aps.reduce((t,a)=>t+(a.owners.includes(k)?a.ue/a.owners.length:0),0); if(v>0){ s+=R(x,y+2,v*sc,22,{fill:PEOPLE[k].color,rx:0,stroke:'#fff'}); if(v*sc>30) s+=T(x+v*sc/2,y+17,num(v),{anchor:'middle',size:10.5,fill:'#fff',weight:600}); x+=v*sc; } });
+    s+=T(x+8,y+18,`${t} UE · ${num(t/totalUE*100)} %`,{size:12,weight:700}); });
+  const ly=H-22; ALL.forEach((k,i)=>{ s+=R(x0+i*160,ly,12,12,{fill:PEOPLE[k].color,rx:2})+T(x0+i*160+18,ly+11,`${PEOPLE[k].kurz} ${num(sumP(k))} UE`,{size:12}); });
+  s+=T(x0-10,ly+11,`Gesamt ${totalUE} UE`,{anchor:'end',size:12,weight:700});
+  $('figEffort').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 5.1 Meilensteine ----------
+function figMilestones(){
+  const W=1000,H=230, X=timeAxis(20,960), y=120; let s='';
+  s+=R(20,0,960,30,{fill:'#1E3A8A',rx:4})+weekHeader(X,13);
+  s+=holidayBands(X,34,170,true);
+  const phases=[[PROJECT.start,MS.A1.date,'Entwurf'],[addISO(MS.A1.date,1),MS.A2.date,'Prototyp'],[addISO(MS.A2.date,1),MS.A3.date,'Kern'],[addISO(MS.A3.date,1),MS.A4.date,'Ausbau & QS'],[addISO(MS.A4.date,1),PROJECT.end,'Abschluss']];
+  phases.forEach((p,i)=>{ const x1=X(p[0]),x2=X(addISO(p[1],1)); s+=R(x1,y-9,x2-x1,18,{fill:['#27457F','#5B7AA6','#27457F','#5B7AA6','#93AFD6'][i],rx:0})+(x2-x1>50?T((x1+x2)/2,y+4,p[2],{anchor:'middle',size:10.5,fill:'#fff',weight:600}):''); });
+  MILESTONES.forEach((m,i)=>{ const x=X(m.date)+(m.id==='M0'?0:X(addISO(m.date,1))-X(m.date)), up=i%2===0, ty=up?64:176;
+    s+=L(x,up?ty+6:y+10,x,up?y-10:ty-26,{stroke:'#0284C7',dash:'3 3'})+diamond(x,y,10,'#0284C7');
+    const an = x<120?'start':x>880?'end':'middle', tx = an==='start'?x-8:an==='end'?x+8:x;
+    s+=T(tx,ty-(up?14:0),`${m.id==='E'?'Ende':m.id} · ${fmt(m.date)}`,{anchor:an,size:12.5,weight:700,fill:'#075985'})+T(tx,ty+(up?2:16),m.name,{anchor:an,size:11}); });
+  $('figMilestones').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 5.2 Gantt ----------
+function figGantt(){
+  const W=1000, lw=290, x0=lw, w=W-lw-6, X=timeAxis(x0,w), rowH=17, tpH=19; let y=50, s='', rows='';
+  TPS.forEach(tp=>{
+    rows+=R(0,y,W,tpH,{fill:'#E1EAF7',rx:0})+T(6,y+13.5,`${tp.id} ${tp.name}`,{size:11,weight:700}); y+=tpH;
+    APS.filter(a=>tpOf(a)===tp.id).forEach(a=>{
+      rows+=L(0,y+rowH,W,y+rowH,{stroke:'#E1EAF7',sw:1});
+      rows+=T(12,y+12.5,`${a.id} ${a.name}`,{size:10})+T(lw-6,y+12.5,ownerName(a.owners),{anchor:'end',size:8.8,fill:'#5B7AA6'});
+      const x1=X(a.start), x2=X(addISO(a.end,1)), bh=a.cont?5:11, by=y+(rowH-bh)/2; const c=ownerColor(a.owners);
+      if(c) rows+=R(x1,by,x2-x1,bh,{fill:c,rx:3,op:a.cont?0.6:1});
+      else rows+=R(x1,by,x2-x1,bh/2,{fill:PEOPLE[a.owners[0]].color,rx:0})+R(x1,by+bh/2,x2-x1,bh/2,{fill:PEOPLE[a.owners[1]].color,rx:0});
+      if(a.crit) rows+=R(x1-1,by-1,x2-x1+2,bh+2,{fill:'none',stroke:'#0284C7',sw:1.6,rx:3});
+      if(a.ms) rows+=diamond(x2+1,y+rowH/2,5.5,'#0284C7');
+      y+=rowH; }); });
+  const H=y+6;
+  s+=R(x0,0,w,30,{fill:'#1E3A8A',rx:4})+R(0,0,lw-4,30,{fill:'#1E3A8A',rx:4})+T(8,19,'ARBEITSPAKET',{size:11,weight:700,fill:'#fff'})+T(lw-10,19,'VERANTW.',{anchor:'end',size:10,weight:700,fill:'#fff'});
+  s+=weekHeader(X,13);
+  WEEKS.forEach(wk=>{ s+=L(X(wk),30,X(wk),H,{stroke:'#E1EAF7',sw:1}); });
+  s+=holidayBands(X,30,H-30,false);
+  HOLIDAYS.forEach(hd=>{ const x1=X(hd.from),x2=X(addISO(hd.to,1)); if(x2-x1>30) s+=T((x1+x2)/2,46,hd.label,{anchor:'middle',size:9,fill:'#3D5A80',weight:600}); });
+  s+=rows;
+  MILESTONES.forEach(m=>{ const x=m.id==='M0'?X(m.date):X(addISO(m.date,1)); s+=L(x,30,x,H,{stroke:'#0284C7',sw:1,dash:'2 3'})+R(x-14,31,28,12,{fill:'#0284C7',rx:3})+T(x,40.5,m.id==='E'?'Ende':m.id,{anchor:'middle',size:9,weight:700,fill:'#fff'}); });
+  $('figGantt').innerHTML=SVG(W,H,s);
+  $('ganttLegend').innerHTML = ALL.map(k=>`<span><i style="background:${PEOPLE[k].color}"></i>${PEOPLE[k].kurz} (${PEOPLE[k].short})</span>`).join('')+`<span><i style="background:${TEAM_COLOR}"></i>Team</span><span><i style="border:1px solid #C7D7EE;background:repeating-linear-gradient(45deg,#EEF3FB 0 3px,#C7D7EE 3px 5px)"></i>Unterrichtsfrei</span><span><i style="background:#0284C7;transform:rotate(45deg);width:9px;height:9px"></i>Meilenstein</span><span><i style="border:2px solid #0284C7;background:#fff"></i>kritischer Pfad</span><span><i style="background:${TEAM_COLOR};height:4px;opacity:.6"></i>laufend</span>`;
+}
+
+// ---------- 5.3 Netzplan ----------
+function figNetwork(){
+  const nodes=APS.filter(a=>!a.cont); const lvl={};
+  const getL=a=>{ if(lvl[a.id]!=null) return lvl[a.id]; const ds=a.deps.filter(d=>AP[d]&&!AP[d].cont); return lvl[a.id]= ds.length? 1+Math.max(...ds.map(d=>getL(AP[d]))):0; };
+  nodes.forEach(getL);
+  const nL=Math.max(...Object.values(lvl))+1; const cols=[...Array(nL)].map(()=>[]);
+  nodes.forEach(a=>cols[lvl[a.id]].push(a));
+  const nw=58, nh=46, gapY=12, colW=(966-nw)/(nL-1), W=1000; const pos={};
+  const idx={}; const setIdx=()=>cols.forEach(c=>c.forEach((a,j)=>idx[a.id]=j));
+  cols.forEach(c=>c.sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}))); setIdx();
+  const succ=id=>nodes.filter(n=>n.deps.includes(id));
+  const bary=(list,own)=>list.length? list.reduce((t,v)=>t+idx[v],0)/list.length : idx[own];
+  for(let it=0; it<8; it++){
+    for(let i=1;i<nL;i++){ cols[i].sort((a,b)=>bary(a.deps.filter(d=>idx[d]!=null),a.id)-bary(b.deps.filter(d=>idx[d]!=null),b.id)); setIdx(); }
+    for(let i=nL-2;i>=0;i--){ cols[i].sort((a,b)=>bary(succ(a.id).map(n=>n.id),a.id)-bary(succ(b.id).map(n=>n.id),b.id)); setIdx(); }
+  }
+  const maxRows=Math.max(...cols.map(c=>c.length));
+  cols.forEach((c,i)=>{ const off=(maxRows-c.length)*(nh+gapY)/2; c.forEach((a,j)=>{ pos[a.id]={x:i*colW, y:28+off+j*(nh+gapY), w:nw, h:nh}; }); });
+  const H=28+maxRows*(nh+gapY)+40; let s='';
+  cols.forEach((c,i)=>{ s+=T(i*colW+nw/2,14,`${i}`,{anchor:'middle',size:11,fill:'#5B7AA6',weight:600}); });
+  const edges=[]; nodes.forEach(a=>a.deps.forEach(d=>{ if(pos[d]) edges.push([d,a.id]); }));
+  edges.sort((e1,e2)=>critEdge(...e1)-critEdge(...e2));
+  edges.forEach(([d,id])=>{ const p=pos[d], q=pos[id]; const crit=critEdge(d,id);
+    const x1=p.x+p.w, y1=p.y+p.h/2, x2=q.x, y2=q.y+q.h/2;
+    s+=`<path d="M${x1},${y1} C${x1+12},${y1} ${x2-12},${y2} ${x2-2},${y2}" fill="none" stroke="${crit?'#0284C7':'#93AFD6'}" stroke-width="${crit?2.6:1.1}" marker-end="url(#${crit?'arrR':'arr'})"/>`; });
+  nodes.forEach(a=>{ const p=pos[a.id], c=ownerColor(a.owners)||PEOPLE[a.owners[0]].color;
+    s+=R(p.x,p.y,p.w,p.h,{fill:'#fff',stroke:a.crit?'#0284C7':'#93AFD6',sw:a.crit?2.2:1,rx:5})+R(p.x,p.y,p.w,18,{fill:c,rx:4})+R(p.x,p.y+12,p.w,6,{fill:c,rx:0});
+    s+=T(p.x+p.w/2,p.y+13.5,a.id,{anchor:'middle',size:11.5,weight:700,fill:'#fff'});
+    s+=T(p.x+p.w/2,p.y+30,fmt(a.start),{anchor:'middle',size:9,fill:'#3D5A80'})+T(p.x+p.w/2,p.y+41,fmt(a.end),{anchor:'middle',size:9,fill:'#3D5A80'});
+    if(a.ms) s+=diamond(p.x+p.w,p.y,6,'#0284C7')+T(p.x+p.w+2,p.y-8,a.ms==='E'?'Ende':a.ms,{size:9.5,weight:700,fill:'#0284C7'}); });
+  s+=T(0,H-18,'Knoten: AP-Nummer (Farbe = verantwortlich), Beginn und Ende. Spalte = Ebene im Netzplan. Bezeichnungen siehe Tabelle 4.2.',{size:11,fill:'#3D5A80',italic:true});
+  s+=T(0,H-3,'Kritischer Pfad: '+CRIT_PATH.join(' → '),{size:11.5,fill:'#075985',weight:700});
+  $('figNetwork').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 5.4 Kapazität ----------
+function figCapacity(){
+  const W=1000,H=280, x0=50, w=930, y0=30, h=200; const X=timeAxis(x0,w); const cap=capWeekPerson.map(v=>v*4); const capH=capWeekPerson.map(v=>v>0?(v*4+PROJECT.eigenleistung*4/capWeekPerson.filter(x=>x>0).length):0);
+  const max=Math.ceil(Math.max(...capH,...planWeek)/10)*10; const Y=v=>y0+h-v/max*h; let s='';
+  for(let v=0; v<=max; v+=10){ s+=L(x0,Y(v),x0+w,Y(v),{stroke:'#E1EAF7',sw:1})+T(x0-6,Y(v)+4,v,{anchor:'end',size:10,fill:'#5B7AA6'}); }
+  s+=T(14,y0+h/2,'UE Team',{anchor:'middle',size:11,rot:-90,fill:'#3D5A80'});
+  WEEKS.forEach((wk,i)=>{ const x=X(wk), xn=X(addDays(wk,7)), bw=(xn-x)*0.62, bx=x+(xn-x-bw)/2;
+    if(cap[i]>0){ s+=R(bx,Y(capH[i]),bw,Y(cap[i])-Y(capH[i]),{fill:'#E1EAF7',rx:0})+R(bx,Y(cap[i]),bw,y0+h-Y(cap[i]),{fill:'#C7D7EE',rx:0})+T(bx+bw/2,Y(capH[i])-4,num(cap[i]),{anchor:'middle',size:10,fill:'#3D5A80'}); }
+    else s+=R(bx,y0+h-40,bw,40,{fill:'url(#hatch)',rx:2})+T(bx+bw/2,y0+h-46,'frei',{anchor:'middle',size:10,fill:'#5B7AA6'});
+    s+=T((x+xn)/2,y0+h+16,'KW'+String(kw(wk)).padStart(2,'0'),{anchor:'middle',size:10,weight:600}); });
+  const pts=WEEKS.map((wk,i)=>`${(X(wk)+X(addDays(wk,7)))/2},${Y(planWeek[i])}`); s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#0284C7" stroke-width="2.2"/>`;
+  WEEKS.forEach((wk,i)=>{ s+=`<circle cx="${(X(wk)+X(addDays(wk,7)))/2}" cy="${Y(planWeek[i])}" r="3.2" fill="#0284C7"/>`; });
+  MILESTONES.filter(m=>/^A/.test(m.id)).forEach(m=>{ const x=X(addISO(m.date,1)); s+=L(x,y0,x,y0+h,{stroke:'#0284C7',dash:'2 3',sw:1})+T(x,y0-6,m.id,{anchor:'middle',size:10.5,weight:700,fill:'#0284C7'}); });
+  s+=R(x0,H-20,12,12,{fill:'#C7D7EE',rx:2})+T(x0+18,H-10,`Unterricht (4 × ${PROJECT.ueProWoche} UE × Schultage, − 10 % Ausfallpauschale)`,{size:11})+R(x0+300,H-20,12,12,{fill:'#E1EAF7',rx:2})+T(x0+318,H-10,'+ Hausarbeit',{size:11});
+  s+=L(x0+440,H-14,x0+464,H-14,{stroke:'#0284C7',sw:2.2})+T(x0+470,H-10,'Plan lt. Gantt (Aufwand je AP auf seine Schultage verteilt)',{size:11});
+  $('figCapacity').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 5.5 Ressourcen ----------
+function figResources(){
+  const W=1000, x0=170, rowH=40, H=ALL.length*rowH+78; const capT=capPersonTotal+PROJECT.eigenleistung;
+  const max=Math.max(capT,...ALL.map(sumP))*1.13; const sc=(W-x0-30)/max; let s='';
+  const tpCol={'1':'#1E3A8A','2':'#3D5A80','3':'#5B7AA6','4':'#93AFD6','5':'#1E40AF','6':'#2563EB'};
+  ALL.forEach((k,i)=>{ const y=8+i*rowH; let x=x0; s+=T(x0-10,y+19,PEOPLE[k].name,{anchor:'end',size:12.5,weight:600,fill:PEOPLE[k].color});
+    TPS.forEach(tp=>{ const v=planPerson[k][tp.id]||0; if(v>0){ s+=R(x,y+4,v*sc,22,{fill:tpCol[tp.id],stroke:'#fff',rx:0}); if(v*sc>26) s+=T(x+v*sc/2,y+19,num(v),{anchor:'middle',size:10,fill:'#fff'}); x+=v*sc; } }); });
+  const xa=x0+capPersonTotal*sc, xb=x0+capT*sc, yb=ALL.length*rowH+8;
+  s+=L(xa,2,xa,yb,{stroke:'#1E40AF',sw:2,dash:'5 3'})+T(xa-4,yb+14,`Unterricht ${num(capPersonTotal)} UE`,{anchor:'end',size:11,fill:'#1E40AF',weight:600});
+  s+=L(xb,2,xb,yb,{stroke:'#0284C7',sw:2})+T(xb-4,yb+30,`Unterricht + Hausarbeit = ${num(capT)} UE`,{anchor:'end',size:11,fill:'#0284C7',weight:600});
+  ALL.forEach((k,i)=>{ s+=T(xb+8,8+i*rowH+19,`${num(sumP(k))} UE`,{size:11.5,weight:700}); });
+  TPS.forEach((tp,i)=>{ s+=R(10+i*165,H-14,11,11,{fill:tpCol[tp.id],rx:2})+T(26+i*165,H-5,`${tp.id} ${tp.name.replace(' (laufend)','').split(' & ')[0]}`,{size:10.5}); });
+  $('figResources').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 6.1 Risikomatrix ----------
+function figRisk(){
+  const W=1000,H=440, x0=110,y0=10,c=68; let s='';
+  for(let w=1;w<=5;w++) for(let a=1;a<=5;a++){ const rw=w*a, col=rw>=12?'#7FA8E6':rw>=6?'#BFD6F6':'#E6F0FD'; s+=R(x0+(a-1)*c,y0+(5-w)*c,c,c,{fill:col,stroke:'#fff',sw:2,rx:3})+T(x0+(a-1)*c+c-5,y0+(5-w)*c+14,rw,{anchor:'end',size:10,fill:'#3D5A80'}); }
+  const cell={}; RISKS.forEach(r=>{ const key=r.w+'|'+r.a; const n=cell[key]=(cell[key]||0); cell[key]++;
+    const cx=x0+(r.a-1)*c+17+(n%2)*32, cy=y0+(5-r.w)*c+30+Math.floor(n/2)*25; s+=`<circle cx="${cx}" cy="${cy}" r="13" fill="#1E3A8A"/>`+T(cx,cy+4,r.id,{anchor:'middle',size:10,weight:700,fill:'#fff'}); });
+  ['Gering','Spürbar','Mittel','Hoch','Kritisch'].forEach((t,i)=>s+=T(x0+i*c+c/2,y0+5*c+16,`${i+1} ${t}`,{anchor:'middle',size:10.5}));
+  ['Sehr gering','Gering','Mittel','Hoch','Sehr hoch'].forEach((t,i)=>s+=T(x0-6,y0+(4-i)*c+c/2+4,`${t} ${i+1}`,{anchor:'end',size:10.5}));
+  s+=T(x0+2.5*c,y0+5*c+36,'Auswirkung (A) →',{anchor:'middle',size:12,weight:700})+T(18,y0+2.5*c,'Wahrscheinlichkeit (W) →',{anchor:'middle',size:12,weight:700,rot:-90});
+  const lx=x0+5*c+36; s+=T(lx,y0+14,'Risiken nach Risikowert',{size:13,weight:700});
+  [...RISKS].sort((a,b)=>b.w*b.a-a.w*a.a).forEach((r,i)=>{ const y=y0+38+i*29, rw=r.w*r.a;
+    s+=R(lx,y-14,40,20,{fill:rwColor(rw),rx:10})+T(lx+20,y,rw,{anchor:'middle',size:11,weight:700,fill:'#fff'})+T(lx+50,y,`${r.id} ${r.name}`,{size:11.5})+T(W-6,y,r.owner==='ALL'?'Team':PEOPLE[r.owner].kurz,{anchor:'end',size:10.5,fill:pc(r.owner),weight:700}); });
+  s+=R(x0,H-24,12,12,{fill:'#E6F0FD',rx:2})+T(x0+18,H-14,'1–5 beobachten',{size:11})+R(x0+140,H-24,12,12,{fill:'#BFD6F6',rx:2})+T(x0+158,H-14,'6–11 aktiv vorbeugen',{size:11})+R(x0+320,H-24,12,12,{fill:'#7FA8E6',rx:2})+T(x0+338,H-14,'≥ 12 im Weekly Sync jede Woche prüfen',{size:11});
+  $('figRisk').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 8.1 Architektur ----------
+function figArch(){
+  const W=1000,H=520; let s='';
+  s+=R(6,190,118,130,{fill:'#F7FAFE',stroke:'#5B7AA6',rx:10})+T(65,218,'Browser',{anchor:'middle',size:14,weight:700})+TL(65,240,['Admin','Personal-','verrechnung','Mitarbeiter:in'],{anchor:'middle',size:11,fill:'#3D5A80'});
+  s+=R(146,8,846,504,{fill:'#F7FAFE',stroke:'#2563EB',sw:1.6,dash:'7 4',rx:12})+T(162,30,'docker compose up --build  ·  docker-compose.yml  ·  .env (Vorlage .env.example)',{size:12.5,weight:700,fill:'#1D4ED8',family:'Consolas, monospace'});
+  const cont=(x,y,w,h,title,sub)=>R(x,y,w,h,{fill:'#fff',stroke:'#27457F',sw:1.4,rx:10})+R(x,y,w,30,{fill:'#1E3A8A',rx:10})+R(x,y+20,w,10,{fill:'#1E3A8A',rx:0})+T(x+12,y+20,title,{size:13,weight:700,fill:'#fff'})+T(x+w-10,y+20,sub,{anchor:'end',size:10.5,fill:'#C7D7EE'});
+  s+=cont(160,46,200,452,'frontend',':8080 · React');
+  const fe=[['pages/mitarbeiter','D'],['pages/vertraege','E'],['pages/abrechnung','M'],['pages/portal','P']];
+  fe.forEach(([n,k],i)=>{ const y=88+i*58; s+=R(172,y,176,48,{fill:PEOPLE[k].light,stroke:PEOPLE[k].color,rx:6})+T(180,y+19,n,{size:11,family:'Consolas, monospace',weight:700})+T(180,y+36,`${PEOPLE[k].rolle} · ${PEOPLE[k].kurz}`,{size:10.5,fill:'#3D5A80'}); });
+  [['api/client.ts','fetch, Token, Fehlerobjekte'],['Routing & Rollen-Guard','Menü je Rolle (nur Anzeige!)'],['Formular-Validierung','client-seitig, zusätzlich Server']].forEach(([t,d],i)=>{ const y=326+i*56; s+=R(172,y,176,46,{fill:'#E1EAF7',rx:6})+T(260,y+19,t,{anchor:'middle',size:11.5,weight:600})+T(260,y+36,d,{anchor:'middle',size:10,fill:'#3D5A80'}); });
+  const bx=392,bw=430; s+=cont(bx,46,bw,452,'backend',':8000 · FastAPI');
+  const layers=[['app/api','Router, Pydantic-Schemas, Rollen-Dependency'],['app/services','Anwendungsfälle, Transaktionen'],['app/domain','Reine Fachlogik, Decimal, GoF-Muster'],['app/repositories','SQLAlchemy, parametrisierte Abfragen']];
+  const lab=150, colW=(bw-24-lab)/4;
+  layers.forEach((l,i)=>{ const y=86+i*92; s+=R(bx+10,y,bw-20,80,{fill:i===2?'#EFF6FF':'#F7FAFE',stroke:'#C7D7EE',rx:6})+T(bx+18,y+20,l[0],{size:12.5,weight:700,family:'Consolas, monospace'})+TL(bx+18,y+38,wrap(l[1],22),{size:10,fill:'#3D5A80'});
+    ALL.forEach((k,j)=>{ const x=bx+10+lab+j*colW; s+=R(x,y+8,colW-6,64,{fill:PEOPLE[k].light,stroke:PEOPLE[k].color,rx:4})+T(x+(colW-6)/2,y+44,PEOPLE[k].short,{anchor:'middle',size:10.5,weight:600,fill:PEOPLE[k].color}); });
+    if(i<3) s+=L(bx+60,y+80,bx+60,y+92,{marker:'arr'}); });
+  s+=R(bx+10,456,bw-20,34,{fill:'#1E3A8A',rx:6})+T(bx+bw/2,477,'app/core: Konfiguration (.env), Auth (Hash, Token), Fehler → HTTP-Status',{anchor:'middle',size:11,fill:'#fff'});
+  s+=cont(852,46,128,452,'db',':5432');
+  s+=`<path d="M871,120 a45,12 0 0,0 90,0 a45,12 0 0,0 -90,0 v80 a45,12 0 0,0 90,0 v-80" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.4"/>`+T(916,170,'PostgreSQL',{anchor:'middle',size:11.5,weight:700,fill:'#075985'});
+  s+=TL(916,240,['Stände mit','Gültigkeit,','Abrechnungen','+ Snapshot'],{anchor:'middle',size:11,fill:'#3D5A80'});
+  s+=R(864,330,104,40,{fill:'#EEF3FB',stroke:'#93AFD6',rx:6})+T(916,348,'Volume',{anchor:'middle',size:11,weight:600})+T(916,363,'pgdata',{anchor:'middle',size:10.5,family:'Consolas, monospace'});
+  s+=R(864,380,104,46,{fill:'#EEF3FB',stroke:'#93AFD6',rx:6})+T(916,398,'seed (einmalig)',{anchor:'middle',size:10.5,weight:600})+T(916,414,'Migration + Demo',{anchor:'middle',size:9.5});
+  s+=L(124,255,158,255,{marker:'arr',sw:1.8})+T(141,247,'HTTP',{anchor:'middle',size:10,fill:'#3D5A80'});
+  s+=L(348,349,390,120,{marker:'arr',sw:1.8})+T(380,250,'REST/JSON',{anchor:'middle',size:10.5,weight:700,rot:-80,fill:'#1D4ED8'});
+  s+=L(822,396,862,170,{marker:'arr',sw:1.8})+T(848,300,'SQL',{anchor:'middle',size:10.5,weight:700,rot:-80,fill:'#1D4ED8'});
+  $('figArch').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 8.2 Sequenz ----------
+function figSeq(){
+  const parts=[['PV (React)','M'],['api/abrechnungen','M'],['AbrechnungsService','M'],['StichtagsAufloeser','E'],['Repositories',null],['LaufendeAbrechnung','M'],['PostgreSQL',null]];
+  const msgs=[[0,1,'POST /api/abrechnungen {mitarbeiter_id:1, jahr:2026, monat:1}'],[1,1,'Rolle PV prüfen (sonst 403)'],[1,2,'erstelle(1, 2026, 1)'],[2,3,'kontext_zum(1, 31.01.2026)'],[3,4,'stand_zum / vertrag_zum / parametersatz_zum'],[4,6,'SELECT … gueltig_ab ≤ Stichtag ≤ gueltig_bis'],[6,4,'Zeilen',1],[4,3,'MitarbeiterStand, VertragsStand, ParameterSatz',1],[3,2,'Abrechnungskontext (sonst 422)',1],[2,5,'abrechnen(kontext)'],[5,5,'Brutto → SV → LSt → Netto → DG'],[5,2,'Ergebnis + Positionen (Decimal)',1],[2,4,'speichere(abrechnung, snapshot)'],[4,6,'INSERT abrechnung, abrechnung_position'],[2,1,'Abrechnung',1],[1,0,'201 Created {"auszahlung": "1928.97", …}',1]];
+  const W=1000, cw=W/parts.length, top=52, step=29, H=top+msgs.length*step+24; let s='';
+  parts.forEach(([n,k],i)=>{ const x=i*cw+cw/2, c=k?PEOPLE[k].color:'#3D5A80'; s+=R(x-cw/2+5,6,cw-10,36,{fill:k?PEOPLE[k].light:'#EEF3FB',stroke:c,sw:1.4,rx:6})+T(x,29,n,{anchor:'middle',size:n.length>16?10:11,weight:700});
+    s+=L(x,42,x,H-6,{stroke:'#93AFD6',dash:'4 4',sw:1}); });
+  msgs.forEach(([a,b,t,ret],i)=>{ const y=top+i*step+12, x1=a*cw+cw/2, x2=b*cw+cw/2;
+    if(a===b){ s+=`<path d="M${x1},${y-6} h26 v12 h-24" fill="none" stroke="#27457F" stroke-width="1.2" marker-end="url(#arr)"/>`+(x1>700?T(x1-6,y+4,`${i+1}. ${t}`,{anchor:'end',size:10.5,italic:true}):T(x1+32,y+4,`${i+1}. ${t}`,{size:10.5,italic:true})); return; }
+    s+=L(x1,y,x2+(x2>x1?-3:3),y,{dash:ret?'5 3':null,marker:ret?'open':'arr',sw:1.3});
+    s+=T(Math.min(x1,x2)+6,y-5,`${i+1}. ${t}`,{size:10.5,fill:ret?'#3D5A80':'#0B1F44'}); });
+  $('figSeq').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 9.1 ER ----------
+function figER(){
+  const tabs={
+    benutzer:{x:10,y:10,w:200,c:'P',rows:[['PK','id','SERIAL'],['','benutzername','VARCHAR UQ'],['','passwort_hash','VARCHAR'],['','rolle','ADMIN|PV|MA'],['FK','mitarbeiter_id','INT NULL'],['','aktiv','BOOLEAN']]},
+    mitarbeiter:{x:280,y:10,w:210,c:'D',rows:[['PK','id','SERIAL'],['','personalnummer','VARCHAR UQ'],['','vorname','VARCHAR'],['','nachname','VARCHAR'],['','geburtsdatum','DATE'],['','aktiv','BOOLEAN']]},
+    mitarbeiter_stand:{x:530,y:10,w:240,c:'D',rows:[['PK','id','SERIAL'],['FK','mitarbeiter_id','INT'],['','gueltig_ab','DATE'],['','gueltig_bis','DATE NULL'],['','strasse, plz, ort','VARCHAR'],['','avab_aeab','VARCHAR NULL'],['','freibetrag_monat','NUMERIC(12,2)'],['','pendlerpauschale','NUMERIC(12,2)'],['','pendler_km','INTEGER'],['','gewerkschaft','NUMERIC(12,2)']]},
+    kind:{x:10,y:270,w:200,c:'D',rows:[['PK','id','SERIAL'],['FK','mitarbeiter_id','INT'],['','geburtsdatum','DATE'],['','fabo_anteil','NUMERIC(3,2)'],['','gueltig_ab','DATE'],['','gueltig_bis','DATE NULL']]},
+    dienstvertrag:{x:280,y:270,w:200,c:'E',rows:[['PK','id','SERIAL'],['FK','mitarbeiter_id','INT'],['','beginn','DATE'],['','ende','DATE NULL'],['','art','ARBEITER|ANGEST.'],['','zustand','VARCHAR']]},
+    vertrag_stand:{x:540,y:270,w:230,c:'E',rows:[['PK','id','SERIAL'],['FK','dienstvertrag_id','INT'],['','gueltig_ab','DATE'],['','gueltig_bis','DATE NULL'],['','bruttobezug','NUMERIC(12,2)'],['','wochenstunden','NUMERIC(5,2)'],['','kv_teiler','INTEGER'],['','dga_befreit','BOOLEAN']]},
+    abrechnung:{x:800,y:270,w:190,c:'M',rows:[['PK','id',''],['FK','mitarbeiter_id',''],['FK','mitarbeiter_stand_id',''],['FK','vertrag_stand_id',''],['FK','parameter_satz_id',''],['FK','erstellt_von',''],['','jahr, monat, revision',''],['','auszahlung',''],['','snapshot JSONB',''],['','erstellt_am','']]},
+    parameter_wert:{x:250,y:500,w:220,c:'E',rows:[['PK','id','SERIAL'],['FK','parameter_satz_id','INT'],['','schluessel','VARCHAR'],['','wert','NUMERIC(14,4)']]},
+    parameter_satz:{x:530,y:500,w:240,c:'E',rows:[['PK','id','SERIAL'],['','bezeichnung','VARCHAR'],['','gueltig_ab','DATE'],['','gueltig_bis','DATE NULL'],['','quelle','VARCHAR']]},
+    abrechnung_position:{x:800,y:500,w:190,c:'M',rows:[['PK','id',''],['FK','abrechnung_id',''],['','lohnart',''],['','art (DN|DG|BRUTTO)',''],['','basis, satz',''],['','betrag NUMERIC','']]},
+    monatsdaten:{x:540,y:650,w:240,c:'M',rows:[['PK','id','SERIAL'],['FK','mitarbeiter_id','INT'],['','jahr','INTEGER'],['','monat','INTEGER'],['','art','MEHRSTD|UEBERSTD|SACHBEZUG|SZ|ECARD|DIAETEN'],['','wert','NUMERIC(12,2)'],['','sonntag_bestaetigt','BOOLEAN'],['','notiz','VARCHAR NULL']]},
+  };
+  const rh=17, hh=26; let s='';
+  for(const t of Object.values(tabs)) t.h=hh+t.rows.length*rh+6;
+  const rel=(a,b,la,lb,dash)=>{ const [p,q]=edgePts(tabs[a],tabs[b]); const dx=q.x-p.x, dy=q.y-p.y, len=Math.hypot(dx,dy), ux=dx/len, uy=dy/len;
+    return L(p.x,p.y,q.x,q.y,{stroke:'#27457F',sw:1.4,dash})+(la?T(p.x+ux*14-uy*9,p.y+uy*14+ux*9+4,la,{anchor:'middle',size:11.5,weight:700,fill:'#075985'}):'')+(lb?T(q.x-ux*14-uy*9,q.y-uy*14+ux*9+4,lb,{anchor:'middle',size:11.5,weight:700,fill:'#075985'}):''); };
+  s+=rel('benutzer','mitarbeiter','0..1','0..1')+rel('mitarbeiter','mitarbeiter_stand','1','n')+rel('mitarbeiter','kind','1','n')+rel('mitarbeiter','dienstvertrag','1','n')+rel('dienstvertrag','vertrag_stand','1','n')+rel('abrechnung','vertrag_stand','n','1')+rel('abrechnung','mitarbeiter_stand','n','1')+rel('parameter_satz','parameter_wert','1','n')+rel('abrechnung','parameter_satz','n','1')+rel('abrechnung','abrechnung_position','1','n');
+  s+=`<path d="M490,77 H510 V734 H536" fill="none" stroke="#27457F" stroke-width="1.4" marker-end="url(#arr)"/>`;
+  s+=T(498,70,'1',{anchor:'middle',size:11.5,weight:700,fill:'#075985'})+T(528,726,'n',{anchor:'middle',size:11.5,weight:700,fill:'#075985'});
+  for(const [n,t] of Object.entries(tabs)){ const c=PEOPLE[t.c].color;
+    s+=R(t.x,t.y,t.w,t.h,{fill:'#fff',stroke:c,sw:1.6,rx:6})+R(t.x,t.y,t.w,hh,{fill:c,rx:6})+R(t.x,t.y+hh-6,t.w,6,{fill:c,rx:0})+T(t.x+8,t.y+18,n,{size:n.length>16?11.5:13,weight:700,fill:'#fff',family:'Consolas, monospace'});
+    t.rows.forEach((r,i)=>{ const y=t.y+hh+14+i*rh; s+=T(t.x+6,y,r[0],{size:9.5,weight:700,fill:r[0]==='PK'?'#1E40AF':'#2563EB'})+T(t.x+30,y,r[1],{size:10.5,family:'Consolas, monospace',weight:r[0]==='PK'?700:400})+(r[2]?T(t.x+t.w-6,y,r[2],{anchor:'end',size:9.5,fill:'#5B7AA6'}):''); }); }
+  const cy=Math.max(...Object.values(tabs).map(t=>t.y+t.h))+20;
+  s+=R(10,500,200,150,{fill:'#F7FAFE',stroke:'#C7D7EE',rx:6})+T(20,520,'Legende',{size:12,weight:700})+TL(20,540,['Farbe = verantwortliche Rolle','PK Primärschlüssel','FK Fremdschlüssel','1 — n Kardinalität','Geld: NUMERIC, nie FLOAT','Datum: DATE (ISO)'],{size:11});
+  s+=R(10,cy,980,92,{fill:'#F7FAFE',stroke:'#C7D7EE',rx:6})+T(20,cy+20,'Constraints',{size:12.5,weight:700});
+  s+=TL(20,cy+40,['CHECK (gueltig_bis IS NULL OR gueltig_bis >= gueltig_ab) in allen Stand-Tabellen','EXCLUDE USING gist (mitarbeiter_id WITH =, daterange(gueltig_ab, gueltig_bis, \'[]\') WITH &&)  → keine Überschneidung (409)','UNIQUE (mitarbeiter_id, jahr, monat, revision) · ON DELETE RESTRICT auf allen FK zu abrechnung'],{size:11,family:'Consolas, monospace'});
+  $('figER').innerHTML=SVG(1000,cy+100,s);
+}
+
+// ---------- 9.2 Historisierung ----------
+function figHist(){
+  const W=1000,H=360, x0=170, w=810; const t0=D('2026-01-01').getTime(), t1=D('2027-01-01').getTime(); const X=s=>x0+(D(s).getTime()-t0)/(t1-t0)*w; let s='';
+  const mon=['Jän','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+  mon.forEach((m,i)=>{ const a=X(`2026-${String(i+1).padStart(2,'0')}-01`), b=i<11?X(`2026-${String(i+2).padStart(2,'0')}-01`):x0+w; s+=R(a,0,b-a-1,22,{fill:'#1E3A8A',rx:2})+T((a+b)/2,15,m,{anchor:'middle',size:11,weight:700,fill:'#fff'})+L(a,22,a,272,{stroke:'#E1EAF7',sw:1}); });
+  const lanes=[
+    {t:'mitarbeiter_stand',k:'D',v:[['2026-01-01','2026-04-13','Stand 1 · 1100 Wien'],['2026-04-14',null,'Stand 2 · 1210 Wien (Umzug)']],ev:['2026-04-14','Umzug 14.04.']},
+    {t:'vertrag_stand',k:'E',v:[['2026-01-01','2026-06-30','Brutto 2.500,00'],['2026-07-01',null,'Brutto 2.650,00 (Erhöhung)']],ev:['2026-07-01','Vertragsänderung 01.07.']},
+    {t:'parameter_satz',k:'E',v:[['2026-01-01','2026-09-30','Wien 2026 – Satz A'],['2026-10-01',null,'Satz B (Testwechsel)']],ev:['2026-10-01','Parameterwechsel 01.10.']},
+  ];
+  lanes.forEach((ln,i)=>{ const y=42+i*52; s+=T(x0-10,y+20,ln.t,{anchor:'end',size:12,weight:700,family:'Consolas, monospace',fill:PEOPLE[ln.k].color});
+    ln.v.forEach((v,j)=>{ const a=X(v[0]), b=v[1]?X(addISO(v[1],1)):x0+w; s+=R(a+1,y,b-a-3,30,{fill:j?PEOPLE[ln.k].color:PEOPLE[ln.k].light,stroke:PEOPLE[ln.k].color,rx:5})+T(a+8,y+19,v[2],{size:11,fill:j?'#fff':'#0B1F44',weight:600}); });
+    const ex=X(ln.ev[0]); s+=L(ex,y-4,ex,272,{stroke:'#0284C7',dash:'3 3',sw:1.2})+T(ex+3,y-6,'⚑ '+ln.ev[1],{size:10.5,weight:700,fill:'#0284C7'}); });
+  const yA=208; s+=T(x0-10,yA+24,'abrechnung',{anchor:'end',size:12,weight:700,family:'Consolas, monospace',fill:PEOPLE.M.color});
+  for(let m=1;m<=12;m++){ const a=X(`2026-${String(m).padStart(2,'0')}-01`), b=m<12?X(`2026-${String(m+1).padStart(2,'0')}-01`):x0+w;
+    const st=m>=4?2:1, v=m>=7?2:1, p=m>=10?2:1, hl=m===3; s+=R(a+3,yA,b-a-7,42,{fill:hl?'#E0EDFF':'#EFF6FF',stroke:hl?'#2563EB':PEOPLE.M.color,sw:hl?2:1,rx:4})+T((a+b)/2,yA+14,`${String(m).padStart(2,'0')}/26`,{anchor:'middle',size:10,weight:700})+T((a+b)/2,yA+27,`S${st}·V${v}`,{anchor:'middle',size:9.5,fill:'#3D5A80'})+T((a+b)/2,yA+38,`P${p==1?'A':'B'}`,{anchor:'middle',size:9.5,fill:'#3D5A80'}); }
+  const xm=X('2026-03-16'); s+=`<path d="M${xm},${yA+44} C${xm},${yA+70} ${xm+40},${yA+74} ${xm+70},${yA+74}" fill="none" stroke="#2563EB" stroke-width="1.3" marker-end="url(#arr)"/>`+T(xm+74,yA+78,'03/26 nach dem Umzug erneut geöffnet → zeigt weiterhin Stand 1 (1100 Wien), da Snapshot',{size:11,fill:'#1E3A8A',weight:600});
+  s+=TL(20,318,['Stichtag = letzter Tag des Abrechnungsmonats. S = mitarbeiter_stand, V = vertrag_stand, P = parameter_satz. Alle Werte fiktiv; der Parameterwechsel','dient nur dem Pflichtnachweis „Parameterwechsel innerhalb 2026“.'],{size:11.5,fill:'#27457F'});
+  $('figHist').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 10.1 Modulgrenzen ----------
+function figModules(){
+  const W=1000,H=330; let s=''; const bw=190,bh=70, gap=(W-20-4*bw)/3, yB=100;
+  const pos={}; ALL.forEach((k,i)=>pos[k]={x:10+i*(bw+gap), y:yB});
+  ALL.forEach(k=>{ const p=pos[k],q=PEOPLE[k]; s+=R(p.x,p.y,bw,bh,{fill:q.light,stroke:q.color,sw:1.8,rx:8})+T(p.x+bw/2,p.y+30,`${q.rolle}: ${q.short}`,{anchor:'middle',size:13.5,weight:700})+T(p.x+bw/2,p.y+52,q.kurz,{anchor:'middle',size:12,fill:'#3D5A80'}); });
+  const arc=(a,b,lab,out)=>{ const x1=pos[a].x+bw*0.7, x2=pos[b].x+bw*0.3, y=yB; const xm=(x1+x2)/2;
+    return `<path d="M${x1},${y} C${x1},${y-52} ${x2},${y-52} ${x2},${y-3}" fill="none" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arr)"/>`+T(xm,y-56,lab,{anchor:'middle',size:11,family:'Consolas, monospace',fill:'#1D4ED8',weight:600})+T(xm,y-72,out,{anchor:'middle',size:10.5,fill:'#3D5A80',italic:true}); };
+  s+=arc('D','E','stand_zum(mitarbeiter_id, datum)','liefert MitarbeiterStand')+arc('E','M','kontext_zum(mitarbeiter_id, stichtag)','liefert Abrechnungskontext')+arc('M','P','gespeicherte(filter)','liefert Abrechnungen (lesend)');
+  s+=R(200,210,600,50,{fill:'#1E3A8A',rx:8})+T(500,231,`app/core: Auth & Rollen (Projektleitung: ${PEOPLE.P.kurz})`,{anchor:'middle',size:13,weight:700,fill:'#fff'})+T(500,249,'aktueller_benutzer() · rolle_erforderlich(…) · nur_eigene_daten()',{anchor:'middle',size:11,fill:'#C7D7EE',family:'Consolas, monospace'});
+  ALL.forEach(k=>{ const cx=pos[k].x+bw/2; s+=L(Math.min(Math.max(cx,220),780),210,cx,yB+bh+3,{stroke:'#93AFD6',dash:'4 3',marker:'arr'}); });
+  s+=R(10,274,980,48,{fill:'#F7FAFE',stroke:'#C7D7EE',rx:8})+T(500,295,'Regel: Fachbereiche greifen nur über diese Schnittstellen aufeinander zu – nie direkt auf fremde Tabellen.',{anchor:'middle',size:12,weight:600})+T(500,313,'Änderungen an einer Signatur nur nach Abstimmung zwischen Anbieter und Nutzer.',{anchor:'middle',size:11,italic:true,fill:'#3D5A80'});
+  $('figModules').innerHTML=SVG(W,H,s);
+}
+
+// ---------- 11.1 UML ----------
+function figUML(){
+  const C={};
+  const cls=(id,x,y,w,k,stereo,attrs,meths)=>{ C[id]={x,y,w,k,stereo,attrs,meths,id}; };
+  // Rolle 1 – Builder, Observer
+  cls('Mitarbeiter',20,60,200,'D','',['personalnummer: str','name: str','geburtsdatum: date','aktiv: bool'],['deaktivieren()']);
+  cls('MitarbeiterStand',20,240,200,'D','',['gueltig_ab: date','gueltig_bis: date | None','adresse: Adresse','avab_aeab: str | None','kinder: list[Kind]'],[]);
+  cls('MitarbeiterBuilder',250,60,240,'D','«Builder»',[],['mit_adresse(…)','mit_kind(…)','mit_pendler(…)','baue(): Mitarbeiter']);
+  cls('StammdatenService',250,210,240,'D','«Subject» · Observer',['beobachter: list'],['neuer_stand(…)','benachrichtige(e)']);
+  cls('AenderungsBeobachter',250,330,240,'D','«interface»',[],['bei_aenderung(e)']);
+  cls('HistorienProtokoll',250,430,115,'D','',[],[]);
+  cls('AbrechnungsHinweis',375,430,115,'D','',[],[]);
+  // Rolle 2 – State, CoR
+  cls('Dienstvertrag',560,60,210,'E','',['beginn: date','ende: date | None','staende: list'],['aendern(stand)','beenden(datum)']);
+  cls('VertragsZustand',810,60,270,'E','«abstract» · State',[],['aendern(v, stand)','beenden(v, datum)']);
+  cls('Entwurf',810,190,82,'E','',[],[]);
+  cls('Aktiv',902,190,82,'E','',[],[]);
+  cls('Beendet',994,190,86,'E','',[],[]);
+  cls('GueltigkeitsPruefer',810,270,270,'E','«abstract» · Chain of Resp.',['naechster: GueltigkeitsPruefer'],['pruefe(neu, bestehende)']);
+  cls('BeginnVorEnde',810,400,84,'E','',[],[]);
+  cls('KeineUeberschn.',902,400,90,'E','',[],[]);
+  cls('KeineLuecke',1000,400,80,'E','',[],[]);
+  cls('VertragsStand',560,230,210,'E','',['gueltig_ab / gueltig_bis','bruttobezug: Decimal','wochenstunden: Decimal'],[]);
+  cls('StichtagsAufloeser',560,370,210,'E','',[],['kontext_zum(id, tag)']);
+  // Rolle 3 – Template Method, Strategy
+  cls('Lohnabrechnung',20,580,250,'M','«abstract» · Template Method',['tarif: LohnsteuerTarif'],['abrechnen(ktx)  {Ablauf}','# brutto(ktx)','# sv(ktx)','# lohnsteuer(ktx)','# dg_abgaben(ktx)']);
+  cls('LaufendeAbrechnung',20,790,120,'M','',[],[]);
+  cls('Sonderzahlung',150,790,120,'M','',[],[]);
+  cls('LohnsteuerTarif',300,580,210,'M','«interface» · Strategy',[],['berechne(bmg): Decimal']);
+  cls('EffektivTarif2026',300,700,210,'M','',[],[]);
+  cls('Abrechnungsergebnis',300,800,210,'M','«unveränderlich»',['positionen: list','auszahlung: Decimal'],[]);
+  // Rolle 4 – Factory Method, Facade
+  cls('AuswertungsFassade',560,580,230,'P','«Facade»',[],['monatsabrechnung_pdf(id, user)','jahresuebersicht(…)','betrieb(jahr, monat)']);
+  cls('BerichtErzeuger',820,580,260,'P','«abstract» · Factory Method',[],['erstelle(daten): bytes','# erzeuge_dokument(): Dokument']);
+  cls('MonatsPdf',820,720,80,'P','',[],[]);
+  cls('JahresPdf',910,720,80,'P','',[],[]);
+  cls('BetriebsPdf',1000,720,80,'P','',[],[]);
+  cls('Dokument',820,800,260,'P','«interface»',[],['abschnitt(…)','als_bytes()']);
+  cls('AbrechnungsLeser',560,760,230,'P','«interface»',[],['gespeicherte(filter)']);
+  let s='';
+  [['D',10,30,500,490],['E',550,30,540,490],['M',10,550,510,390],['P',550,550,540,390]].forEach(([k,x,y,w,h])=>{ s+=R(x,y,w,h,{fill:PEOPLE[k].light,stroke:PEOPLE[k].color,dash:'6 4',rx:10})+T(x+10,y+18,`${PEOPLE[k].rolle} · ${PEOPLE[k].short} (${PEOPLE[k].kurz}) · ${GOF.filter(g=>g.p===k).map(g=>g.muster).join(' + ')}`,{size:12.5,weight:700,fill:PEOPLE[k].color}); });
+  let boxes='';
+  for(const c of Object.values(C)){ const hh=c.stereo?36:24, ah=c.attrs.length?c.attrs.length*14+8:6, mh=c.meths.length?c.meths.length*14+8:6; c.h=hh+ah+mh; const col=PEOPLE[c.k].color;
+    boxes+=R(c.x,c.y,c.w,c.h,{fill:'#fff',stroke:col,sw:1.4,rx:3});
+    if(c.stereo) boxes+=T(c.x+c.w/2,c.y+13,c.stereo,{anchor:'middle',size:10,fill:'#2563EB',italic:true});
+    boxes+=T(c.x+c.w/2,c.y+(c.stereo?29:17),c.id,{anchor:'middle',size:c.w<100?10.5:12,weight:700,italic:/abstract|interface/.test(c.stereo)});
+    boxes+=L(c.x,c.y+hh,c.x+c.w,c.y+hh,{stroke:col,sw:1});
+    c.attrs.forEach((a,i)=>boxes+=T(c.x+6,c.y+hh+14+i*14,'- '+a,{size:10.5,family:'Consolas, monospace'}));
+    boxes+=L(c.x,c.y+hh+ah,c.x+c.w,c.y+hh+ah,{stroke:col,sw:1});
+    c.meths.forEach((m,i)=>boxes+=T(c.x+6,c.y+hh+ah+14+i*14,(m.startsWith('#')?'':'+ ')+m,{size:10.5,family:'Consolas, monospace'}));
+  }
+  const E=[['Mitarbeiter','MitarbeiterStand','comp','1','*'],['MitarbeiterBuilder','Mitarbeiter','dep','«erzeugt»'],['StammdatenService','AenderungsBeobachter','assoc'],['HistorienProtokoll','AenderungsBeobachter','real'],['AbrechnungsHinweis','AenderungsBeobachter','real'],
+    ['Dienstvertrag','VertragsZustand','assoc'],['Entwurf','VertragsZustand','inh'],['Aktiv','VertragsZustand','inh'],['Beendet','VertragsZustand','inh'],['Dienstvertrag','VertragsStand','comp','1','*'],
+    ['BeginnVorEnde','GueltigkeitsPruefer','inh'],['KeineUeberschn.','GueltigkeitsPruefer','inh'],['KeineLuecke','GueltigkeitsPruefer','inh'],['Dienstvertrag','GueltigkeitsPruefer','dep','«nutzt»'],
+    ['StichtagsAufloeser','VertragsStand','dep','«liest»'],['StichtagsAufloeser','MitarbeiterStand','dep','«liest»'],
+    ['LaufendeAbrechnung','Lohnabrechnung','inh'],['Sonderzahlung','Lohnabrechnung','inh'],['Lohnabrechnung','LohnsteuerTarif','assoc'],['EffektivTarif2026','LohnsteuerTarif','real'],['Lohnabrechnung','Abrechnungsergebnis','dep','«erzeugt»'],['Lohnabrechnung','StichtagsAufloeser','dep','«Kontext»'],
+    ['AuswertungsFassade','BerichtErzeuger','assoc'],['AuswertungsFassade','AbrechnungsLeser','assoc'],['MonatsPdf','BerichtErzeuger','inh'],['JahresPdf','BerichtErzeuger','inh'],['BetriebsPdf','BerichtErzeuger','inh'],['BerichtErzeuger','Dokument','dep','«erzeugt»'],['AbrechnungsLeser','Abrechnungsergebnis','dep','«liest»']];
+  let lines='';
+  E.forEach(([a,b,t,la,lb])=>{ const [p,q]=edgePts(C[a],C[b]);
+    const o={inh:{marker:'tri'},real:{marker:'tri',dash:'6 3'},assoc:{marker:'open'},dep:{marker:'open',dash:'5 4'},comp:{mstart:'dia'}}[t];
+    lines+=L(p.x,p.y,q.x,q.y,{...o,stroke:'#27457F',sw:1.2});
+    if(t==='dep'&&la) lines+=T((p.x+q.x)/2+4,(p.y+q.y)/2-4,la,{size:9.5,fill:'#3D5A80',italic:true});
+    if(t==='comp'&&la){ lines+=T(p.x+(q.x-p.x)*0.15+6,p.y+(q.y-p.y)*0.15+4,la,{size:10.5,weight:700})+T(q.x-(q.x-p.x)*0.15+6,q.y-(q.y-p.y)*0.15+4,lb,{size:10.5,weight:700}); } });
+  $('figUML').innerHTML=SVG(1100,950,s+lines+boxes);
+  $('umlLegend').innerHTML='<span>—▷ Vererbung</span><span>- - ▷ Realisierung</span><span>—&gt; Assoziation</span><span>- - &gt; Abhängigkeit</span><span>◆— Komposition</span><span># geschützt (Hook-Methode)</span><span style="color:#2563EB">«…» Stereotyp / GoF-Rolle</span>';
+}
+
+// ---------- 12.1 Testebenen ----------
+function figTestLevels(){
+  const W=1000,H=250; let s='';
+  const box=(x,title,tool,items,proof,c)=>R(x,10,470,230,{fill:'#fff',stroke:c,sw:1.8,rx:10})+R(x,10,470,40,{fill:c,rx:10})+R(x,40,470,10,{fill:c,rx:0})+T(x+16,37,title,{size:15,weight:700,fill:'#fff'})+T(x+454,37,tool,{anchor:'end',size:11.5,fill:'#fff',family:'Consolas, monospace'})+TL(x+16,74,items.map(i=>'• '+i),{size:12.5})+R(x+12,186,446,44,{fill:'#F7FAFE',stroke:'#C7D7EE',rx:6})+TL(x+22,204,wrap('Nachweis: '+proof,64),{size:11.5,fill:'#27457F',italic:true});
+  s+=box(10,'1  Unit-Tests','pytest',['7 Referenzfälle + Ergebnisdatei (Rolle 3)','Stichtagsauswahl, Überschneidung, Lücke (Rolle 2)','Builder & Validierung der Stammdaten (Rolle 1)','Berichtsdaten & Rollenprüfung (Rolle 4)'],'Terminal-Ausgabe von pytest -v, bei jedem Pull Request lokal ausgeführt','#1E40AF');
+  s+=box(520,'2  Systemtests','React → FastAPI → PostgreSQL',['Abnahmeszenarien S1–S7 aus der Angabe','Laufende Anwendung via Docker','Mit fiktiven Seed-Daten','Testende Person ≠ Entwickler:in'],'Checkliste Kap. 15.2: durchgeführt → bestanden Ja/Nein → Fehler, unterschrieben von der testenden Person','#2563EB');
+  $('figTestLevels').innerHTML=SVG(W,H,s);
+}
+// ---------- 12.2 Snapshot-Ablauf ----------
+function figSnapshot(){
+  const W=1000,H=250; let s='';
+  const b=(x,y,w,h,t,o={})=>R(x,y,w,h,{fill:o.fill||'#EEF3FB',stroke:o.stroke||'#5B7AA6',rx:8,sw:1.4})+TL(x+w/2,y+h/2-(wrap(t,o.wc||20).length-1)*7+4,wrap(t,o.wc||20),{anchor:'middle',size:12,weight:600,fill:o.tf||'#0B1F44'});
+  const dmd=(cx,cy,t)=>`<path d="M${cx},${cy-42} L${cx+80},${cy} L${cx},${cy+42} L${cx-80},${cy} z" fill="#E0EDFF" stroke="#2563EB" stroke-width="1.4"/>`+TL(cx,cy-4,wrap(t,16),{anchor:'middle',size:11.5,weight:600});
+  s+=b(10,80,120,56,'pytest startet',{fill:'#1E3A8A',stroke:'#1E3A8A',tf:'#fff'});
+  s+=L(130,108,160,108,{marker:'arr'})+b(162,80,140,56,'7 Referenzfälle berechnen');
+  s+=L(302,108,332,108,{marker:'arr'})+dmd(414,108,'Ergebnisdatei vorhanden?');
+  s+=L(414,150,414,182,{marker:'arr'})+T(422,170,'nein',{size:11,fill:'#1E40AF',weight:700})+b(344,184,140,50,'Datei anlegen');
+  s+=L(494,108,534,108,{marker:'arr'})+T(510,100,'ja',{size:11,fill:'#1E40AF',weight:700})+`<path d="M484,209 L560,209 L560,138" fill="none" stroke="#27457F" stroke-width="1.2" marker-end="url(#arr)"/>`;
+  s+=b(536,80,150,56,'Zeile anhängen (Werte, Zeit, Commit)',{wc:20});
+  s+=L(686,108,716,108,{marker:'arr'})+dmd(798,108,'gleich wie vorherige Zeile?');
+  s+=L(878,108,906,60,{marker:'arr'})+T(880,74,'ja',{size:11,fill:'#1D4ED8',weight:700})+b(906,30,88,44,'Test grün',{fill:'#DBEAFE',stroke:'#1D4ED8'});
+  s+=L(878,108,906,160,{marker:'arr'})+T(870,152,'nein',{size:11,fill:'#075985',weight:700})+b(906,142,88,60,'Test rot (außer dok. Korrektur)',{fill:'#E0F2FE',stroke:'#075985',wc:12});
+  $('figSnapshot').innerHTML=SVG(W,H,s);
+}
+
+/* =====================================================================
+   ERGÄNZUNG LAUT AKTUALISIERTER ANGABE: Web-Rollen, Styleguide, Sequenz- & fokussierte Klassendiagramme
+   ===================================================================== */
+const ROLES = ['Admin','PV','MA'];
+const PERMS = [ // Ressource, Admin, PV, MA, Prüfung im Backend
+  ['Benutzerkonten & Rollen','CRUD','–','–',"rolle_erforderlich('ADMIN')"],
+  ['Mitarbeiter-Stammdaten','–','CRU*','–',"rolle_erforderlich('PV')"],
+  ['Dienstverträge','–','CRU*','–',"rolle_erforderlich('PV')"],
+  ['Abgaben-/Tarifparameter','–','CRU*','–',"rolle_erforderlich('PV')"],
+  ['Abrechnung erstellen','–','C','–',"rolle_erforderlich('PV')"],
+  ['Abrechnungen ansehen','–','R','R eigene',"nur_eigene_daten()"],
+  ['Monatsabrechnung (PDF)','–','R','R eigene',"nur_eigene_daten()"],
+  ['Jahresübersicht','–','R','R eigene',"nur_eigene_daten()"],
+  ['Betriebsauswertung','–','R','–',"rolle_erforderlich('PV')"],
+];
+const STYLE = {
+  colors:[
+    ['Primär 900','#1E3A8A','--c-primary-900','Kopfzeile, Navigation'],
+    ['Primär 700','#1D4ED8','--c-primary-700','Hover Primärbutton'],
+    ['Primär 600','#2563EB','--c-primary-600','Primärbutton, Links'],
+    ['Primär 100','#DBEAFE','--c-primary-100','Auswahl, aktive Zeile'],
+    ['Fokus','#60A5FA','--c-focus','Fokusrahmen (Tastatur)'],
+    ['Text','#0B1F44','--c-text','Fließtext, Werte'],
+    ['Text sekundär','#3D5A80','--c-text-2','Labels, Hilfetexte'],
+    ['Rahmen','#C7D7EE','--c-border','Eingabefelder, Tabellen'],
+    ['Hintergrund','#F7FAFE','--c-bg','Seitenhintergrund'],
+    ['Info','#0284C7','--c-info','Hinweise, neuer Stand'],
+  ],
+  type:[
+    ['H1 · Seitentitel','28 / 36 px · 600',28,600,'Mitarbeiter:innen'],
+    ['H2 · Abschnitt','20 / 28 px · 600',20,600,'Gültige Stände'],
+    ['H3 · Kartentitel','16 / 24 px · 600',16,600,'Vertrag ab 01.07.2026'],
+    ['Body','14 / 20 px · 400',14,400,'Neue Adresse gilt ab dem gewählten Datum.'],
+    ['Klein · Hilfetext','12 / 16 px · 400',12,400,'Format TT.MM.JJJJ'],
+    ['Beträge','14 px · tabular-nums',14,600,'1.928,97 €   2.500,00 €'],
+  ],
+};
+const SEQS = {
+  M:{parts:[['PV','actor'],['React: Abrechnung','M'],['api/abrechnungen','M'],['AbrechnungsService','M'],['StichtagsAufloeser','E'],['LaufendeAbrechnung','M'],['EffektivTarif2026','M'],['PostgreSQL','db']],
+     msgs:[[0,1,'Mitarbeiter:in 1, Jänner 2026 wählen, „Berechnen“'],[1,2,'POST /api/abrechnungen {mitarbeiter_id:1, jahr:2026, monat:1}'],[2,2,'Rolle PV prüfen'],[2,3,'erstelle(1, 2026, 1)'],[3,4,'kontext_zum(1, 31.01.2026)'],[4,7,'gültige Stände + Parametersatz lesen'],[4,3,'Abrechnungskontext',1],['alt','kein gültiger Stand → 422 „Kein gültiger Vertrag zum Stichtag“'],[3,5,'abrechnen(kontext)'],[5,5,'brutto() → sv()'],[5,6,'berechne(lst_bmg)'],[6,5,'Lohnsteuer (Decimal)',1],[5,5,'dg_abgaben() → Ergebnis'],[5,3,'Abrechnungsergebnis',1],[3,7,'INSERT abrechnung + Positionen + Snapshot'],[3,2,'Abrechnung',1],[2,1,'201 Created {"auszahlung":"1928.97"}',1],[1,0,'Ergebnis mit DN-/DG-Abgaben anzeigen',1]]},
+  D:{parts:[['PV','actor'],['React: Mitarbeiter','D'],['api/mitarbeiter','D'],['StammdatenService','D'],['GueltigkeitsPruefer','E'],['MitarbeiterRepository','D'],['HistorienProtokoll','D'],['AbrechnungsHinweis','D']],
+     msgs:[[0,1,'Neue Adresse ab 14.04.2026 eingeben'],[1,2,'POST /api/mitarbeiter/1/staende {gueltig_ab:"2026-04-14", …}'],[2,3,'neuer_stand(1, stand)'],[3,4,'pruefe(neu, bestehende)'],['alt','Überschneidung → 409 Conflict mit Angabe des Konflikts'],[4,3,'ok',1],[3,5,'alten Stand bis 13.04. beenden, neuen speichern'],[3,3,'benachrichtige(StandGeaendert)'],[3,6,'bei_aenderung(e)'],[3,7,'bei_aenderung(e)'],[7,7,'Abrechnungen ab April als „betroffen“ markieren'],[3,2,'neuer Stand',1],[2,1,'201 Created',1],[1,0,'Historie mit altem und neuem Stand',1]]},
+  E:{parts:[['PV','actor'],['React: Verträge','E'],['api/vertraege','E'],['Dienstvertrag','E'],['Aktiv (Zustand)','E'],['GueltigkeitsPruefer','E'],['VertragsRepository','E']],
+     msgs:[[0,1,'Bruttobezug 2.650,00 ab 01.07.2026'],[1,2,'POST /api/vertraege/3/staende'],[2,6,'lade(3)'],[6,2,'Dienstvertrag',1],[2,3,'aendern(stand)'],[3,4,'aendern(vertrag, stand)'],['alt','Zustand „Beendet“ → 409 „Vertrag ist beendet“'],[4,5,'pruefe(neu, bestehende)'],[5,5,'BeginnVorEnde → KeineUeberschneidung → KeineLuecke'],[5,4,'ok',1],[4,3,'neuer Stand, Vorgänger endet 30.06.',1],[2,6,'speichere(vertrag)'],[2,1,'201 Created',1],[1,0,'Zeitachse: alt bis 30.06., neu ab 01.07.',1]]},
+  P:{parts:[['Mitarbeiter:in','actor'],['React: Portal','P'],['api/abrechnungen','P'],['core: Auth','P'],['AuswertungsFassade','P'],['AbrechnungsLeser','M'],['MonatsPdf','P'],['PDF-Bibliothek','db']],
+     msgs:[[0,1,'Jänner 2026 → „PDF herunterladen“'],[1,2,'GET /api/abrechnungen/17/pdf (Token)'],[2,3,'aktueller_benutzer(token)'],[3,2,'Benutzer (Rolle MA, mitarbeiter_id 1)',1],[2,4,'monatsabrechnung_pdf(17, benutzer)'],[4,5,'gespeicherte(id=17)'],[5,4,'Abrechnung (Snapshot)',1],[4,4,'nur_eigene_daten: gehört Abrechnung zu Mitarbeiter 1?'],['alt','fremde Abrechnung → 403 Forbidden (auch bei direktem API-Aufruf)'],[4,6,'erstelle(daten)'],[6,6,'erzeuge_dokument()'],[6,7,'Seiten, Tabellen, Summen'],[7,6,'PDF-Bytes',1],[6,4,'bytes',1],[4,2,'bytes',1],[2,1,'200 application/pdf',1],[1,0,'Download „Abrechnung_2026-01.pdf“',1]]},
+};
+// Fokussierte Klassendiagramme: k: 'c' Klasse, 'a' Akteur
+const PATTERN_DIAGRAMS = {
+  D:{H:330, cls:[
+      ['api/mitarbeiter',20,30,160,'a'],['MitarbeiterRepository',505,215,170,'a'],
+      ['MitarbeiterBuilder',230,30,230,'c','«Builder»',[],['mit_adresse(…): Builder','mit_kind(…): Builder','mit_pendler(…): Builder','baue(): Mitarbeiter']],
+      ['Mitarbeiter',230,215,230,'c','«Produkt»',['personalnummer: str','staende: list'],[]],
+      ['StammdatenService',510,30,220,'c','«Subject»',['beobachter: list'],['registriere(b)','neuer_stand(id, stand)','benachrichtige(e)']],
+      ['AenderungsBeobachter',775,30,205,'c','«interface» Observer',[],['bei_aenderung(e)']],
+      ['HistorienProtokoll',690,215,140,'c','«ConcreteObserver»',[],[]],['AbrechnungsHinweis',845,215,140,'c','«ConcreteObserver»',[],[]]],
+    edges:[['api/mitarbeiter','MitarbeiterBuilder','dep','«nutzt»'],['MitarbeiterBuilder','Mitarbeiter','dep','«erzeugt»'],['api/mitarbeiter','StammdatenService','dep',''],['StammdatenService','AenderungsBeobachter','assoc','0..*'],['HistorienProtokoll','AenderungsBeobachter','real'],['AbrechnungsHinweis','AenderungsBeobachter','real'],['StammdatenService','MitarbeiterRepository','dep','«speichert»']]},
+  E:{H:320, cls:[
+      ['api/vertraege',20,30,150,'a'],['VertragsRepository',20,230,150,'a'],
+      ['Dienstvertrag',210,30,220,'c','«Context»',['zustand: VertragsZustand','staende: list'],['aendern(stand)','beenden(datum)']],
+      ['VertragsZustand',470,30,220,'c','«abstract» State',[],['aendern(v, stand)','beenden(v, datum)']],
+      ['Entwurf',470,190,68,'c','',[],[]],['Aktiv',546,190,68,'c','',[],[]],['Beendet',622,190,68,'c','',[],[]],
+      ['GueltigkeitsPruefer',740,30,240,'c','«abstract» Handler',['naechster: GueltigkeitsPruefer'],['pruefe(neu, bestehende)']],
+      ['BeginnVorEnde',740,170,115,'c','',[],[]],['KeineLuecke',865,170,115,'c','',[],[]],['KeineUeberschneidung',760,250,200,'c','',[],[]]],
+    edges:[['api/vertraege','Dienstvertrag','dep',''],['Dienstvertrag','VertragsZustand','assoc','1'],['Entwurf','VertragsZustand','inh'],['Aktiv','VertragsZustand','inh'],['Beendet','VertragsZustand','inh'],['Aktiv','GueltigkeitsPruefer','dep','«prüft mit»'],['BeginnVorEnde','GueltigkeitsPruefer','inh'],['KeineUeberschneidung','GueltigkeitsPruefer','inh'],['KeineLuecke','GueltigkeitsPruefer','inh'],['Dienstvertrag','VertragsRepository','dep','«gespeichert von»']]},
+  M:{H:340, cls:[
+      ['AbrechnungsService',20,30,170,'a'],['StichtagsAufloeser',20,240,170,'a'],['ParameterSatz (DB)',810,240,170,'a'],
+      ['Lohnabrechnung',240,30,270,'c','«abstract» Template Method',['tarif: LohnsteuerTarif'],['abrechnen(ktx)  {fester Ablauf}','# brutto(ktx)','# sv(ktx)','# lohnsteuer(ktx)','# dg_abgaben(ktx)']],
+      ['LaufendeAbrechnung',240,250,130,'c','',[],[]],['Sonderzahlung',380,250,130,'c','',[],[]],
+      ['LohnsteuerTarif',560,30,245,'c','«interface» Strategy',[],['berechne(bmg, parameter): Decimal']],
+      ['EffektivTarif2026',570,180,220,'c','«ConcreteStrategy»',[],[]],['Tarif2025 (Bonus)',830,110,150,'c','«ConcreteStrategy»',[],[]]],
+    edges:[['AbrechnungsService','Lohnabrechnung','dep','«abrechnen()»'],['AbrechnungsService','StichtagsAufloeser','dep','«Kontext»'],['LaufendeAbrechnung','Lohnabrechnung','inh'],['Sonderzahlung','Lohnabrechnung','inh'],['Lohnabrechnung','LohnsteuerTarif','assoc','1'],['EffektivTarif2026','LohnsteuerTarif','real'],['Tarif2025 (Bonus)','LohnsteuerTarif','real'],['EffektivTarif2026','ParameterSatz (DB)','dep','«liest»']]},
+  P:{H:340, cls:[
+      ['api/abrechnungen',20,30,160,'a'],['core: Auth',20,150,160,'a'],['AbrechnungsLeser',20,260,160,'a'],['PDF-Bibliothek',820,260,160,'a'],
+      ['AuswertungsFassade',230,30,250,'c','«Facade»',[],['monatsabrechnung_pdf(id, user)','jahresuebersicht(jahr, user)','betrieb(jahr, monat, user)']],
+      ['BerichtErzeuger',540,30,250,'c','«abstract» Creator',[],['erstelle(daten): bytes  {Ablauf}','# erzeuge_dokument(): Dokument']],
+      ['MonatsPdf',540,170,78,'c','',[],[]],['JahresPdf',626,170,78,'c','',[],[]],['BetriebsPdf',712,170,78,'c','',[],[]],
+      ['Dokument',830,30,150,'c','«interface» Product',[],['abschnitt(…)','als_bytes()']],
+      ['PdfDokument',540,260,250,'c','«ConcreteProduct»',[],[]]],
+    edges:[['api/abrechnungen','AuswertungsFassade','dep',''],['AuswertungsFassade','core: Auth','dep','«prüft»'],['AuswertungsFassade','AbrechnungsLeser','dep','«liest»'],['AuswertungsFassade','BerichtErzeuger','assoc',''],['MonatsPdf','BerichtErzeuger','inh'],['JahresPdf','BerichtErzeuger','inh'],['BetriebsPdf','BerichtErzeuger','inh'],['BerichtErzeuger','Dokument','dep','«erzeugt»'],['PdfDokument','Dokument','real'],['PdfDokument','PDF-Bibliothek','dep','«nutzt»']]},
+};
+const GOF_DETAIL = {
+  'Builder':{schuld:'legacy: Personen werden über Konstruktoren mit vielen Parametern angelegt, Prüfungen sind verstreut.', besser:'Schrittweiser, lesbarer Aufbau; Pflichtprüfung gesammelt in baue(); Tests erzeugen Testpersonen in einer Zeile.', solid:'SRP (Aufbau getrennt vom Modell), OCP (neues Merkmal = neue mit_…-Methode)'},
+  'Observer':{schuld:'Historie und Hinweise müssten bei jeder Änderung manuell nachgezogen werden; enge Kopplung wie in gui.py ↔ DB.', besser:'Service kennt nur das Interface; neue Reaktionen ohne Änderung am Service; einzeln testbar.', solid:'OCP, DIP (Abhängigkeit vom Interface)'},
+  'State':{schuld:'Verstreute if-Abfragen auf Status bzw. Enddatum in mehreren Funktionen.', besser:'Erlaubte Aktionen je Zustand an einer Stelle; ungültige Übergänge liefern klar 409.', solid:'SRP (je Zustand eine Klasse), OCP (neuer Zustand ohne Änderung bestehender)'},
+  'Chain of Responsibility':{schuld:'Eine große Prüfmethode, die bei jeder neuen Regel wächst.', besser:'Jede Regel einzeln testbar, Reihenfolge änderbar, wiederverwendbar für Mitarbeiter-, Vertrags- und Parameterstände.', solid:'SRP, OCP, LSP (alle Prüfer austauschbar)'},
+  'Template Method':{schuld:'Abrechnung.py: lange Funktion mit vielen Parametern, ähnliche Logik für laufende Bezüge und Sonderzahlungen doppelt.', besser:'Fester, nachvollziehbarer Ablauf; Unterschiede nur in Hook-Methoden; Zwischenwerte je Schritt prüfbar.', solid:'SRP, OCP, LSP'},
+  'Strategy':{schuld:'Hartcodierte Tarifwerte 2026 direkt in der Berechnung.', besser:'Tarif austauschbar (Bonus 2025) ohne Änderung des Ablaufs; Werte aus dem Parametersatz der DB.', solid:'OCP, DIP'},
+  'Factory Method':{schuld:'PDF-Code würde für Monat, Jahr und Betrieb mehrfach kopiert.', besser:'Gemeinsamer Ablauf in erstelle(); jede Unterklasse erzeugt nur ihr Dokument; PDF-Bibliothek an einer Stelle gekapselt.', solid:'OCP, SRP, DIP'},
+  'Facade':{schuld:'Router müssten Rollenprüfung, Datenzugriff und PDF selbst koordinieren.', besser:'Dünne Router; eine einfache Schnittstelle; Eigentumsprüfung zentral und dadurch nicht vergessen.', solid:'SRP, ISP (schmale Schnittstelle für Router)'},
+};
+
+/* ---------- Tabellen ---------- */
+function renderNewTables(){
+  table('authRules',['Regel','Festlegung'],[
+    ['Anmeldung','POST /api/auth/login → signiertes Token (JWT, Ablauf 60 min); Passwörter nur als bcrypt-Hash'],
+    ['Prüfort','Ausschließlich serverseitig über FastAPI-Dependencies; das Frontend blendet nur Menüpunkte aus'],
+    ['Eigene Daten','MA-Konto ist mit genau einer mitarbeiter_id verknüpft; jede Anfrage auf fremde IDs → 403'],
+    ['Fehlercodes','401 ohne/abgelaufenes Token · 403 falsche Rolle oder fremde Daten'],
+    ['Secrets','JWT-Schlüssel und DB-Passwort nur in .env (Vorlage .env.example), nie im Repository'],
+    ['Nachweis','Abnahmeszenario S7 + Unit-Tests je geschütztem Endpunkt (fremde ID → 403)'],
+  ]);
+  table('styleRules',['Bereich','Richtlinie'],[
+    ['Raster & Abstände','8-px-Raster (4 · 8 · 16 · 24 · 32); Seitenrand 24 px; max. Inhaltsbreite 1280 px'],
+    ['Buttons','Ein Primärbutton pro Ansicht (rechts oben bzw. am Formularende); destruktive Aktionen (Deaktivieren, Beenden) nur mit Bestätigungsdialog'],
+    ['Formulare','Label über dem Feld, Pflichtfelder mit *, Fehlermeldung direkt unter dem Feld in ganzen Sätzen; Prüfung client- und serverseitig'],
+    ['Zahlen & Datum','Beträge rechtsbündig, 2 Nachkommastellen, deutsches Format (1.928,97 €); Anzeige TT.MM.JJJJ, intern/API ISO JJJJ-MM-TT'],
+    ['Tabellen','Kopfzeile fixiert, Zebrastreifen, Sortierung per Klick, leere Liste mit Hinweistext statt leerer Tabelle'],
+    ['Zustände','Laden: Skeleton; Fehler: Hinweisbox mit Statuscode-Text aus der API; Erfolg: kurze Meldung oben rechts'],
+    ['Barrierefreiheit','Kontrast ≥ 4,5 : 1, sichtbarer Fokusrahmen, alle Aktionen per Tastatur'],
+    ['Umsetzung','CSS-Variablen in tokens.css, Komponenten in components/ui (Button, Input, Select, Table, Badge, Alert, Dialog)'],
+  ]);
+  $('gofBlocks').innerHTML = ALL.map(k=>{ const p=PEOPLE[k]; const g=GOF.filter(x=>x.p===k);
+    return `<div class="gofblock"><h2 style="color:${p.color}">${p.rolle} · ${p.name}: ${g.map(x=>x.muster).join(' + ')}</h2>
+    <figure><div id="pat${k}"></div><figcaption>Fokussiertes Klassendiagramm ${p.rolle} – Musterklassen ausgefüllt, Akteure gestrichelt.</figcaption></figure>
+    <table><thead><tr><th style="width:14%">Muster</th><th>Problem / technische Schuld</th><th>Warum die Lösung besser ist</th><th style="width:20%">SOLID indirekt</th></tr></thead><tbody>${
+      g.map(x=>{const d=GOF_DETAIL[x.muster]; return `<tr><td><b>${x.muster}</b><br><code>${esc(x.klasse)}</code></td><td>${esc(d.schuld)}</td><td>${esc(d.besser)}</td><td>${esc(d.solid)}</td></tr>`;}).join('')}</tbody></table></div>`; }).join('');
+}
+
+/* ---------- Berechtigungsmatrix ---------- */
+function figPerm(){
+  const W=1000, rh=34, x0=250, cw=120, H=60+PERMS.length*rh+40; let s='';
+  const fill=v=>v==='–'?'#F7FAFE':v.includes('eigene')?'#BFD6F6':v==='CRUD'?'#1E3A8A':'#3B82F6';
+  const tc=v=>v==='–'?'#93AFD6':v.includes('eigene')?'#1E3A8A':'#fff';
+  s+=R(0,10,x0-10,40,{fill:'#1E3A8A',rx:6})+T(12,35,'Ressource / Funktion',{size:13,weight:700,fill:'#fff'});
+  ROLES.forEach((r,j)=>{ s+=R(x0+j*(cw+8),10,cw,40,{fill:'#1E3A8A',rx:6})+T(x0+j*(cw+8)+cw/2,35,r,{anchor:'middle',size:14,weight:700,fill:'#fff'}); });
+  s+=R(x0+3*(cw+8),10,W-(x0+3*(cw+8)),40,{fill:'#1E3A8A',rx:6})+T(x0+3*(cw+8)+12,35,'Prüfung in FastAPI',{size:13,weight:700,fill:'#fff'});
+  PERMS.forEach((p,i)=>{ const y=58+i*rh; s+=R(0,y,W,rh-4,{fill:i%2?'#F7FAFE':'#fff',rx:4})+T(12,y+20,p[0],{size:12.5,weight:600});
+    p.slice(1,4).forEach((v,j)=>{ s+=R(x0+j*(cw+8),y+2,cw,rh-8,{fill:fill(v),stroke:'#C7D7EE',rx:5})+T(x0+j*(cw+8)+cw/2,y+19,v,{anchor:'middle',size:12,weight:700,fill:tc(v)}); });
+    s+=T(x0+3*(cw+8)+12,y+20,p[4],{size:11,family:'Consolas, monospace',fill:'#27457F'}); });
+  const ly=H-16; [['CRUD','alles inkl. Löschen','#1E3A8A',0],['CRU*/C/R','* deaktivieren statt löschen','#3B82F6',190],['R eigene','nur eigene mitarbeiter_id','#BFD6F6',440],['–','kein Zugriff → 403','#F7FAFE',680]].forEach(([a,b,c,x])=>{ s+=R(x,ly-11,14,14,{fill:c,stroke:'#C7D7EE',rx:3})+T(x+20,ly,`${a}: ${b}`,{size:10.5,fill:'#3D5A80'}); });
+  $('figPerm').innerHTML=SVG(W,H,s);
+}
+function figAuthFlow(){
+  const W=1000,H=200; let s='';
+  const b=(x,y,w,h,t,sub,o={})=>R(x,y,w,h,{fill:o.fill||'#EEF3FB',stroke:o.stroke||'#5B7AA6',rx:8,sw:1.4})+T(x+w/2,y+22,t,{anchor:'middle',size:12.5,weight:700,fill:o.tf||'#0B1F44',family:o.mono?'Consolas, monospace':null})+(sub?TL(x+w/2,y+40,wrap(sub,22),{anchor:'middle',size:10.5,fill:o.tf||'#3D5A80'}):'');
+  s+=b(6,40,130,70,'Anfrage','mit Bearer-Token',{fill:'#1E3A8A',stroke:'#1E3A8A',tf:'#fff'});
+  s+=L(136,75,160,75,{marker:'arr'})+b(162,40,180,70,'aktueller_benutzer()','Token gültig? Konto aktiv?',{mono:true});
+  s+=L(342,75,366,75,{marker:'arr'})+b(368,40,190,70,'rolle_erforderlich()','Rolle passt zum Endpunkt?',{mono:true});
+  s+=L(558,75,582,75,{marker:'arr'})+b(584,40,190,70,'nur_eigene_daten()','nur bei MA: Datensatz gehört zur eigenen ID?',{mono:true});
+  s+=L(774,75,798,75,{marker:'arr'})+b(800,40,194,70,'Router-Funktion','Service → Antwort 200/201',{fill:'#DBEAFE',stroke:'#1D4ED8'});
+  s+=L(252,110,252,150,{marker:'arr',stroke:'#0284C7'})+R(192,150,120,36,{fill:'#E0F2FE',stroke:'#0284C7',rx:8})+T(252,173,'401',{anchor:'middle',size:13,weight:700,fill:'#075985'});
+  s+=L(463,110,463,150,{marker:'arr',stroke:'#0284C7'})+R(403,150,120,36,{fill:'#E0F2FE',stroke:'#0284C7',rx:8})+T(463,173,'403',{anchor:'middle',size:13,weight:700,fill:'#075985'});
+  s+=L(679,110,679,150,{marker:'arr',stroke:'#0284C7'})+R(619,150,120,36,{fill:'#E0F2FE',stroke:'#0284C7',rx:8})+T(679,173,'403',{anchor:'middle',size:13,weight:700,fill:'#075985'});
+  s+=T(500,22,'Jede geschützte Route bindet die Dependencies ein – ohne Ausnahme auch bei direktem API-Aufruf',{anchor:'middle',size:11.5,italic:true,fill:'#3D5A80'});
+  $('figAuthFlow').innerHTML=SVG(W,H,s);
+}
+function figNav(){
+  const W=1000; const cols=[
+    ['Admin','/admin',[['/admin/benutzer','Benutzerkonten'],['/admin/benutzer/neu','Konto anlegen & Rolle'],['/admin/benutzer/:id','Konto bearbeiten / sperren']]],
+    ['Personalverrechnung (PV)','/mitarbeiter',[['/mitarbeiter','Liste, Suche, Filter'],['/mitarbeiter/:id','Detail & Historie'],['/vertraege/:id','Vertrag & Zeitachse'],['/parameter','Parametersätze 2026'],['/abrechnungen/neu','Abrechnung erstellen'],['/abrechnungen','Gespeicherte Abrechnungen'],['/auswertungen/betrieb','Betriebsauswertung'],['/auswertungen/jahr','Jahresübersicht']]],
+    ['Mitarbeiter:in (MA)','/meine-abrechnungen',[['/meine-abrechnungen','Monat/Jahr wählen'],['/meine-abrechnungen/:id','Detail + PDF-Download'],['/meine-abrechnungen/jahr/:jahr','Eigene Jahresübersicht']]],
+  ];
+  const H=110+8*46+6; let s='';
+  s+=R(380,4,240,36,{fill:'#1E3A8A',rx:18})+T(500,27,'/login → Rolle bestimmt Startseite',{anchor:'middle',size:12.5,weight:700,fill:'#fff'});
+  cols.forEach(([t,start,pages],i)=>{ const x=10+i*330, w=310; s+=L(500,40,x+w/2,58,{marker:'arr'});
+    s+=R(x,60,w,40,{fill:'#2563EB',rx:8})+T(x+12,80,t,{size:13.5,weight:700,fill:'#fff'})+T(x+12,94,'Start: '+start,{size:10,fill:'#DBEAFE',family:'Consolas, monospace'});
+    pages.forEach(([r,l],j)=>{ const y=110+j*46; s+=R(x+12,y,w-12,38,{fill:'#fff',stroke:'#C7D7EE',rx:6})+L(x+4,y-8,x+4,y+19,{stroke:'#93AFD6'})+L(x+4,y+19,x+12,y+19,{stroke:'#93AFD6'})+T(x+22,y+16,r,{size:11,family:'Consolas, monospace',weight:700,fill:'#1E3A8A'})+T(x+22,y+31,l,{size:11,fill:'#3D5A80'}); }); });
+  $('figNav').innerHTML=SVG(W,H,s);
+}
+
+/* ---------- Styleguide ---------- */
+function figColors(){
+  const W=1000, cw=190, ch=104, perRow=5, rows=Math.ceil(STYLE.colors.length/perRow), H=rows*(ch+16)+4; let s='';
+  STYLE.colors.forEach(([n,hex,v,use],i)=>{ const x=(i%perRow)*(cw+12), y=Math.floor(i/perRow)*(ch+16);
+    s+=R(x,y,cw,ch,{fill:'#fff',stroke:'#C7D7EE',rx:8})+R(x,y,cw,48,{fill:hex,rx:8})+R(x,y+38,cw,10,{fill:hex,rx:0})+T(x+10,y+66,n,{size:12.5,weight:700})+T(x+cw-10,y+66,hex,{anchor:'end',size:11,family:'Consolas, monospace',fill:'#3D5A80'})+T(x+10,y+82,v,{size:10.5,family:'Consolas, monospace',fill:'#2563EB'})+T(x+10,y+97,use,{size:10.5,fill:'#3D5A80'}); });
+  $('figColors').innerHTML=SVG(W,H,s);
+}
+function figType(){
+  const W=1000; let y=8, s='';
+  s+=T(0,y+14,'Schrift: Inter (Fallback: Segoe UI, system-ui, sans-serif) · Code/IDs: JetBrains Mono',{size:12,weight:600,fill:'#3D5A80'}); y+=30;
+  STYLE.type.forEach(([n,spec,size,wt,ex])=>{ const h=Math.max(size*1.5,30); s+=L(0,y+h+6,W,y+h+6,{stroke:'#E1EAF7'})+T(0,y+h/2+5,n,{size:12,weight:700,fill:'#1E3A8A'})+T(0,y+h/2+19,spec,{size:10.5,fill:'#3D5A80',family:'Consolas, monospace'})+`<text x="260" y="${y+h/2+size*0.35}" font-size="${size}" font-weight="${wt}" fill="#0B1F44" ${n==='Beträge'?'style="font-variant-numeric:tabular-nums"':''}>${esc(ex)}</text>`; y+=h+14; });
+  $('figType').innerHTML=SVG(W,y,s);
+}
+function figLayout(){
+  const W=1000,H=470; let s='';
+  s+=R(0,0,W,H,{fill:'#F7FAFE',stroke:'#C7D7EE',rx:10});
+  s+=R(0,0,W,52,{fill:'#1E3A8A',rx:10})+R(0,40,W,12,{fill:'#1E3A8A',rx:0})+T(24,33,'G.U.R.K.E',{size:18,weight:800,fill:'#fff'})+T(140,32,'Lohnverrechnung Wien',{size:12,fill:'#BFD6F6'})+R(760,14,120,26,{fill:'#2563EB',rx:13})+T(820,31,'PV · M. Muster',{anchor:'middle',size:11,fill:'#fff'})+T(976,31,'Abmelden',{anchor:'end',size:11,fill:'#BFD6F6'});
+  s+=R(0,52,200,H-52,{fill:'#fff',stroke:'#E1EAF7',rx:0});
+  ['Mitarbeiter:innen','Verträge','Parameter','Abrechnung erstellen','Abrechnungen','Auswertungen'].forEach((t,i)=>{ const y=72+i*40, act=i===0; s+=R(12,y,176,32,{fill:act?'#DBEAFE':'#fff',rx:6})+(act?R(12,y,4,32,{fill:'#2563EB',rx:2}):'')+T(28,y+21,t,{size:12.5,weight:act?700:400,fill:act?'#1E3A8A':'#3D5A80'}); });
+  const cx=224; s+=T(cx,86,'Start / Mitarbeiter:innen',{size:11,fill:'#3D5A80'})+T(cx,118,'Mitarbeiter:innen',{size:26,weight:600})+R(836,94,140,36,{fill:'#2563EB',rx:8})+T(906,117,'+ Neue Person',{anchor:'middle',size:12.5,weight:600,fill:'#fff'});
+  s+=R(cx,144,300,36,{fill:'#fff',stroke:'#C7D7EE',rx:8})+T(cx+12,167,'Suche nach Name oder Personalnummer',{size:11.5,fill:'#93AFD6'})+R(cx+312,144,140,36,{fill:'#fff',stroke:'#C7D7EE',rx:8})+T(cx+324,167,'Status: aktiv ▾',{size:11.5,fill:'#3D5A80'});
+  s+=R(cx,196,752,36,{fill:'#EEF3FB',rx:6}); [['Pers.-Nr.',12],['Name',120],['Eintritt',360],['Bruttobezug',600],['Status',690]].forEach(([t,x])=>s+=T(cx+x,219,t,{size:11.5,weight:700,fill:'#1E3A8A',anchor:t==='Bruttobezug'?'end':null}));
+  [['1001','Beispiel, Anna','01.01.2026','2.500,00 €','aktiv'],['1002','Muster, Ben','01.03.2025','3.750,00 €','aktiv'],['1003','Test, Clara','15.09.2024','2.900,00 €','deaktiviert']].forEach((r,i)=>{ const y=232+i*36; s+=R(cx,y,752,36,{fill:i%2?'#F7FAFE':'#fff',rx:0})+T(cx+12,y+23,r[0],{size:12,family:'Consolas, monospace'})+T(cx+120,y+23,r[1],{size:12})+T(cx+360,y+23,r[2],{size:12})+T(cx+600,y+23,r[3],{size:12,anchor:'end'})+R(cx+690,y+8,r[4]==='aktiv'?50:80,20,{fill:r[4]==='aktiv'?'#DBEAFE':'#EEF3FB',rx:10})+T(cx+690+(r[4]==='aktiv'?25:40),y+22,r[4],{anchor:'middle',size:10.5,weight:600,fill:r[4]==='aktiv'?'#1D4ED8':'#5B7AA6'}); });
+  s+=T(cx+752,358,'‹  1  2  3  ›',{anchor:'end',size:12,fill:'#3D5A80'});
+  // Bemaßungen
+  const dim=(x1,y1,x2,y2,t,o={})=>L(x1,y1,x2,y2,{stroke:'#0284C7',sw:1,dash:'3 2'})+T(o.tx??(x1+x2)/2,o.ty??(y1+y2)/2-4,t,{anchor:'middle',size:10.5,weight:700,fill:'#0284C7'});
+  s+=dim(0,400,200,400,'Navigation 200 px')+dim(200,128,224,128,'24',{ty:124})+dim(cx,388,cx+752,388,'Inhalt, max. 1280 px')+dim(cx+300,190,cx+312,190,'',{})+T(cx+306,140,'',{});
+  s+=dim(cx-6,180,cx-6,196,'16',{tx:cx-16,ty:192})+dim(cx-6,130,cx-6,144,'16',{tx:cx-16,ty:141});
+  s+=T(cx,430,'Kopfzeile 52 px · Inhaltsbereich mit 24 px Rand · Abstände im 8-px-Raster · Primäraktion rechts oben',{size:11.5,italic:true,fill:'#3D5A80'});
+  $('figLayout').innerHTML=SVG(W,H,s);
+}
+function figComponents(){
+  const W=1000,H=330; let s='';
+  const lab=(x,y,t)=>T(x,y,t,{size:11,weight:700,fill:'#5B7AA6'});
+  s+=lab(0,14,'BUTTONS');
+  [['Speichern','#2563EB','#fff',null],['Abbrechen','#fff','#1E3A8A','#C7D7EE'],['Hover','#1D4ED8','#fff',null],['Deaktiviert','#E1EAF7','#93AFD6',null]].forEach(([t,bg,fg,st],i)=>{ const x=i*126; s+=R(x,24,116,36,{fill:bg,stroke:st||'none',rx:8})+T(x+58,47,t,{anchor:'middle',size:12.5,weight:600,fill:fg}); });
+  s+=R(0,70,116,36,{fill:'#fff',stroke:'#60A5FA',sw:3,rx:8})+T(58,93,'Fokus',{anchor:'middle',size:12.5,weight:600,fill:'#1E3A8A'});
+  s+=lab(540,14,'EINGABEFELDER');
+  s+=T(540,40,'Bruttobezug (€) *',{size:11.5,weight:600,fill:'#3D5A80'})+R(540,46,200,34,{fill:'#fff',stroke:'#C7D7EE',rx:6})+T(730,68,'2.650,00',{anchor:'end',size:12.5})+T(540,96,'Monatsbetrag, 2 Nachkommastellen',{size:10.5,fill:'#5B7AA6'});
+  s+=T(770,40,'Gültig ab *',{size:11.5,weight:600,fill:'#3D5A80'})+R(770,46,200,34,{fill:'#fff',stroke:'#0284C7',sw:2,rx:6})+T(780,68,'01.06.2026',{size:12.5})+T(770,96,'Überschneidet Stand ab 01.01.2026',{size:10.5,fill:'#075985',weight:600});
+  s+=lab(0,140,'STATUS-BADGES');
+  let bx=0; [['aktiv','#DBEAFE','#1D4ED8'],['deaktiviert','#EEF3FB','#5B7AA6'],['gültig ab 01.07.','#E0F2FE','#075985'],['Bonus','#BFD6F6','#1E3A8A']].forEach(([t,bg,fg],i)=>{ const w=t.length*7+24, x=bx; bx+=w+10; s+=R(x,152,w,24,{fill:bg,rx:12})+T(x+w/2,168,t,{anchor:'middle',size:11,weight:600,fill:fg}); });
+  s+=lab(540,140,'HINWEISBOXEN');
+  s+=R(540,152,430,44,{fill:'#E0F2FE',stroke:'#0284C7',rx:8})+R(540,152,5,44,{fill:'#0284C7',rx:2})+T(556,170,'409 · Zeitraum überschneidet bestehenden Stand',{size:12,weight:700,fill:'#075985'})+T(556,187,'Bitte „Gültig ab“ nach dem 01.01.2026 wählen oder alten Stand beenden.',{size:11,fill:'#27457F'});
+  s+=R(540,204,430,36,{fill:'#DBEAFE',stroke:'#2563EB',rx:8})+R(540,204,5,36,{fill:'#2563EB',rx:2})+T(556,227,'Abrechnung 01/2026 gespeichert (Revision 1).',{size:12,weight:600,fill:'#1E3A8A'});
+  s+=lab(0,214,'TABELLE MIT BETRÄGEN');
+  s+=R(0,224,500,30,{fill:'#EEF3FB',rx:6})+T(12,244,'Position',{size:11.5,weight:700,fill:'#1E3A8A'})+T(488,244,'Betrag',{anchor:'end',size:11.5,weight:700,fill:'#1E3A8A'});
+  [['Bruttobezug','2.500,00 €'],['SV Dienstnehmer','− 434,25 €'],['Lohnsteuer','− 136,78 €']].forEach(([a,b],i)=>{ const y=254+i*24; s+=R(0,y,500,24,{fill:i%2?'#F7FAFE':'#fff',rx:0})+T(12,y+17,a,{size:12})+`<text x="488" y="${y+17}" font-size="12" text-anchor="end" fill="#0B1F44" style="font-variant-numeric:tabular-nums">${b}</text>`; });
+  s+=R(0,326-4,500,2,{fill:'#1E3A8A',rx:0});
+  s+=lab(540,264,'DIALOG (Bestätigung)');
+  s+=R(540,274,430,52,{fill:'#fff',stroke:'#C7D7EE',rx:8})+T(556,296,'Person deaktivieren? Abrechnungen bleiben erhalten.',{size:11.5,weight:600})+R(806,298,70,22,{fill:'#fff',stroke:'#C7D7EE',rx:6})+T(841,313,'Nein',{anchor:'middle',size:11})+R(884,298,76,22,{fill:'#2563EB',rx:6})+T(922,313,'Ja',{anchor:'middle',size:11,fill:'#fff',weight:600});
+  $('figComponents').innerHTML=SVG(W,H,s);
+}
+
+/* ---------- Sequenzdiagramme (generisch) ---------- */
+function seqDiagram(id, def){
+  const parts=def.parts, msgs=def.msgs; const W=1000, cw=W/parts.length, top=64, step=27, H=top+msgs.length*step+20; let s='';
+  const X=i=>i*cw+cw/2;
+  parts.forEach(([n,k],i)=>{ const x=X(i);
+    if(k==='actor'){ s+=`<circle cx="${x}" cy="12" r="7" fill="none" stroke="#1E3A8A" stroke-width="1.6"/>`+L(x,19,x,34,{stroke:'#1E3A8A',sw:1.6})+L(x-9,24,x+9,24,{stroke:'#1E3A8A',sw:1.6})+L(x,34,x-7,44,{stroke:'#1E3A8A',sw:1.6})+L(x,34,x+7,44,{stroke:'#1E3A8A',sw:1.6})+T(x,56,n,{anchor:'middle',size:11,weight:700}); }
+    else { const c=k==='db'?'#5B7AA6':PEOPLE[k].color, bg=k==='db'?'#EEF3FB':PEOPLE[k].light; s+=R(x-cw/2+4,14,cw-8,34,{fill:bg,stroke:c,sw:1.4,rx:6,dash:k==='db'?'4 3':null})+T(x,35,n,{anchor:'middle',size:n.length>18?9.5:n.length>14?10.5:11.5,weight:700}); }
+    s+=L(x,k==='actor'?60:48,x,H-6,{stroke:'#93AFD6',dash:'4 4',sw:1}); });
+  msgs.forEach((m,i)=>{ const y=top+i*step+12;
+    if(m[0]==='alt'){ s+=R(4,y-14,W-8,22,{fill:'#E0F2FE',stroke:'#0284C7',dash:'4 3',rx:4})+R(4,y-14,34,22,{fill:'#0284C7',rx:4})+T(21,y+1,'alt',{anchor:'middle',size:10.5,weight:700,fill:'#fff'})+T(46,y+1,m[1],{size:11,weight:600,fill:'#075985'}); return; }
+    const [a,b,t,ret]=m, x1=X(a), x2=X(b);
+    if(a===b){ s+=`<path d="M${x1},${y-7} h24 v12 h-22" fill="none" stroke="#27457F" stroke-width="1.2" marker-end="url(#arr)"/>`+(x1>W-260?T(x1-6,y+3,`${i+1}. ${t}`,{anchor:'end',size:10.5,italic:true}):T(x1+30,y+3,`${i+1}. ${t}`,{size:10.5,italic:true})); return; }
+    s+=L(x1,y,x2+(x2>x1?-3:3),y,{dash:ret?'5 3':null,marker:ret?'open':'arr',sw:1.3});
+    const left=Math.min(x1,x2), txt=`${i+1}. ${t}`, overflow=left+6+txt.length*5.6>W;
+    s+=T(overflow?Math.max(x1,x2)-6:left+6,y-5,txt,{anchor:overflow?'end':null,size:10.5,fill:ret?'#3D5A80':'#0B1F44'}); });
+  $(id).innerHTML=SVG(W,H,s);
+}
+
+/* ---------- Fokussierte Klassendiagramme ---------- */
+function patternDiagram(k){
+  const def=PATTERN_DIAGRAMS[k], col=PEOPLE[k].color, C={}; let boxes='', lines='';
+  def.cls.forEach(([id,x,y,w,kind,stereo,attrs,meths])=>{ C[id]={x,y,w,kind,stereo:stereo||'',attrs:attrs||[],meths:meths||[],id}; });
+  for(const c of Object.values(C)){
+    if(c.kind==='a'){ c.h=52; boxes+=R(c.x,c.y,c.w,c.h,{fill:'#F7FAFE',stroke:'#93AFD6',dash:'5 3',rx:8})+T(c.x+c.w/2,c.y+18,'«Akteur»',{anchor:'middle',size:10,fill:'#5B7AA6',italic:true})+T(c.x+c.w/2,c.y+37,c.id,{anchor:'middle',size:11.5,weight:600,fill:'#3D5A80'}); continue; }
+    const hh=c.stereo?36:26, ah=c.attrs.length?c.attrs.length*14+8:6, mh=c.meths.length?c.meths.length*14+8:6; c.h=hh+ah+mh;
+    boxes+=R(c.x,c.y,c.w,c.h,{fill:'#fff',stroke:col,sw:1.6,rx:3})+R(c.x,c.y,c.w,hh,{fill:PEOPLE[k].light,rx:3});
+    if(c.stereo) boxes+=T(c.x+c.w/2,c.y+13,c.stereo,{anchor:'middle',size:10,fill:'#0284C7',italic:true});
+    boxes+=T(c.x+c.w/2,c.y+(c.stereo?29:18),c.id,{anchor:'middle',size:c.w<90?10.5:12,weight:700,italic:/abstract|interface/.test(c.stereo)});
+    boxes+=L(c.x,c.y+hh,c.x+c.w,c.y+hh,{stroke:col,sw:1});
+    c.attrs.forEach((a,i)=>boxes+=T(c.x+6,c.y+hh+14+i*14,'- '+a,{size:10.5,family:'Consolas, monospace'}));
+    boxes+=L(c.x,c.y+hh+ah,c.x+c.w,c.y+hh+ah,{stroke:col,sw:1});
+    c.meths.forEach((m,i)=>boxes+=T(c.x+6,c.y+hh+ah+14+i*14,(m.startsWith('#')?'':'+ ')+m,{size:10.5,family:'Consolas, monospace'}));
+  }
+  def.edges.forEach(([a,b,t,la])=>{ const [p,q]=edgePts(C[a],C[b]);
+    const o={inh:{marker:'tri'},real:{marker:'tri',dash:'6 3'},assoc:{marker:'open'},dep:{marker:'open',dash:'5 4'}}[t];
+    lines+=L(p.x,p.y,q.x,q.y,{...o,stroke:'#27457F',sw:1.3});
+    if(la) lines+=T((p.x+q.x)/2+5,(p.y+q.y)/2-5,la,{size:10,fill:'#3D5A80',italic:true}); });
+  $('pat'+k).innerHTML=SVG(1000,def.H,lines+boxes);
+}
+
+/* ---------- Start ---------- */
+renderTables();
+renderNewTables();
+[figContext,figScope,figStakeholder,figModel,figCadence,figOrg,figGit,figPR,figPSP,figEffort,figMilestones,figGantt,figNetwork,figCapacity,figResources,figRisk,figArch,figER,figHist,figModules,figPerm,figAuthFlow,figNav,figColors,figType,figLayout,figComponents,()=>ALL.forEach(k=>seqDiagram('seq'+k,SEQS[k])),()=>ALL.forEach(patternDiagram),figTestLevels,figSnapshot].forEach(f=>{ try{ f(); }catch(e){ console.error(f.name,e); const el=document.getElementById(f.name); if(el) el.innerHTML='<p style="color:#0284C7">Diagramm konnte nicht erzeugt werden: '+esc(e.message)+'</p>'; } });
+console.log('SUMS', JSON.stringify(Object.fromEntries(ALL.map(k=>[k,sumP(k)]))), 'cap', capPersonTotal, 'capA4', capPersonA4, 'total', totalUE);
+
+</script>
+</body>
+</html>
