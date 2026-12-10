@@ -1,5 +1,15 @@
 # Changelog - @PaulHinterbauer
 
+## 2026-12-10 - Prioritize Updated Project Brief in Agent Guides
+
+- **Repository:** `Documents` (`main`), `Gurke-Deploy` (`main`), `.github` (`main`)
+- **Commits:** `Documents`: `5096bbb`; `Gurke-Deploy`: `6dad31a`; `.github`: `cff03d2`
+- **Agent Log:** [`2026-12-10_1130_PaulHinterbauer_prefer-updated-brief.md`](../agent/2026-12-10_1130_PaulHinterbauer_prefer-updated-brief.md)
+
+### Changed
+- Updated `Documents/AGENTS.md` and `Gurke-Deploy/AGENTS.md` so AI agents must always read both `Input/Verbesserte_Angabe.pdf` and `Input/LV_Projektbeschreibung_2026_2027.pdf`, preferring `Verbesserte_Angabe.pdf` whenever the two briefs overlap or differ.
+- Updated `Documents/README.md`, `Gurke-Deploy/README.md`, and `.github/CONTRIBUTING.md` to list `Input/Verbesserte_Angabe.pdf` as the primary project brief alongside `Input/LV_Projektbeschreibung_2026_2027.pdf`.
+
 ## 2026-12-04 - Add Technical Design Specifications & Shorten Project Plan
 
 - **Repository:** `Documents` (`docs/technical-specs`), `.github` (`docs/clean-ai-markers`), `Gurke-Deploy` (`docs/clean-ai-markers`)
