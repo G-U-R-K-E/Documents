@@ -13,10 +13,16 @@ Before editing guidelines, committing, or writing changelogs, **actively read** 
 - [`guidelines/git-and-commits.md`](guidelines/git-and-commits.md)
 - [`guidelines/changelog-policy.md`](guidelines/changelog-policy.md)
 
+Before planning, designing, implementing, or reviewing project requirements and documentation, **always read both** project briefs in `Input/`:
+- `Input/Verbesserte_Angabe.pdf` (**primary source:** updated project brief, always preferred)
+- `Input/LV_Projektbeschreibung_2026_2027.pdf` (**secondary source:** original project brief, supplementary context)
+
+Reading both PDFs is mandatory. Whenever information overlaps or differs between them, **always prefer `Input/Verbesserte_Angabe.pdf` over `Input/LV_Projektbeschreibung_2026_2027.pdf`**. Use `Input/LV_Projektbeschreibung_2026_2027.pdf` only for additional details that are not superseded by `Input/Verbesserte_Angabe.pdf`.
+
 ## Core Rules
 
 - **Language:** Write all documentation, guidelines, commits, and changelogs in clear English. Preserve original wording only when directly quoting German source documents.
-- **Sources & accuracy:** Cite the exact document name and page number for every payroll rule, value, or requirement (e.g., `Lohnverrechnung_Wien_2026.pdf, p. 12`). If sources conflict, record the conflict explicitly and ask rather than picking a value silently.
+- **Sources & accuracy:** Always consult both `Input/Verbesserte_Angabe.pdf` and `Input/LV_Projektbeschreibung_2026_2027.pdf`, and prefer `Input/Verbesserte_Angabe.pdf` whenever the two project briefs differ. Cite the exact document name and page number for every payroll rule, value, or requirement (e.g., `Verbesserte_Angabe.pdf, p. 4`, `Lohnverrechnung_Wien_2026.pdf, p. 12`). If other sources conflict (outside `Verbesserte_Angabe.pdf` superseding `LV_Projektbeschreibung_2026_2027.pdf`), record the conflict explicitly and ask rather than picking a value silently.
 - **Status honesty:** Clearly distinguish the existing Python/CustomTkinter desktop baseline in `Gurke-Deploy` from planned target features (FastAPI, React/TypeScript, historical persistence, EN/DE i18n).
 - **Special filename:** `Input/Extra/776;r_die_Praxis_2026.pdf` contains a semicolon; always quote it in shell commands and never rename it.
 
@@ -38,5 +44,5 @@ Before editing guidelines, committing, or writing changelogs, **actively read** 
 ## Boundaries
 
 - **Always:** Use fictional personnel data only; keep changes focused on the request.
-- **Ask first:** Resolving conflicting domain sources, changing project-wide engineering standards, or pushing to `main`.
+- **Ask first:** Resolving conflicting domain sources (other than `Input/Verbesserte_Angabe.pdf` taking precedence over `Input/LV_Projektbeschreibung_2026_2027.pdf`), changing project-wide engineering standards, or pushing to `main`.
 - **Never:** Edit, rename, OCR, or regenerate files inside `Input/`; commit real personal data or credentials; delete or overwrite `000_example.md` templates.
